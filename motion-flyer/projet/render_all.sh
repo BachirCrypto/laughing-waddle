@@ -2,7 +2,7 @@
 # Renders the video in 5-second segments with J parallel workers (default 3); finished segments are skipped on restart.
 cd "$(dirname "$0")"
 OUT=../rendu/segments; mkdir -p $OUT
-N=1800; STEP=150; J=${J:-3}
+N=2100; STEP=150; J=${J:-3}
 worker() {
   local k=$1 i=0
   for ((f=0; f<N; f+=STEP)); do

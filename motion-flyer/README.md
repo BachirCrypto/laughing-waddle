@@ -8,11 +8,11 @@ présentation en grand de chaque orateur avant qu'il retourne se coller sur l'af
 
 | Fichier | Format | Usage |
 |---|---|---|
-| `JIP2026_motion_flyer_4x5.mp4` | 1080×1312 (format de l'affiche), 30 i/s, ≈ 59 s, avec sound design | Facebook, Instagram (fil), WhatsApp |
+| `JIP2026_motion_flyer_4x5.mp4` | 1080×1312 (format de l'affiche), 30 i/s, ≈ 66 s, avec sound design | Facebook, Instagram (fil), WhatsApp |
 | `JIP2026_motion_flyer_4x5_sans_son.mp4` | identique, sans audio | pour ajouter votre musique (CapCut, etc.) |
 | `JIP2026_motion_flyer_story_9x16.mp4` | 1080×1920, avec sound design | Statut WhatsApp, Story, TikTok, Reels |
 
-## Déroulé (≈ 59 s)
+## Déroulé (≈ 66 s)
 
 | Temps | Scène |
 |---|---|
@@ -22,9 +22,9 @@ présentation en grand de chaque orateur avant qu'il retourne se coller sur l'af
 | 12,2 – 14,4 s | La pièce dorée tombe, le badge « COACH POSITIF » se déroule |
 | 14,4 – 16,4 s | « LES ORATEURS POSITIFS » + « Ils parleront de la puissance… » |
 | 16,4 – 17,5 s | Les 12 cadres se posent sur l'affiche, en attente (assombris) |
-| 17,5 – 50,5 s | **Pour chacun des 12 orateurs** (2,75 s) : le cadre se décolle, vient en grand au centre en se retournant, et présente l'orateur : photo animée (relief 2,5D, reflet), **nom** frappé lettre par lettre, fonction, « Il parlera de… », thème, citation. Puis il repart, se retourne et **se colle à sa place** (flash, anneau) ; son nom et son thème s'écrivent sur l'affiche |
-| 50,5 – 55 s | Bande d'infos : DIMANCHE 06.12.2026 · AZALAÏ HÔTEL SALLE DIMAKO · INSCRIPTIONS 64 14 00 63 |
-| 55 – 59,5 s | Grand flash, l'affiche complète apparaît, recul lent de caméra, reflets ; dernière image = l'affiche d'origine |
+| 17,5 – 57,6 s | **Pour chacun des 12 orateurs** (≈ 3,3 s) : le cadre se décolle, vient en grand au centre en se retournant et **reste 2,5 s en grand à l'écran** pour présenter l'orateur : photo animée (relief 2,5D, reflet), **nom** frappé lettre par lettre, fonction, « Il parlera de… », thème, citation. Puis il repart, se retourne et **se colle à sa place** (flash, anneau) ; son nom et son thème s'écrivent sur l'affiche |
+| 57,6 – 62 s | Bande d'infos : DIMANCHE 06.12.2026 · AZALAÏ HÔTEL SALLE DIMAKO · INSCRIPTIONS 64 14 00 63 |
+| 62 – 66,5 s | Grand flash, l'affiche complète apparaît, recul lent de caméra, reflets ; dernière image = l'affiche d'origine |
 
 Ordre des orateurs (celui de l'affiche) : rangée du haut de gauche à droite (Alabibou Hamidou,
 Jonas Nonguierma, Coach Sylvie Ilboudo, Tapsoba Patrice Yacouba, Ousseni Kontogomdé), puis rangée

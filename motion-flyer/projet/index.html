@@ -636,12 +636,14 @@ BOTTOM.forEach((b, i) => {
 sfx(S0 + 0.45, 'stamp', { n: 7, stagger: 0.045, loud: 0.5 });
 
 // ---- 5. each frame peels off, comes forward big, presents the speaker, goes back and sticks
-const SP0 = S0 + 1.15, PER = 2.75;
-const PEEL = 0.22, FLY = 0.52, HOLDEND = 2.28, RET = 0.47;
+// each big card stays presented 2.5 s in the centre (about 3.8 s on screen from lift-off to sticking)
+const PEEL = 0.22, FLY = 0.55, SHOW = 2.5, RET = 0.5, HOLDEND = PEEL + FLY + SHOW;
+const SP0 = S0 + 1.15, PER = HOLDEND + 0.03;   // the next frame lifts off while the previous one goes back
 camTo(SP0 - 0.2, 527, 655, 1.1, 12 * PER, 'none');
 tl.to(dim, { opacity: 0.55, duration: 0.6 }, SP0 + 0.1);
 ALL.forEach((id, i) => {
   const t = SP0 + i * PER, R = slotRect[id], Hh = heroes[id], h = Hh.h;
+  h.style.zIndex = 50 - i;   // the next frame lifts off from behind the card that is going back
   const sx0 = R.w / HW, sy0 = R.h / HH;
   const x0 = R.x + R.w / 2 - HCX, y0 = R.y + R.h / 2 - HCY;
   const dir = i % 2 ? -1 : 1;
@@ -660,27 +662,29 @@ ALL.forEach((id, i) => {
   burst(fe - 0.05, HCX, HCY, { n: 24, spd: 330, life: 0.9 });
   // presentation: photo, name, information
   tl.to(h, { rotationY: 180 * dir + 5 * dir, y: -8, duration: ret - fe, ease: 'sine.inOut' }, fe);
-  tl.fromTo(Hh.pbg, { scale: 1.14 }, { scale: 1, duration: 1.6, ease: 'power2.out', immediateRender: false }, fe - 0.3);
+  tl.fromTo(Hh.pbg, { scale: 1.16 }, { scale: 1, duration: SHOW + 0.3, ease: 'power2.out', immediateRender: false }, fe - 0.3);
   tl.fromTo(Hh.pp, { scale: 1.2, y: 46 }, { scale: 1, y: 0, duration: 1.2, ease: 'expo.out', immediateRender: false }, fe - 0.3);
+  tl.to(Hh.pp, { scale: 1.045, duration: ret - fe - 0.9, ease: 'sine.inOut' }, fe + 0.9);
   tl.fromTo(Hh.psh, { x: -220 }, { x: 560, duration: 0.8, ease: 'power1.inOut', immediateRender: false }, fe + 0.55);
+  tl.fromTo(Hh.psh, { x: -220 }, { x: 560, duration: 0.9, ease: 'power1.inOut', immediateRender: false }, fe + 1.75);
   tl.fromTo(Hh.gline, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power3.out', immediateRender: false }, fe - 0.15);
-  const st1 = Math.min(0.03, 0.45 / Hh.nameC.length);
+  const st1 = Math.min(0.035, 0.55 / Hh.nameC.length);
   Hh.nameC.forEach((c, k) => tl.fromTo(c, { opacity: 0, scale: 2.3, y: -16, filter: 'blur(4px)' },
     { opacity: 1, scale: 1, y: 0, filter: 'blur(0px)', duration: 0.36, ease: 'back.out(2.2)' }, fe - 0.2 + k * st1));
   sfx(fe - 0.2, 'stamp', { n: Hh.nameC.length, stagger: st1, loud: 0.8 });
-  const st2 = Math.min(0.012, 0.32 / Hh.roleC.length);
-  Hh.roleC.forEach((c, k) => tl.fromTo(c, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out' }, fe + 0.05 + k * st2));
-  tl.fromTo(Hh.pill, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2.6)' }, fe + 0.15);
-  sfx(fe + 0.15, 'pop');
+  const st2 = Math.min(0.014, 0.45 / Hh.roleC.length);
+  Hh.roleC.forEach((c, k) => tl.fromTo(c, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out' }, fe + 0.2 + k * st2));
+  tl.fromTo(Hh.pill, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2.6)' }, fe + 0.45);
+  sfx(fe + 0.45, 'pop');
   const st3 = Math.min(0.012, 0.25 / Hh.taC.length);
-  Hh.taC.forEach((c, k) => tl.fromTo(c, { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: 0.16, ease: 'power2.out' }, fe + 0.25 + k * st3));
-  const st4 = Math.min(0.022, 0.45 / Hh.tbC.length);
+  Hh.taC.forEach((c, k) => tl.fromTo(c, { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: 0.16, ease: 'power2.out' }, fe + 0.6 + k * st3));
+  const st4 = Math.min(0.025, 0.55 / Hh.tbC.length);
   Hh.tbC.forEach((c, k) => tl.fromTo(c, { opacity: 0, scale: 1.9, y: -8, filter: 'blur(3px) brightness(2)' },
-    { opacity: 1, scale: 1, y: 0, filter: 'blur(0px) brightness(1)', duration: 0.32, ease: 'back.out(2)' }, fe + 0.35 + k * st4));
-  sfx(fe + 0.35, 'type', { n: Hh.tbC.length, stagger: st4 });
+    { opacity: 1, scale: 1, y: 0, filter: 'blur(0px) brightness(1)', duration: 0.32, ease: 'back.out(2)' }, fe + 0.75 + k * st4));
+  sfx(fe + 0.75, 'type', { n: Hh.tbC.length, stagger: st4 });
   if (Hh.qC.length) {
-    const st5 = Math.min(0.01, 0.38 / Hh.qC.length);
-    Hh.qC.forEach((c, k) => tl.fromTo(c, { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out' }, fe + 0.6 + k * st5));
+    const st5 = Math.min(0.012, 0.5 / Hh.qC.length);
+    Hh.qC.forEach((c, k) => tl.fromTo(c, { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out' }, fe + 1.2 + k * st5));
   }
   // back to its place
   tl.to(h, { x: x0, y: y0, scaleX: sx0, scaleY: sy0, rotationY: 360 * dir, rotationX: 0, duration: RET, ease: 'power3.in' }, ret);
