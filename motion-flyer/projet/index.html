@@ -40,15 +40,11 @@
   .slot { position: absolute; box-sizing: border-box; border: 2px dashed rgba(255, 214, 140, .9); background: rgba(18, 4, 52, .62);
     box-shadow: 0 0 16px rgba(255, 190, 90, .55), inset 0 0 18px rgba(255, 190, 90, .35); opacity: 0; }
   /* organizer 3D */
-  #orgHero { position: absolute; transform-origin: 50% 50%; opacity: 0; }
+  #orgHero { position: absolute; }
   #orgHero > .img, #orgHero > .light { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
   #orgHero > .light { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; mix-blend-mode: screen;
     background: linear-gradient(100deg, rgba(255,255,255,0) 41%, rgba(255,236,200,.32) 48%, rgba(255,255,255,.55) 50%, rgba(255,236,200,.32) 52%, rgba(255,255,255,0) 59%);
     background-size: 320% 100%; background-repeat: no-repeat; }
-  #orgHero > .rays2 { position: absolute; left: 50%; top: 45%; }
-  #orgSlotWrap { position: absolute; opacity: 0; filter: drop-shadow(0 0 5px rgba(255, 196, 100, .95)) drop-shadow(0 0 16px rgba(255, 160, 60, .5)); }
-  #orgSlotWrap > div { position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
-    background: radial-gradient(ellipse 60% 55% at 60% 35%, rgba(70, 25, 150, .95), rgba(16, 3, 45, .96)); }
   .orgFlash { position: absolute; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; background: #fff; mix-blend-mode: screen; opacity: 0; }
   .shock { position: absolute; border-radius: 50%; border: 4px solid rgba(255, 226, 160, .95);
     box-shadow: 0 0 30px rgba(255, 190, 90, .9), inset 0 0 22px rgba(255, 190, 90, .7); opacity: 0; }
@@ -206,11 +202,20 @@ function burst(t, x, y, o = {}) { bursts.push(Object.assign({ t, x, y, n: 26, sp
 const bgWrap = div('wrap', L('bg_ext')); { const e = new Image(); e.src = A + L('bg_ext').src; bgWrap.appendChild(e); imgs.push(e); }
 const rays = div('rays', null, cam, { left: '905px', top: '250px' });
 const aura = div('', null); aura.id = 'aura';
-// empty silhouette left on the poster while the organizer is lifted
+// organizer: flyer layer + the sharper cut-out from the gala visual exactly on top of it
 const OL = L('organizer_disp');
-const orgSlotWrap = div('', OL); orgSlotWrap.id = 'orgSlotWrap';
-div('', null, orgSlotWrap, { WebkitMaskImage: `url(${A + OL.src})`, maskImage: `url(${A + OL.src})` });
-const org = wrap(OL);
+const orgGroup = div('wrap', { x: 0, y: 0, w: W, h: H }); orgGroup.style.transformOrigin = '880px 420px';
+const org = wrap(OL, orgGroup);
+const OH = L('org_hero');
+const orgHero = div('', OH, orgGroup); orgHero.id = 'orgHero';
+const ohImg = new Image(); ohImg.src = A + OH.src; ohImg.className = 'img'; imgs.push(ohImg);
+const mtx = `matrix(${OH.matrix.join(',')})`;
+Object.assign(ohImg.style, { width: OH.iw + 'px', height: OH.ih + 'px', transform: mtx });
+orgHero.appendChild(ohImg);
+const ohLight = div('light', null, orgHero, { width: OH.iw + 'px', height: OH.ih + 'px', transform: mtx,
+  WebkitMaskImage: `url(${A + OH.src})`, maskImage: `url(${A + OH.src})`, backgroundPosition: '100% 0' });
+const orgFlash = div('orgFlash', OL, cam, { WebkitMaskImage: `url(${A + OL.src})`, maskImage: `url(${A + OL.src})` });
+const orgShock = div('shock', { x: 880 - 60, y: 300 - 60, w: 120, h: 120 });
 
 // ---- vector logo (traced from the gala visual), in flyer coordinates
 const logoGroup = div('wrap', { x: 0, y: 0, w: W, h: H }); logoGroup.style.transformOrigin = '290px 168px';
@@ -361,30 +366,7 @@ const dateBar = wrap(L('datebar'));
 const seps = [wrap(L('sep0')), wrap(L('sep1'))];
 ['d_day', 'd_date', 'd_place', 'd_room', 'd_reg', 'd_phone'].forEach(id => buildText(id));
 
-// ---- organizer, sharper cut-out from the gala visual (registered on the flyer)
-const OH = L('org_hero');
-const orgHero = div('', OH); orgHero.id = 'orgHero';
-const ORG_C = [840 - OH.x, 330 - OH.y];                 // pivot: chest / face area
-orgHero.style.transformOrigin = `${ORG_C[0]}px ${ORG_C[1]}px`;
-const rays2 = div('rays rays2', null, orgHero, { left: ORG_C[0] + 'px', top: (ORG_C[1] - 60) + 'px' });
-const ohImg = new Image(); ohImg.src = A + OH.src; ohImg.className = 'img'; imgs.push(ohImg);
-const mtx = `matrix(${OH.matrix.join(',')})`;
-Object.assign(ohImg.style, { width: OH.iw + 'px', height: OH.ih + 'px', transform: mtx });
-orgHero.appendChild(ohImg);
-const ohLight = div('light', null, orgHero, { width: OH.iw + 'px', height: OH.ih + 'px', transform: mtx,
-  WebkitMaskImage: `url(${A + OH.src})`, maskImage: `url(${A + OH.src})`, backgroundPosition: '100% 0' });
-const ohShade = div('shade', null, orgHero, { position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', width: OH.iw + 'px', height: OH.ih + 'px', transform: mtx,
-  WebkitMaskImage: `url(${A + OH.src})`, maskImage: `url(${A + OH.src})`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', opacity: 0 });
-// light follows the 3D rotation: the side turning away darkens, the facing side catches a warm light
-updaters.push(() => {
-  const ry = gsap.getProperty(orgHero, 'rotationY'), k = Math.min(1, Math.abs(ry) / 30);
-  const dark = `rgba(12,2,40,${(0.55 * k).toFixed(3)})`, lite = `rgba(255,226,180,${(0.28 * k).toFixed(3)})`;
-  ohShade.style.opacity = k > 0.01 ? 1 : 0;
-  ohShade.style.background = ry > 0 ? `linear-gradient(90deg, ${lite} 0%, rgba(0,0,0,0) 45%, ${dark} 100%)` : `linear-gradient(90deg, ${dark} 0%, rgba(0,0,0,0) 55%, ${lite} 100%)`;
-  rays2.style.translate = `${(-ry * 4).toFixed(1)}px 0px`;
-});
-const orgFlash = div('orgFlash', OL, cam, { WebkitMaskImage: `url(${A + OL.src})`, maskImage: `url(${A + OL.src})` });
-const orgShock = div('shock', { x: 840 - 60, y: 330 - 60, w: 120, h: 120 });
+
 
 // ---- hero cards (one per speaker), they fly above everything
 const SPK = {
@@ -443,13 +425,13 @@ for (const id of ALL) {
 const orig = wrap(L('original')); orig.style.opacity = 0;
 
 // ---------------------------------------------------------------- camera
-const C = { x: 372, y: 415, z: 1.44, r: 0 };
+const C = { x: 372, y: 415, z: 1.44, r: 0, ox: 0 };   // ox: extra room allowed past the right edge (face close-ups)
 function camTo(t, x, y, z, dur, ease = 'power3.inOut', r = 0) { tl.to(C, { x, y, z, r, duration: dur, ease }, t); }
 function camSet(t, x, y, z, r = 0) { tl.set(C, { x, y, z, r }, t); }
 function camXY() {
   let { x, y, z } = C;
   const hw = W / (2 * z), hh = H / (2 * z);
-  x = Math.min(Math.max(x, hw - 20), W - hw);
+  x = Math.min(Math.max(x, hw - 20), W - hw + C.ox);
   y = Math.min(Math.max(y, hh - 20), H - hh + 130);
   if (z <= 1.0001) { x = W / 2; y = H / 2; }
   return [x, y, z];
@@ -466,7 +448,7 @@ function applyCam(time) {
   cam.style.transform = `translate(${W / 2 + sx}px, ${H / 2 + sy}px) rotate(${C.r + sr}deg) scale(${z}) translate(${-x}px, ${-y}px)`;
   const k = Math.min(1, Math.max(0, (z - 1) / 0.35));
   bgWrap.style.transform = `translate(${(x - W / 2) * 0.10 * k}px, ${(y - H / 2) * 0.07 * k}px) scale(${1 + 0.05 * k})`;
-  org.style.translate = `${-(x - W / 2) * 0.025 * k}px ${-(y - H / 2) * 0.02 * k}px`;
+  orgGroup.style.translate = `${-(x - W / 2) * 0.025 * k}px ${-(y - H / 2) * 0.02 * k}px`;
 }
 const toScreen = (fx, fy) => { const [x, y, z] = camXY(); return [(W / 2 + (fx - x) * z) * S, (H / 2 + (fy - y) * z) * S]; };
 
@@ -539,64 +521,42 @@ type('theme_sub', T0 + 2.65, { stagger: 0.015 });
 shine('theme', T0 + 3.25, 0.8);
 camTo(T0 + 1.3, 372, 340, 1.58, 2.5, 'sine.inOut');
 
-// ---- 2. ORGANIZER: appears, peels off the poster, comes forward in 3D, sticks back
+// ---- 2. ORGANIZER: lands and sticks onto the poster, then the camera zooms on his face
 const F1 = T0 + 3.95;
 sfx(F1 - 0.55, 'riser', { dur: 0.6 });
 tl.fromTo('#flash', { opacity: 0 }, { opacity: 0.95, duration: 0.14, ease: 'power2.in' }, F1 - 0.14);
 tl.to('#flash', { opacity: 0, duration: 0.55, ease: 'power2.out' }, F1);
 sfx(F1, 'boom');
 camSet(F1, 850, 330, 1.5, 1.2);
-camTo(F1, 845, 360, 1.36, 1.1, 'power2.out', 0);
-tl.fromTo(org, { opacity: 0, y: 150, scale: 1.14, filter: 'blur(16px) brightness(2.4)', transformOrigin: '50% 100%' },
-  { opacity: 1, y: 0, scale: 1, filter: 'blur(0px) brightness(1)', duration: 1.2, ease: 'expo.out' }, F1 - 0.05);
-tl.fromTo(aura, { opacity: 0, scale: 0.6 }, { opacity: 0.9, scale: 1, duration: 1.4, ease: 'power2.out' }, F1);
+camTo(F1, 845, 360, 1.32, 0.65, 'power2.out', 0);
+const OSTK = F1 + 0.34;   // he sticks onto the poster
+tl.fromTo(orgGroup, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'none' }, F1 - 0.08);
+tl.fromTo(orgGroup, { scale: 1.32, y: -30, filter: 'blur(14px) brightness(2.3)' },
+  { scale: 1, y: 0, filter: 'blur(0px) brightness(1)', duration: OSTK - F1 + 0.08, ease: 'power3.in' }, F1 - 0.08);
+sfx(F1 - 0.05, 'whoosh', { pan: 0.4, low: 1 });
+tl.fromTo(orgFlash, { opacity: 0.9 }, { opacity: 0, duration: 0.55, ease: 'power2.out', immediateRender: false }, OSTK);
+tl.fromTo(orgShock, { opacity: 1, scale: 0.4 }, { opacity: 0, scale: 7, duration: 0.8, ease: 'power2.out', immediateRender: false }, OSTK);
+sfx(OSTK, 'stick', { big: 1 }); shake(OSTK, 7, 0.4);
+burst(OSTK, 880, 300, { n: 40, spd: 380, life: 1.1 });
+tl.fromTo(aura, { opacity: 0, scale: 0.6 }, { opacity: 0.9, scale: 1, duration: 1.4, ease: 'power2.out' }, OSTK);
 const raysTw = tl.fromTo(rays, { rotation: -10 }, { rotation: 25, duration: 15, ease: 'none' }, F1);
-tl.fromTo(rays, { opacity: 0 }, { opacity: 0.22, duration: 1.5, ease: 'power1.out' }, F1);
-sfx(F1 + 0.1, 'whoosh', { pan: 0.4, low: 1 });
-shine('org', F1 + 0.6, 0.8, { sound: false });
-// peel off
-const PEEL0 = F1 + 1.2;
-camTo(PEEL0 - 0.1, W / 2, H / 2, 1.0, 0.9, 'power2.inOut');
-tl.set(orgHero, { opacity: 1 }, PEEL0);
-tl.to(org, { opacity: 0, duration: 0.3, ease: 'power1.in' }, PEEL0);
-tl.fromTo(orgSlotWrap, { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, PEEL0);
-tl.to([aura, rays], { opacity: 0, duration: 0.3 }, PEEL0);
-tl.fromTo(orgHero, { scale: 1, rotationX: 0, rotationY: 0, x: 0, y: 0, filter: 'drop-shadow(0px 0px 0px rgba(5,0,20,0)) drop-shadow(0px 0px 0px rgba(255,200,110,0))' },
-  { scale: 1.05, rotationX: 16, y: -8, filter: 'drop-shadow(0px 26px 26px rgba(5,0,20,0.7)) drop-shadow(0px 0px 7px rgba(255,200,110,0.95))', duration: 0.45, ease: 'power2.out', immediateRender: false }, PEEL0);
-sfx(PEEL0, 'peel');
-// come forward, 3D swing
-const FWD0 = PEEL0 + 0.45;
-const OX = 527 - 840, OY = 610 - 330;
-tl.to(orgHero, { x: OX, y: OY, scale: 1.36, rotationX: -8, rotationY: 34, duration: 0.85, ease: 'power3.inOut' }, FWD0);
-tl.to(orgHero, { filter: 'drop-shadow(0px 48px 40px rgba(5,0,20,0.75)) drop-shadow(0px 0px 10px rgba(255,200,110,0.95))', duration: 0.85 }, FWD0);
-tl.to(dim, { opacity: 0.6, duration: 0.7, ease: 'power2.out' }, FWD0);
-tl.fromTo(rays2, { opacity: 0, rotation: 0, scale: 0.6 }, { opacity: 0.55, rotation: 40, scale: 1.1, duration: 2.6, ease: 'power1.out', immediateRender: false }, FWD0 + 0.2);
-sfx(FWD0, 'whoosh', { pan: -0.4, low: 1 });
-burst(FWD0 + 0.35, 527, 520, { n: 46, spd: 420, life: 1.3, size: 1.3 });
-const HOLD0 = FWD0 + 0.85, HOLD = 1.3;
-tl.to(orgHero, { rotationY: -30, rotationX: 7, scale: 1.42, y: OY - 18, duration: HOLD, ease: 'sine.inOut' }, HOLD0);
-tl.fromTo(ohLight, { backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0', duration: 1.0, ease: 'power1.inOut', immediateRender: false }, HOLD0 + 0.1);
-sfx(HOLD0 + 0.1, 'shine');
-// back onto the poster
-const RET0 = HOLD0 + HOLD;
-tl.to(orgHero, { x: 0, y: 0, scale: 1, rotationX: 0, rotationY: 0, duration: 0.6, ease: 'power3.in' }, RET0);
-tl.to(orgHero, { filter: 'drop-shadow(0px 0px 0px rgba(5,0,20,0)) drop-shadow(0px 0px 0px rgba(255,200,110,0))', duration: 0.6, ease: 'power2.in' }, RET0);
-tl.to(rays2, { opacity: 0, duration: 0.45 }, RET0);
-tl.to(dim, { opacity: 0, duration: 0.6, ease: 'power2.in' }, RET0);
-sfx(RET0 + 0.05, 'whoosh', { pan: 0.4, soft: 1 });
-const STICK = RET0 + 0.6;
-tl.set(org, { opacity: 1 }, STICK);
-tl.set(orgSlotWrap, { opacity: 0 }, STICK);
-tl.to(orgHero, { opacity: 0, duration: 0.2 }, STICK);
-tl.fromTo(orgFlash, { opacity: 0.95 }, { opacity: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, STICK);
-tl.fromTo(orgShock, { opacity: 1, scale: 0.4 }, { opacity: 0, scale: 7, duration: 0.8, ease: 'power2.out', immediateRender: false }, STICK);
-tl.fromTo([aura, rays], { opacity: 0 }, { opacity: (i) => i ? 0.22 : 0.9, duration: 0.6, immediateRender: false }, STICK);
-sfx(STICK, 'stick', { big: 1 }); shake(STICK, 8, 0.45);
-burst(STICK, 840, 360, { n: 40, spd: 380, life: 1.1 });
+tl.fromTo(rays, { opacity: 0 }, { opacity: 0.22, duration: 1.5, ease: 'power1.out' }, OSTK);
+// zoom 1: slow push-in onto his face, a light passes over him
+const FX = 905, FY = 225;
+tl.to(C, { ox: 70, duration: 1.2, ease: 'sine.inOut' }, OSTK + 0.35);
+camTo(OSTK + 0.35, FX, FY + 15, 1.95, 1.6, 'sine.inOut', -1.0);
+tl.fromTo(ohLight, { backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0', duration: 1.1, ease: 'power1.inOut', immediateRender: false }, OSTK + 1.0);
+sfx(OSTK + 1.0, 'shine');
+// zoom 2: punch-in on the smile
+const Z2 = OSTK + 2.05;
+camTo(Z2, FX, FY + 20, 2.35, 0.3, 'power3.out', 0.5);
+sfx(Z2 - 0.08, 'whoosh', { pan: 0.3, soft: 1 }); sfx(Z2 + 0.12, 'impact', { soft: 1 }); shake(Z2 + 0.15, 2.5, 0.3);
+burst(Z2 + 0.1, FX, FY + 20, { n: 22, spd: 300, life: 0.9 });
+camTo(Z2 + 0.3, FX, FY + 10, 2.25, 0.75, 'sine.inOut', 0);
 // badge
-const B0 = STICK + 0.35;
-camTo(STICK - 0.05, 845, 470, 1.25, 0.6, 'power2.out');
-camTo(B0 + 0.2, 840, 640, 1.38, 1.2, 'power2.inOut');
+const B0 = Z2 + 1.4;
+tl.to(C, { ox: 0, duration: 1.1, ease: 'sine.inOut' }, B0 - 0.35);
+camTo(B0 - 0.35, 840, 640, 1.38, 1.3, 'power2.inOut');
 tl.fromTo(coin, { opacity: 0, y: -330, rotationY: 900, scale: 1.4 },
   { opacity: 1, y: 0, rotationY: 0, scale: 1, duration: 0.85, ease: 'power3.out' }, B0);
 sfx(B0, 'whoosh', { pan: 0.6, soft: 1 }); sfx(B0 + 0.62, 'coin');
@@ -765,8 +725,8 @@ function drawFx(t) {
   };
   const pulse = (c, w) => Math.exp(-(((t - c) / w) ** 2));
   leak(VW * (0.1 + 0.08 * Math.sin(t * 0.3)), VH * 0.08, 700, 'rgba(255,120,60,A)', 0.12 * calm + 0.35 * pulse(0.4, 0.8) + 0.25 * pulse(F1, 0.5) + 0.3 * pulse(R0, 0.6));
-  leak(VW * (0.95 - 0.1 * Math.sin(t * 0.21)), VH * (0.85 + 0.05 * Math.cos(t * 0.4)), 800, 'rgba(255,60,200,A)', 0.10 * calm + 0.25 * pulse(F1, 0.6) + 0.25 * pulse(R0, 0.7) + 0.2 * pulse(STICK, 0.4));
-  leak(VW * 0.5, VH * 0.5, 900, 'rgba(255,200,120,A)', 0.35 * pulse(R0 + 0.1, 0.35) + 0.18 * pulse(STICK, 0.25));
+  leak(VW * (0.95 - 0.1 * Math.sin(t * 0.21)), VH * (0.85 + 0.05 * Math.cos(t * 0.4)), 800, 'rgba(255,60,200,A)', 0.10 * calm + 0.25 * pulse(F1, 0.6) + 0.25 * pulse(R0, 0.7) + 0.2 * pulse(OSTK, 0.4));
+  leak(VW * 0.5, VH * 0.5, 900, 'rgba(255,200,120,A)', 0.35 * pulse(R0 + 0.1, 0.35) + 0.18 * pulse(OSTK, 0.25));
   for (const b of bokeh) {
     let x = (b.x - px * 0.35 * b.d + Math.sin(t * 0.25 + b.ph) * 40) % (VW + 300); if (x < -150) x += VW + 300;
     let y = (b.y - py * 0.35 * b.d - t * b.v) % (VH + 300); if (y < -150) y += VH + 300;
@@ -818,7 +778,7 @@ for (const id of ALL) {
   Hh.fit = { fs, k: +k.toFixed(2) };
 }
 window.DURATION = DURATION;
-window.DBG = { F1, PEEL0, FWD0, HOLD0, RET0, STICK, B0, O0, subEnd, S0, SP0, PER, SPEND, D0, R0, T0, heroes, tl, C };
+window.DBG = { F1, OSTK, Z2, B0, O0, subEnd, S0, SP0, PER, SPEND, D0, R0, T0, heroes, tl, C };
 window.SFX = SFX;
 window.renderFrame = (t) => {
   tl.seek(t, false);
