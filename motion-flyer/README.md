@@ -1,57 +1,65 @@
 # Motion flyer : Journée Internationale de la Positivité 2026
 
-Animation motion design de l'affiche « organisateur + orateurs positifs » (flyer n°3),
-inspirée du style de la vidéo de référence : caméra virtuelle en gros plans, texte qui
-s'écrit lettre par lettre, flashs lumineux, particules dorées, révélation finale de l'affiche complète.
+Animation motion design de l'affiche « organisateur + orateurs positifs » (flyer n°3).
+Version 2 : organisateur détouré depuis le visuel du dîner gala, logo écrit à la plume,
+présentation en grand de chaque orateur avant qu'il retourne se coller sur l'affiche.
 
 ## Vidéos finales (`rendu/`)
 
 | Fichier | Format | Usage |
 |---|---|---|
-| `JIP2026_motion_flyer_4x5.mp4` | 1080×1312 (format de l'affiche), 30 i/s, 30 s, avec sound design | Facebook, Instagram (fil), WhatsApp |
+| `JIP2026_motion_flyer_4x5.mp4` | 1080×1312 (format de l'affiche), 30 i/s, ≈ 59 s, avec sound design | Facebook, Instagram (fil), WhatsApp |
 | `JIP2026_motion_flyer_4x5_sans_son.mp4` | identique, sans audio | pour ajouter votre musique (CapCut, etc.) |
 | `JIP2026_motion_flyer_story_9x16.mp4` | 1080×1920, avec sound design | Statut WhatsApp, Story, TikTok, Reels |
 
-## Déroulé (≈ 30 s)
+## Déroulé (≈ 59 s)
 
 | Temps | Scène |
 |---|---|
-| 0 – 3 s | Ouverture au noir, le logo se forme au centre (icône qui tourne, lettres qui se posent une à une), reflet lumineux, puis le logo glisse à sa place |
-| 3 – 6 s | Cadre du thème qui se dessine, pastille « THÈME OFFICIEL 2026 », titre écrit lettre par lettre, sous-titre tapé avec curseur |
-| 6 – 10 s | Flash, l'organisateur apparaît (montée + mise au point + halo), la pièce dorée tombe en tournant, le badge « COACH POSITIF » se déroule |
-| 10 – 12 s | « LES ORATEURS POSITIFS » + « Ils parleront de la puissance… » écrits |
-| 12 – 15 s | Les 5 cadres du haut arrivent un à un de différentes directions et se collent à leur place (impact, onde, nom + thème écrits) |
-| 15 – 19 s | Le panneau du bas s'ouvre, les 7 orateurs arrivent un à un et se collent côte à côte |
-| 19 – 23 s | Bande d'infos : DIMANCHE 06.12.2026 · AZALAÏ HÔTEL SALLE DIMAKO · INSCRIPTIONS 64 14 00 63 |
-| 23 – 30 s | Grand flash, l'affiche complète apparaît, recul lent de caméra, reflets ; dernière image = l'affiche d'origine |
+| 0 – 3,8 s | **Logo** en gros plan : l'anneau orange se trace, la carte du monde en points apparaît par balayage, l'Afrique puis le personnage se dessinent ; le texte **s'écrit lettre par lettre** (une plume lumineuse trace le contour de chaque lettre, puis l'encre la remplit), POSITIVITÉ en doré, reflet, puis le logo se place |
+| 3,8 – 7,8 s | Cadre du thème qui se dessine, pastille « THÈME OFFICIEL 2026 », titre lettre par lettre, sous-titre tapé |
+| 7,8 – 12,2 s | **Organisateur** (détouré du visuel gala) : apparition au flash, il **se décolle de l'affiche** (sa silhouette vide reste visible), **vient en avant en 3D** (rotation, lumière qui suit la rotation, rayons, particules), puis **retourne se coller** (flash, onde de choc) |
+| 12,2 – 14,4 s | La pièce dorée tombe, le badge « COACH POSITIF » se déroule |
+| 14,4 – 16,4 s | « LES ORATEURS POSITIFS » + « Ils parleront de la puissance… » |
+| 16,4 – 17,5 s | Les 12 cadres se posent sur l'affiche, en attente (assombris) |
+| 17,5 – 50,5 s | **Pour chacun des 12 orateurs** (2,75 s) : le cadre se décolle, vient en grand au centre en se retournant, et présente l'orateur : photo animée (relief 2,5D, reflet), **nom** frappé lettre par lettre, fonction, « Il parlera de… », thème, citation. Puis il repart, se retourne et **se colle à sa place** (flash, anneau) ; son nom et son thème s'écrivent sur l'affiche |
+| 50,5 – 55 s | Bande d'infos : DIMANCHE 06.12.2026 · AZALAÏ HÔTEL SALLE DIMAKO · INSCRIPTIONS 64 14 00 63 |
+| 55 – 59,5 s | Grand flash, l'affiche complète apparaît, recul lent de caméra, reflets ; dernière image = l'affiche d'origine |
 
-L'ordre des orateurs suit l'affiche : rangée du haut de gauche à droite (Alabibou Hamidou,
+Ordre des orateurs (celui de l'affiche) : rangée du haut de gauche à droite (Alabibou Hamidou,
 Jonas Nonguierma, Coach Sylvie Ilboudo, Tapsoba Patrice Yacouba, Ousseni Kontogomdé), puis rangée
 du bas (Tiraogo Billbaaba, Sylvain Windelassida Compaoré, Roger Bila Kabore, Soulama le Burkinabè,
 Coach Omar Nana, Coach Bagayan A. Rachid, Neya Cedric).
+Les fonctions, thèmes et citations des grandes cartes viennent de l'affiche « liste des orateurs ».
 
 ## Comment c'est fait
 
-1. `scripts/extract.py` découpe l'affiche (JPEG aplati) en calques : fond nettoyé (zones vides
-   reconstruites), organisateur détouré (modèle de segmentation + courbe de découpe mesurée),
-   chaque cadre d'orateur, chaque élément graphique, et **chaque texte découpé lettre par lettre**
-   avec son anticrénelage. Remis ensemble, les calques redonnent l'affiche d'origine.
+1. `scripts/extract.py` découpe l'affiche (JPEG aplati) en calques : fond nettoyé, organisateur,
+   chaque cadre d'orateur, chaque élément graphique, et chaque texte découpé lettre par lettre.
 2. `scripts/masks.py` prépare les masques des reflets lumineux et le fond élargi pour la caméra.
-3. `projet/index.html` contient l'animation (GSAP) : caméra virtuelle, vols 3D des cadres,
-   écriture des textes, flashs, particules.
-4. `projet/render.js` rend la vidéo image par image (Chromium + Playwright) avec 4 sous-images par
-   image pour un vrai flou de mouvement, encodage H.264 via ffmpeg.
-5. `scripts/sfx.py` synthétise le sound design (whooshs, impacts, clics d'écriture, scintillements,
-   montées/flashs) calé sur les événements de l'animation. Aucun son ni musique sous droits.
+3. `scripts/register.py` cale le visuel gala sur l'affiche (points SIFT) ; les matrices utilisées
+   sont dans `sources/gala_to_flyer.npy` et `sources/gala_logo_to_flyer.npy`.
+4. `scripts/org_hero.py` détoure l'organisateur dans le visuel gala (plus net) et le place exactement
+   sur l'affiche ; il prépare aussi le calque d'affichage de l'organisateur.
+5. `scripts/logo_vec.py` vectorise le logo depuis le visuel gala (2× plus grand) : chaque lettre devient
+   un tracé SVG, ce qui permet de l'écrire à la plume en restant net en gros plan.
+6. `scripts/speakers.py` détoure les 12 photos de l'affiche « liste des orateurs » (meilleure
+   résolution) : fond et personne séparés pour l'effet de relief.
+7. `projet/index.html` contient l'animation (GSAP, police Outfit incluse) ; `projet/render.js` la rend
+   image par image (Chromium + Playwright) avec 4 sous-images par image pour un vrai flou de mouvement.
+8. `scripts/sfx.py` synthétise le sound design (plume, décollage, collage, whooshs, impacts, nappe
+   musicale discrète) calé sur les événements de l'animation. Aucun son ni musique sous droits.
 
 ### Re-générer
 
 ```bash
 pip install opencv-python-headless rembg onnxruntime scipy pillow numpy
 python3 scripts/extract.py && python3 scripts/masks.py projet/assets
-cd projet && ./render_all.sh          # rendu par segments de 5 s (reprend où il s'est arrêté), écrit aussi sfx.json
+python3 scripts/org_hero.py && python3 scripts/logo_vec.py && python3 scripts/speakers.py
+cd projet && ./render_all.sh          # rendu par segments de 5 s en parallèle (reprend où il s'est arrêté), écrit aussi sfx.json
 python3 ../scripts/sfx.py sfx.json ../rendu/sfx.wav
 ffmpeg -i ../rendu/video_sans_son.mp4 -i ../rendu/sfx.wav -c:v copy -c:a aac -b:a 192k -shortest ../rendu/video.mp4
 ```
 
-Les horaires des scènes se modifient dans la section `TIMELINE` de `projet/index.html`.
+Les horaires des scènes se modifient dans la section `TIMELINE` de `projet/index.html` ; les textes
+des grandes cartes d'orateurs dans l'objet `SPK`.

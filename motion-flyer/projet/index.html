@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <title>Motion flyer - Journée Internationale de la Positivité</title>
 <style>
+  @font-face { font-family: 'Outfit'; font-weight: 400; src: url(fonts/outfit-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Outfit'; font-weight: 500; src: url(fonts/outfit-latin-500-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Outfit'; font-weight: 600; src: url(fonts/outfit-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Outfit'; font-weight: 700; src: url(fonts/outfit-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Outfit'; font-weight: 800; src: url(fonts/outfit-latin-800-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Outfit'; font-weight: 900; src: url(fonts/outfit-latin-900-normal.woff2) format('woff2'); }
   html, body { margin: 0; background: #000; overflow: hidden; }
   #view { position: relative; width: 1080px; height: 1312px; overflow: hidden; background: #12052e; }
   #stage { position: absolute; left: 0; top: 0; width: 1054px; height: 1280px; transform-origin: 0 0; }
@@ -23,12 +29,60 @@
     background: radial-gradient(ellipse 75% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(8,0,24,.55) 100%); }
   #flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, #fff6e6 45%, #ffd9a8 100%); opacity: 0; pointer-events: none; }
   #black { position: absolute; inset: 0; background: #000; pointer-events: none; }
-  #rays { position: absolute; left: 905px; top: 250px; width: 1600px; height: 1600px; margin: -800px 0 0 -800px; opacity: 0;
+  .rays { position: absolute; width: 1600px; height: 1600px; margin: -800px 0 0 -800px; opacity: 0;
     background: repeating-conic-gradient(from 0deg, rgba(255,240,255,.55) 0deg 4deg, rgba(255,255,255,0) 4deg 15deg);
     -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 25%, rgba(0,0,0,0) 60%);
     mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 25%, rgba(0,0,0,0) 60%); mix-blend-mode: screen; }
   #aura { position: absolute; left: 520px; top: -120px; width: 760px; height: 900px; opacity: 0; mix-blend-mode: screen;
     background: radial-gradient(ellipse 50% 48% at 50% 45%, rgba(255,220,255,.55) 0%, rgba(190,120,255,.25) 45%, rgba(120,40,255,0) 75%); }
+  #dim { position: absolute; left: -300px; top: -300px; width: 1654px; height: 1880px; background: #0c0226; opacity: 0; pointer-events: none; }
+  /* empty place left on the poster while an element is lifted */
+  .slot { position: absolute; box-sizing: border-box; border: 2px dashed rgba(255, 214, 140, .9); background: rgba(18, 4, 52, .62);
+    box-shadow: 0 0 16px rgba(255, 190, 90, .55), inset 0 0 18px rgba(255, 190, 90, .35); opacity: 0; }
+  /* organizer 3D */
+  #orgHero { position: absolute; transform-origin: 50% 50%; opacity: 0; }
+  #orgHero > .img, #orgHero > .light { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #orgHero > .light { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; mix-blend-mode: screen;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 41%, rgba(255,236,200,.32) 48%, rgba(255,255,255,.55) 50%, rgba(255,236,200,.32) 52%, rgba(255,255,255,0) 59%);
+    background-size: 320% 100%; background-repeat: no-repeat; }
+  #orgHero > .rays2 { position: absolute; left: 50%; top: 45%; }
+  #orgSlotWrap { position: absolute; opacity: 0; filter: drop-shadow(0 0 5px rgba(255, 196, 100, .95)) drop-shadow(0 0 16px rgba(255, 160, 60, .5)); }
+  #orgSlotWrap > div { position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+    background: radial-gradient(ellipse 60% 55% at 60% 35%, rgba(70, 25, 150, .95), rgba(16, 3, 45, .96)); }
+  .orgFlash { position: absolute; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; background: #fff; mix-blend-mode: screen; opacity: 0; }
+  .shock { position: absolute; border-radius: 50%; border: 4px solid rgba(255, 226, 160, .95);
+    box-shadow: 0 0 30px rgba(255, 190, 90, .9), inset 0 0 22px rgba(255, 190, 90, .7); opacity: 0; }
+  /* hero speaker cards */
+  .hero { position: absolute; transform-style: preserve-3d; transform-origin: 50% 50%; visibility: hidden; }
+  .face { position: absolute; left: 0; top: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .front > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  .back { transform: rotateY(180deg); border-radius: 26px;
+    background: linear-gradient(150deg, #fff3cf 0%, #f2b552 20%, #b8711d 42%, #ffe6a6 60%, #e59a35 80%, #fff0c4 100%);
+    box-shadow: 0 40px 70px rgba(8, 0, 25, .65), 0 0 60px rgba(255, 190, 90, .35); }
+  .back > .in { position: absolute; left: 6px; top: 6px; right: 6px; bottom: 6px; border-radius: 21px; overflow: hidden;
+    background: linear-gradient(180deg, #4b14b6 0%, #35098a 55%, #23055c 100%); }
+  .photo { position: absolute; left: 0; top: 0; width: 100%; height: 470px; overflow: hidden; }
+  .photo > img { position: absolute; left: -31px; top: 0; width: 520px; height: 450px; transform-origin: 50% 100%; }
+  .photo > .pshine { position: absolute; top: -10%; height: 120%; width: 40%; left: 0;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,250,235,.45) 50%, rgba(255,255,255,0) 100%); mix-blend-mode: screen; }
+  .scrim { position: absolute; left: 0; right: 0; top: 300px; height: 172px;
+    background: linear-gradient(180deg, rgba(60, 14, 160, 0) 0%, rgba(60, 14, 160, .55) 45%, rgba(75, 20, 182, .97) 100%); }
+  .hname { position: absolute; left: 12px; right: 12px; bottom: 246px; text-align: center; color: #fff; white-space: nowrap;
+    font: 800 38px/1.04 Outfit, sans-serif; letter-spacing: .5px;
+    text-shadow: 0 3px 12px rgba(30, 0, 80, .85), 0 0 22px rgba(255, 190, 90, .35); }
+  .band { position: absolute; left: 14px; right: 14px; top: 476px; bottom: 10px; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; gap: 9px; }
+  .goldline { position: absolute; left: 0; top: 466px; width: 100%; height: 3px;
+    background: linear-gradient(90deg, rgba(255,210,120,0), #ffd27a 20%, #fff2c8 50%, #ffd27a 80%, rgba(255,210,120,0)); box-shadow: 0 0 12px rgba(255, 190, 90, .8); transform-origin: 50% 50%; }
+  .hrole { font: 500 17px/1.25 Outfit, sans-serif; color: #eadcff; text-wrap: balance; }
+  .hpill { font: 700 16.5px/1 Outfit, sans-serif; color: #3b1500; padding: 7px 22px 8px; border-radius: 20px;
+    background: linear-gradient(180deg, #ffe7a8, #f5b04c 55%, #e48f2a); box-shadow: 0 4px 14px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .7); }
+  .hta { font: 700 14px/1.2 Outfit, sans-serif; letter-spacing: 1.6px; color: #ffd28a; margin-top: 2px; }
+  .htb { font: 800 25px/1.12 Outfit, sans-serif; letter-spacing: .2px; margin-top: -5px; text-wrap: balance; }
+  .htb .c { background: linear-gradient(180deg, #fff3c2 0%, #ffcf5c 50%, #f39a2c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hq { font: 400 16px/1.3 Outfit, sans-serif; color: #fff; opacity: .95; text-wrap: balance; }
+  .w { display: inline-block; white-space: nowrap; }
+  .c { display: inline-block; }
 </style>
 </head>
 <body>
@@ -44,6 +98,7 @@
 (async function () {
 const A = 'assets/';
 const M = await (await fetch(A + 'manifest.json')).json();
+const LV = await (await fetch(A + 'logo_vec.json')).json();
 const W = M.w, H = M.h, VW = 1080, VH = 1312, S = VW / W;
 document.getElementById('stage').style.transform = `scale(${S})`;
 const cam = document.getElementById('cam');
@@ -51,6 +106,8 @@ const tl = gsap.timeline({ paused: true });
 const SFX = [];               // sound design cues, exported for the audio pass
 const sfx = (t, kind, extra = {}) => SFX.push(Object.assign({ t: +t.toFixed(3), kind }, extra));
 const shakes = [];            // camera shakes {t, amp, dur}
+const bursts = [];            // particle bursts {t, x, y (flyer space), n, spd, life, seed}
+const updaters = [];          // per-frame attribute writers (SVG pen, masks...)
 const imgs = [];
 
 // ---------------------------------------------------------------- builders
@@ -61,7 +118,7 @@ function img(p, parent = cam, cls = 'L') {
   parent.appendChild(e); imgs.push(e);
   return e;
 }
-function wrap(p, parent = cam) {          // positioned box containing an image at 0,0
+function wrap(p, parent = cam) {
   const d = document.createElement('div');
   d.className = 'wrap';
   Object.assign(d.style, { left: p.x + 'px', top: p.y + 'px', width: p.w + 'px', height: p.h + 'px' });
@@ -71,13 +128,21 @@ function wrap(p, parent = cam) {          // positioned box containing an image 
 }
 function div(cls, box, parent = cam, style = {}) {
   const d = document.createElement('div'); d.className = cls;
-  Object.assign(d.style, { left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px' }, style);
+  if (box) Object.assign(d.style, { left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px' });
+  Object.assign(d.style, style);
   parent.appendChild(d); return d;
 }
 const L = id => M.layers[id];
 const T = id => M.texts[id];
+const SVGNS = 'http://www.w3.org/2000/svg';
+function sv(tag, attrs = {}, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
 
-// ---------------------------------------------------------------- text animators
+// ---------------------------------------------------------------- text animators (flyer glyph bitmaps)
 const textEls = {};
 function buildText(id, parent = cam) {
   textEls[id] = T(id).pieces.map(p => img(p, parent));
@@ -91,7 +156,6 @@ function lineBoxes(id) {
   }
   return lines;
 }
-// letters slam onto the flyer one by one
 function stamp(id, t, o = {}) {
   const els = textEls[id], st = o.stagger ?? 0.04, sc = o.scale ?? 2.0, dur = o.dur ?? 0.42;
   els.forEach((e, i) => {
@@ -101,7 +165,6 @@ function stamp(id, t, o = {}) {
   sfx(t, 'stamp', { n: els.length, stagger: st, loud: o.loud ?? 1 });
   return t + (els.length - 1) * st + dur;
 }
-// handwriting / typewriter: letters appear left to right with a glowing caret
 function type(id, t, o = {}) {
   const els = textEls[id], st = o.stagger ?? 0.03, dur = o.dur ?? 0.22;
   const pcs = T(id).pieces, lines = lineBoxes(id);
@@ -115,10 +178,9 @@ function type(id, t, o = {}) {
   });
   const end = t + (els.length - 1) * st + dur;
   tl.to(c, { opacity: 0, duration: 0.25 }, end + 0.15);
-  sfx(t, 'type', { n: els.length, stagger: st });
+  if (o.sound !== false) sfx(t, 'type', { n: els.length, stagger: st });
   return end;
 }
-// small print: soft wipe from left to right
 function wipe(id, t, dur = 0.55) {
   for (const e of textEls[id]) {
     tl.fromTo(e, { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0.2 },
@@ -126,7 +188,6 @@ function wipe(id, t, dur = 0.55) {
   }
   return t + dur;
 }
-// light sweep across a group (mask = union alpha of the group)
 function shine(maskId, t, dur = 0.9, o = {}) {
   const m = M.masks[maskId];
   const box = div('shine', m, o.parent ?? cam, {
@@ -138,52 +199,157 @@ function shine(maskId, t, dur = 0.9, o = {}) {
   tl.fromTo(band, { x: -bw * 1.2 }, { x: m.w + bw * 0.2, duration: dur, ease: 'power1.inOut' }, t);
   if (o.sound !== false) sfx(t, 'shine');
 }
-// camera shake impulse
 function shake(t, amp = 6, dur = 0.35) { shakes.push({ t, amp, dur }); }
+function burst(t, x, y, o = {}) { bursts.push(Object.assign({ t, x, y, n: 26, spd: 260, life: 0.9, seed: bursts.length * 97 + 13, size: 1 }, o)); }
 
-// ---------------------------------------------------------------- scene graph (bottom -> top)
+// ================================================================ SCENE GRAPH (bottom -> top)
 const bgWrap = div('wrap', L('bg_ext')); { const e = new Image(); e.src = A + L('bg_ext').src; bgWrap.appendChild(e); imgs.push(e); }
-const rays = div('', { x: 0, y: 0, w: 0, h: 0 }); rays.id = 'rays'; rays.style.width = ''; rays.style.height = ''; rays.style.left = ''; rays.style.top = '';
-const aura = div('', { x: 0, y: 0, w: 0, h: 0 }); aura.id = 'aura'; ['width', 'height', 'left', 'top'].forEach(k => aura.style[k] = '');
-const org = wrap(L('organizer'));
+const rays = div('rays', null, cam, { left: '905px', top: '250px' });
+const aura = div('', null); aura.id = 'aura';
+// empty silhouette left on the poster while the organizer is lifted
+const OL = L('organizer_disp');
+const orgSlotWrap = div('', OL); orgSlotWrap.id = 'orgSlotWrap';
+div('', null, orgSlotWrap, { WebkitMaskImage: `url(${A + OL.src})`, maskImage: `url(${A + OL.src})` });
+const org = wrap(OL);
+
+// ---- vector logo (traced from the gala visual), in flyer coordinates
 const logoGroup = div('wrap', { x: 0, y: 0, w: W, h: H }); logoGroup.style.transformOrigin = '290px 168px';
-const logoIcon = wrap(L('logo_icon'), logoGroup);
-['logo_t1', 'logo_t2', 'logo_t3', 'logo_t4'].forEach(id => buildText(id, logoGroup));
+const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, logoGroup);
+Object.assign(svg.style, { position: 'absolute', left: 0, top: 0, overflow: 'visible' });
+const defs = sv('defs', {}, svg);
+{
+  const gg = sv('linearGradient', { id: 'goldGrad', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 181, x2: 0, y2: 216 }, defs);
+  [[0, '#ffd56e'], [0.45, '#f7b443'], [1, '#e98a26']].forEach(([o, c]) => sv('stop', { offset: o, 'stop-color': c }, gg));
+  const rg = sv('linearGradient', { id: 'ringGrad', gradientUnits: 'userSpaceOnUse', x1: 110, y1: 215, x2: 200, y2: 118 }, defs);
+  [[0, '#d8621a'], [0.45, '#f39a33'], [1, '#ffd88e']].forEach(([o, c]) => sv('stop', { offset: o, 'stop-color': c }, rg));
+  const pg = sv('radialGradient', { id: 'penGrad' }, defs);
+  [[0, '#ffffff', 1], [0.25, '#fff1c4', 0.95], [0.6, '#ffb84a', 0.35], [1, '#ff9a2a', 0]].forEach(([o, c, a]) => sv('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, pg));
+  const gl = sv('filter', { id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+  sv('feGaussianBlur', { stdDeviation: 1.1, result: 'b' }, gl);
+  const mg = sv('feMerge', {}, gl); sv('feMergeNode', { in: 'b' }, mg); sv('feMergeNode', { in: 'SourceGraphic' }, mg);
+}
+const IC = LV.icon, RF = IC.ring_fit;
+const iconG = sv('g', {}, svg);
+const pol = (a, r = RF.r) => [RF.cx + r * Math.cos(a * Math.PI / 180), RF.cy + r * Math.sin(a * Math.PI / 180)];
+// ring: filled tapered shape revealed by a stroked arc mask
+const rmask = sv('mask', { id: 'ringMask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+const ra0 = RF.a0 - 10, ra1 = RF.a1 + 12;
+const [sx0, sy0] = pol(ra0), [sx1, sy1] = pol(ra1);
+const ringArc = sv('path', { d: `M${sx0} ${sy0} A${RF.r} ${RF.r} 0 ${ra1 - ra0 > 180 ? 1 : 0} 1 ${sx1} ${sy1}`, fill: 'none', stroke: '#fff', 'stroke-width': 14 }, rmask);
+const ringLen = RF.r * (ra1 - ra0) * Math.PI / 180;
+ringArc.setAttribute('stroke-dasharray', ringLen);
+const ringG = sv('g', { mask: 'url(#ringMask)' }, iconG);
+IC.ring.forEach(s => sv('path', { d: s.d, fill: 'url(#ringGrad)' }, ringG));
+const ringSpark = sv('circle', { r: 7, fill: 'url(#penGrad)', opacity: 0 }, iconG);
+// dotted world map (bitmap), revealed by a scan
+const mp = IC.map;
+const mapClipR = sv('rect', { x: mp.x, y: mp.y - 2, width: 0, height: mp.ih * mp.s + 4 }, sv('clipPath', { id: 'mapClip' }, defs));
+const mapImg = sv('image', { href: A + mp.src, x: mp.x, y: mp.y, width: mp.iw * mp.s, height: mp.ih * mp.s, 'clip-path': 'url(#mapClip)' }, iconG);
+const mapScan = sv('rect', { x: mp.x, y: mp.y, width: 1.2, height: mp.ih * mp.s, fill: '#f2e6ff', opacity: 0, filter: 'url(#glow)' }, iconG);
+// africa
+const afC = [(IC.africa_box[0] + IC.africa_box[2]) / 2, (IC.africa_box[1] + IC.africa_box[3]) / 2];
+const africa = sv('g', {}, iconG);
+IC.africa.forEach(s => sv('path', { d: s.d, fill: '#ffffff', 'fill-rule': 'evenodd' }, africa));
+// swoosh revealed by a growing angular wedge
+const wedge = sv('path', { d: '', fill: '#fff' }, sv('mask', { id: 'swMask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs));
+const swoosh = sv('g', { mask: 'url(#swMask)' }, iconG);
+IC.swoosh.forEach(s => sv('path', { d: s.d, fill: '#ffffff', 'fill-rule': 'evenodd' }, swoosh));
+const swSpark = sv('circle', { r: 6, fill: 'url(#penGrad)', opacity: 0 }, iconG);
+const ball = sv('g', {}, iconG);
+(IC.ball || []).forEach(s => sv('path', { d: s.d, fill: '#ffffff', 'fill-rule': 'evenodd' }, ball));
+const icS = { ring: 0, map: 0, sw: 0 };
+const SW_A0 = 178, SW_A1 = -52;   // swoosh wedge sweeps from the left arm, under, up to the right tip
+updaters.push(() => {
+  ringArc.setAttribute('stroke-dashoffset', ringLen * (1 - icS.ring));
+  const [rx, ry] = pol(ra0 + (ra1 - ra0) * icS.ring);
+  ringSpark.setAttribute('cx', rx); ringSpark.setAttribute('cy', ry);
+  ringSpark.setAttribute('opacity', icS.ring > 0.01 && icS.ring < 0.99 ? 1 : 0);
+  mapClipR.setAttribute('width', mp.iw * mp.s * icS.map);
+  mapScan.setAttribute('x', mp.x + mp.iw * mp.s * icS.map);
+  mapScan.setAttribute('opacity', icS.map > 0.01 && icS.map < 0.99 ? 0.9 : 0);
+  const a = SW_A0 + (SW_A1 - SW_A0) * icS.sw, R2 = 80;
+  if (icS.sw <= 0) wedge.setAttribute('d', '');
+  else {
+    const [x0, y0] = pol(SW_A0, R2), [x1, y1] = pol(a, R2), span = SW_A0 - a;
+    wedge.setAttribute('d', `M${RF.cx} ${RF.cy} L${x0} ${y0} A${R2} ${R2} 0 ${span > 180 ? 1 : 0} 0 ${x1} ${y1} Z`);
+  }
+  const [wx, wy] = pol(a, RF.r * 0.93);
+  swSpark.setAttribute('cx', wx); swSpark.setAttribute('cy', wy);
+  swSpark.setAttribute('opacity', icS.sw > 0.02 && icS.sw < 0.98 ? 1 : 0);
+});
+// glyphs: outline drawn by a glowing pen, then the fill flows in
+const glyphs = LV.glyphs.map((gd, gi) => {
+  const g = sv('g', {}, svg);
+  const cx = (gd.box[0] + gd.box[2]) / 2, cy = (gd.box[1] + gd.box[3]) / 2;
+  const dAll = gd.sub.map(s => s.d).join(' ');
+  const fillG = sv('g', {}, g);
+  const fill = sv('path', { d: dAll, 'fill-rule': 'evenodd', fill: gd.col === 'gold' ? 'url(#goldGrad)' : '#ffffff' }, fillG);
+  const hot = sv('path', { d: dAll, 'fill-rule': 'evenodd', fill: '#fffbea', opacity: 0 }, fillG);
+  const outG = sv('g', { filter: 'url(#glow)' }, g);
+  const outs = gd.sub.map(s => {
+    const p = sv('path', { d: s.d, fill: 'none', stroke: gd.col === 'gold' ? '#ffe6a3' : '#fff7e0', 'stroke-width': 0.85, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, outG);
+    p.setAttribute('stroke-dasharray', s.len + 1); p.setAttribute('stroke-dashoffset', s.len + 1);
+    return { p, len: s.len };
+  });
+  const pen = [0, 1, 2, 3, 4].map(k => sv('circle', { r: k === 0 ? 4.2 : 1.7 - k * 0.25, fill: k === 0 ? 'url(#penGrad)' : '#fff3cf', opacity: 0 }, g));
+  const st = { p: 0, f: 0, o: 1, h: 0 };
+  fillG.style.opacity = 0;
+  return { gd, g, fillG, fill, hot, outG, outs, pen, st, cx, cy };
+});
+updaters.push(() => {
+  for (const G of glyphs) {
+    const { p, f, o, h } = G.st;
+    G.fillG.style.opacity = f;
+    G.hot.setAttribute('opacity', h);
+    G.outG.style.opacity = p > 0 ? o : 0;
+    for (const s of G.outs) s.p.setAttribute('stroke-dashoffset', (s.len + 1) * (1 - p));
+    const on = p > 0.001 && p < 0.999 && o > 0.05;
+    const main = G.outs[0];
+    G.pen.forEach((c, k) => {
+      const q = p - k * 0.045;
+      if (!on || q <= 0) { c.setAttribute('opacity', 0); return; }
+      const pt = main.p.getPointAtLength(main.len * q);
+      c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y);
+      c.setAttribute('opacity', k === 0 ? 1 : 0.85 - k * 0.17);
+    });
+  }
+});
+
 const themeBox = wrap(L('theme_box'));
-// outline drawn around the theme box
 const TB = [107, 275, 608, 400];
-const svgNS = 'http://www.w3.org/2000/svg';
-const svg = document.createElementNS(svgNS, 'svg');
-Object.assign(svg.style, { position: 'absolute', left: (TB[0] - 4) + 'px', top: (TB[1] - 4) + 'px', overflow: 'visible' });
-svg.setAttribute('width', TB[2] - TB[0] + 8); svg.setAttribute('height', TB[3] - TB[1] + 8);
-const rr = document.createElementNS(svgNS, 'rect');
-rr.setAttribute('x', 4); rr.setAttribute('y', 4); rr.setAttribute('width', TB[2] - TB[0]); rr.setAttribute('height', TB[3] - TB[1]);
-rr.setAttribute('rx', 16); rr.setAttribute('fill', 'none'); rr.setAttribute('stroke', '#ffe2a6'); rr.setAttribute('stroke-width', 2.5);
+const tsvg = sv('svg', { width: TB[2] - TB[0] + 8, height: TB[3] - TB[1] + 8 });
+Object.assign(tsvg.style, { position: 'absolute', left: (TB[0] - 4) + 'px', top: (TB[1] - 4) + 'px', overflow: 'visible' });
+const rr = sv('rect', { x: 4, y: 4, width: TB[2] - TB[0], height: TB[3] - TB[1], rx: 16, fill: 'none', stroke: '#ffe2a6', 'stroke-width': 2.5 }, tsvg);
 rr.style.filter = 'drop-shadow(0 0 6px #ffb84a)';
-svg.appendChild(rr); cam.appendChild(svg);
+cam.appendChild(tsvg);
 const perim = 2 * (TB[2] - TB[0] + TB[3] - TB[1]);
 ['theme_t1', 'theme_t2', 'theme_sub'].forEach(id => buildText(id));
 const themePill = wrap(L('theme_pill')); buildText('theme_pill_t');
 const cream = wrap(L('cream_bar'));
 const oratPill = wrap(L('orat_pill')); buildText('orat_t'); buildText('orat_sub');
 
+const dim = div('', null); dim.id = 'dim';
+
 const CARDS = ['alabibou', 'jonas', 'sylvie', 'tapsoba', 'ousseni'];
 const BOTTOM = ['tiraogo', 'sylvain', 'roger', 'soulama', 'omar', 'bagayan', 'neya'];
-const cardEls = {}, cardFx = {};
+const ALL = [...CARDS, ...BOTTOM];
+const slotEl = {}, slotFx = {}, slotPh = {}, slotRect = {}, slotRing = {};
 for (const c of CARDS) {
-  cardEls[c] = wrap(L('card_' + c));
-  const p = L('card_' + c);
-  cardFx[c] = { flash: div('flashbox', p, cam, { borderRadius: '10px' }), ring: div('ring', p, cam, { borderRadius: '12px' }) };
+  const p = L('card_' + c); slotRect[c] = p;
+  slotEl[c] = wrap(p);
+  slotFx[c] = div('flashbox', p, cam, { borderRadius: '10px' });
+  slotRing[c] = div('ring', p, cam, { borderRadius: '12px' });
+  slotPh[c] = div('slot', p, cam, { borderRadius: '10px' });
   ['name_' + c + '_n', 'name_' + c + '_r'].forEach(t => T(t) && buildText(t));
   buildText('cap_' + c);
 }
 const panelBase = wrap(L('panel_base'));
 const panelRing = div('ring', { x: 107, y: 843, w: 728, h: 199 }, cam, { borderRadius: '14px' });
-const stripEls = {}, stripFx = {};
 for (const b of BOTTOM) {
-  const p = L('strip_' + b);
-  stripEls[b] = wrap(p);
-  stripFx[b] = div('flashbox', p, cam, { borderRadius: '4px' });
+  const p = L('strip_' + b); slotRect[b] = p;
+  slotEl[b] = wrap(p);
+  slotFx[b] = div('flashbox', p, cam, { borderRadius: '4px' });
+  slotPh[b] = div('slot', { x: p.x + 3, y: p.y + 3, w: p.w - 6, h: p.h - 6 }, cam, { borderRadius: '6px' });
 }
 for (const b of BOTTOM) {
   ['name_' + b + '_n', 'name_' + b + '_r'].forEach(t => T(t) && buildText(t));
@@ -194,21 +360,102 @@ const coin = wrap(L('badge_coin'));
 const dateBar = wrap(L('datebar'));
 const seps = [wrap(L('sep0')), wrap(L('sep1'))];
 ['d_day', 'd_date', 'd_place', 'd_room', 'd_reg', 'd_phone'].forEach(id => buildText(id));
+
+// ---- organizer, sharper cut-out from the gala visual (registered on the flyer)
+const OH = L('org_hero');
+const orgHero = div('', OH); orgHero.id = 'orgHero';
+const ORG_C = [840 - OH.x, 330 - OH.y];                 // pivot: chest / face area
+orgHero.style.transformOrigin = `${ORG_C[0]}px ${ORG_C[1]}px`;
+const rays2 = div('rays rays2', null, orgHero, { left: ORG_C[0] + 'px', top: (ORG_C[1] - 60) + 'px' });
+const ohImg = new Image(); ohImg.src = A + OH.src; ohImg.className = 'img'; imgs.push(ohImg);
+const mtx = `matrix(${OH.matrix.join(',')})`;
+Object.assign(ohImg.style, { width: OH.iw + 'px', height: OH.ih + 'px', transform: mtx });
+orgHero.appendChild(ohImg);
+const ohLight = div('light', null, orgHero, { width: OH.iw + 'px', height: OH.ih + 'px', transform: mtx,
+  WebkitMaskImage: `url(${A + OH.src})`, maskImage: `url(${A + OH.src})`, backgroundPosition: '100% 0' });
+const ohShade = div('shade', null, orgHero, { position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', width: OH.iw + 'px', height: OH.ih + 'px', transform: mtx,
+  WebkitMaskImage: `url(${A + OH.src})`, maskImage: `url(${A + OH.src})`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', opacity: 0 });
+// light follows the 3D rotation: the side turning away darkens, the facing side catches a warm light
+updaters.push(() => {
+  const ry = gsap.getProperty(orgHero, 'rotationY'), k = Math.min(1, Math.abs(ry) / 30);
+  const dark = `rgba(12,2,40,${(0.55 * k).toFixed(3)})`, lite = `rgba(255,226,180,${(0.28 * k).toFixed(3)})`;
+  ohShade.style.opacity = k > 0.01 ? 1 : 0;
+  ohShade.style.background = ry > 0 ? `linear-gradient(90deg, ${lite} 0%, rgba(0,0,0,0) 45%, ${dark} 100%)` : `linear-gradient(90deg, ${dark} 0%, rgba(0,0,0,0) 55%, ${lite} 100%)`;
+  rays2.style.translate = `${(-ry * 4).toFixed(1)}px 0px`;
+});
+const orgFlash = div('orgFlash', OL, cam, { WebkitMaskImage: `url(${A + OL.src})`, maskImage: `url(${A + OL.src})` });
+const orgShock = div('shock', { x: 840 - 60, y: 330 - 60, w: 120, h: 120 });
+
+// ---- hero cards (one per speaker), they fly above everything
+const SPK = {
+  alabibou: { name: 'ALABIBOU HAMIDOU', role: 'Écrivain de Marque, Auteur de Classe Internationale, Fondateur du Success School', b: 'DANS LES GRANDES RÉALISATIONS DE L’HUMANITÉ', q: 'Ce qui n’a pas encore été fait est possible, et chacun peut le réaliser' },
+  jonas: { name: 'JONAS NONGUIERMA', role: 'Entrepreneur, Économiste, Coach Formateur', b: 'DANS L’ENTREPRISE', q: 'L’entrepreneur positif et ses collaborateurs' },
+  sylvie: { name: 'COACH\nSYLVIE ILBOUDO', role: 'Coach en bonheur conjugal et relations parents-enfants', b: 'DANS LE COUPLE', q: 'Être le griot de son conjoint' },
+  tapsoba: { name: 'TAPSOBA\nPATRICE YACOUBA', role: 'Entrepreneur, auteur', b: 'DANS L’ÉDUCATION DES ENFANTS ET DANS NOTRE RELATION AU PASSÉ', q: '' },
+  ousseni: { name: 'OUSSENI\nKONTOGOMDÉ', role: 'Entrepreneur, Formateur, Auteur', b: 'DANS NOTRE FAÇON DE VOIR LES AUTRES', q: 'Traiter chaque être humain comme l’espoir de l’humanité' },
+  tiraogo: { name: 'TIRAOGO\nBILLBAABA', role: 'Expert en Import-Export et la Vente', b: 'DANS LA VENTE', q: 'Nous sommes tous des vendeurs' },
+  sylvain: { name: 'SYLVAIN WINDELASSIDA\nCOMPAORÉ', role: 'Coach en éducation familiale', b: 'À L’ÉCOLE', q: 'Tous les enfants sont intelligents' },
+  roger: { name: 'ROGER\nBILA KABORE', role: 'Auteur de « Debout Afrique »', b: 'DANS LA CONSTRUCTION DE LA PAIX UNIVERSELLE', q: 'Celui qui veut la paix prépare la paix' },
+  soulama: { name: 'SOULAMA\nLE BURKINABÈ', role: 'Coach formateur', b: 'DANS LA CITOYENNETÉ', q: 'Du citoyen burkinabè au citoyen de l’univers' },
+  omar: { name: 'COACH\nOMAR NANA', role: 'Entrepreneur formateur', a: 'TÉMOIGNAGE', b: 'CE QUE LA POSITIVITÉ PURE A CHANGÉ EN LUI', q: '' },
+  bagayan: { name: 'COACH BAGAYAN\nA. RACHID', role: 'Bibliothécaire', b: 'DANS LA CONSCIENCE DE SOI', q: 'Nous sommes déjà ce que nous voulons être' },
+  neya: { name: 'NEYA CEDRIC', role: 'Entrepreneur formateur', b: 'DANS LA SANTÉ ET LA LONGÉVITÉ', q: 'Être centenaire : l’âge est d’abord un état d’esprit' },
+};
+const HW = 470, HH = 720, HCX = 527, HCY = 640;
+function charSpans(parent, text) {
+  const out = [];
+  text.split('\n').forEach((line, li) => {
+    if (li) parent.appendChild(document.createElement('br'));
+    line.split(' ').forEach((word, wi) => {
+      if (wi) parent.appendChild(document.createTextNode(' '));
+      const w = document.createElement('span'); w.className = 'w';
+      for (const ch of word) { const s = document.createElement('span'); s.className = 'c'; s.textContent = ch; w.appendChild(s); out.push(s); }
+      parent.appendChild(w);
+    });
+  });
+  return out;
+}
+const heroes = {};
+for (const id of ALL) {
+  const d = SPK[id];
+  const h = div('hero', { x: HCX - HW / 2, y: HCY - HH / 2, w: HW, h: HH });
+  const front = div('face front', null, h);
+  const fi = new Image(); fi.src = A + L((CARDS.includes(id) ? 'card_' : 'strip_') + id).src; front.appendChild(fi); imgs.push(fi);
+  const back = div('face back', null, h);
+  const inn = div('in', null, back);
+  const photo = div('photo', null, inn);
+  const pbg = new Image(); pbg.src = A + 'hero/' + id + '_bg.jpg'; photo.appendChild(pbg); imgs.push(pbg);
+  const pp = new Image(); pp.src = A + 'hero/' + id + '_person.png'; photo.appendChild(pp); imgs.push(pp);
+  const psh = div('pshine', null, photo);
+  div('scrim', null, inn);
+  const gline = div('goldline', null, inn);
+  const nm = div('hname', null, inn);
+  const nameC = charSpans(nm, d.name);
+  const band = div('band', null, inn);
+  const role = div('hrole', null, band); const roleC = charSpans(role, d.role);
+  const pill = div('hpill', null, band); pill.textContent = 'Il parlera de…';
+  const ta = div('hta', null, band); const taC = charSpans(ta, d.a || 'LA PUISSANCE DE LA POSITIVITÉ');
+  const tb = div('htb', null, band); const tbC = charSpans(tb, d.b);
+  let qC = [];
+  if (d.q) { const q = div('hq', null, band); qC = charSpans(q, '« ' + d.q + ' »'); }
+  heroes[id] = { h, front, back, pbg, pp, psh, gline, nm, nameC, band, role, roleC, pill, ta, taC, tb, tbC, qC };
+}
 const orig = wrap(L('original')); orig.style.opacity = 0;
 
 // ---------------------------------------------------------------- camera
-const C = { x: 380, y: 425, z: 1.5, r: -1.2 };
-function camTo(t, x, y, z, dur, ease = 'power3.inOut', r = 0) {
-  tl.to(C, { x, y, z, r, duration: dur, ease }, t);
-}
+const C = { x: 372, y: 415, z: 1.44, r: 0 };
+function camTo(t, x, y, z, dur, ease = 'power3.inOut', r = 0) { tl.to(C, { x, y, z, r, duration: dur, ease }, t); }
 function camSet(t, x, y, z, r = 0) { tl.set(C, { x, y, z, r }, t); }
-function applyCam(time) {
-  let { x, y, z, r } = C;
-  // keep the frame inside the flyer (overscan bg covers small excess)
+function camXY() {
+  let { x, y, z } = C;
   const hw = W / (2 * z), hh = H / (2 * z);
   x = Math.min(Math.max(x, hw - 20), W - hw);
   y = Math.min(Math.max(y, hh - 20), H - hh + 130);
   if (z <= 1.0001) { x = W / 2; y = H / 2; }
+  return [x, y, z];
+}
+function applyCam(time) {
+  const [x, y, z] = camXY();
   let sx = 0, sy = 0, sr = 0;
   for (const s of shakes) {
     const u = time - s.t;
@@ -216,67 +463,140 @@ function applyCam(time) {
     const k = s.amp * Math.exp(-u * 9) * (1 - u / s.dur);
     sx += k * Math.sin(u * 83); sy += k * Math.cos(u * 71); sr += k * 0.06 * Math.sin(u * 57);
   }
-  cam.style.transform = `translate(${W / 2 + sx}px, ${H / 2 + sy}px) rotate(${r + sr}deg) scale(${z}) translate(${-x}px, ${-y}px)`;
-  // depth: background drifts less than the foreground
+  cam.style.transform = `translate(${W / 2 + sx}px, ${H / 2 + sy}px) rotate(${C.r + sr}deg) scale(${z}) translate(${-x}px, ${-y}px)`;
   const k = Math.min(1, Math.max(0, (z - 1) / 0.35));
   bgWrap.style.transform = `translate(${(x - W / 2) * 0.10 * k}px, ${(y - H / 2) * 0.07 * k}px) scale(${1 + 0.05 * k})`;
   org.style.translate = `${-(x - W / 2) * 0.025 * k}px ${-(y - H / 2) * 0.02 * k}px`;
 }
+const toScreen = (fx, fy) => { const [x, y, z] = camXY(); return [(W / 2 + (fx - x) * z) * S, (H / 2 + (fy - y) * z) * S]; };
 
 // ================================================================ TIMELINE
-// ---- 0. intro: from black, light leak, extreme close-up on the logo
+// ---- 0. LOGO: drawn and written in close-up, then docks into its place
 tl.fromTo('#black', { opacity: 1 }, { opacity: 0, duration: 0.9, ease: 'power2.out' }, 0.05);
 sfx(0.0, 'intro');
-camTo(0, 372, 415, 1.44, 2.25, 'sine.inOut', 0);
-// the logo is revealed big in the middle of the frame, then docks into its place
-tl.fromTo(logoGroup, { x: 372 - 290, y: 415 - 168, scale: 1.18 }, { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2.2);
-
-// logo icon: spins and lands
-tl.fromTo(logoIcon, { opacity: 0, scale: 0.2, rotation: -220, filter: 'blur(12px) brightness(2.5)' },
-  { opacity: 1, scale: 1, rotation: 0, filter: 'blur(0px) brightness(1)', duration: 1.1, ease: 'expo.out' }, 0.25);
-sfx(0.25, 'whoosh', { pan: -0.3 }); sfx(0.75, 'impact', { soft: 1 });
-shake(0.7, 3, 0.3);
-stamp('logo_t1', 0.75, { stagger: 0.05 });
-stamp('logo_t2', 0.98, { stagger: 0.03 });
-stamp('logo_t3', 1.35, { stagger: 0.08, scale: 1.5 });
-stamp('logo_t4', 1.45, { stagger: 0.05, scale: 2.6, dur: 0.5, loud: 1.4 });
-shine('logo', 1.95, 0.8);
+camSet(0, 372, 415, 1.44);
+camTo(0, 372, 415, 1.5, 3.75, 'sine.inOut');
+const LS = 1.6;
+tl.set(logoGroup, { x: 372 - 290, y: 424 - 168, scale: LS }, 0);
+// icon
+tl.fromTo(iconG, { rotation: -28, scale: 0.82, svgOrigin: `${RF.cx} ${RF.cy}` }, { rotation: 0, scale: 1, svgOrigin: `${RF.cx} ${RF.cy}`, duration: 1.6, ease: 'expo.out' }, 0.15);
+tl.to(icS, { ring: 1, duration: 0.85, ease: 'power2.inOut' }, 0.22);
+sfx(0.22, 'sweep', { soft: 1 }); sfx(0.15, 'whoosh', { pan: -0.3, soft: 1 });
+tl.to(icS, { map: 1, duration: 0.7, ease: 'power1.inOut' }, 0.45);
+sfx(0.45, 'type', { n: 12, stagger: 0.05 });
+tl.fromTo(africa, { opacity: 0, scale: 0.45, svgOrigin: `${afC[0]} ${afC[1]}`, filter: 'brightness(3)' },
+  { opacity: 1, scale: 1, svgOrigin: `${afC[0]} ${afC[1]}`, filter: 'brightness(1)', duration: 0.7, ease: 'back.out(2.2)' }, 0.62);
+sfx(0.62, 'pop');
+tl.to(icS, { sw: 1, duration: 0.6, ease: 'power3.inOut' }, 0.78);
+sfx(0.78, 'whoosh', { pan: 0.2, soft: 1 });
+if (IC.ball_c) {
+  tl.fromTo(ball, { opacity: 0, scale: 0, svgOrigin: `${IC.ball_c[0]} ${IC.ball_c[1]}` }, { opacity: 1, scale: 1, svgOrigin: `${IC.ball_c[0]} ${IC.ball_c[1]}`, duration: 0.5, ease: 'back.out(3.5)' }, 1.28);
+  sfx(1.28, 'pop'); sfx(1.36, 'impact', { soft: 1 }); shake(1.36, 2.5, 0.25);
+}
+// text: each glyph is written (outline with a glowing pen), then the ink fills it
+const LINES = { journee: { t: 0.95, st: 0.065, d: 0.32 }, internationale: { t: 1.38, st: 0.045, d: 0.3 },
+  dela: { t: 1.98, st: 0.1, d: 0.28 }, positivite: { t: 2.1, st: 0.068, d: 0.38 } };
+const lineIdx = {};
+let logoTextEnd = 0;
+for (const G of glyphs) {
+  const ln = G.gd.line, cfg = LINES[ln], k = (lineIdx[ln] = (lineIdx[ln] ?? -1) + 1);
+  const isAccent = ln === 'positivite' && k === 10;
+  const t = isAccent ? cfg.t + 9 * cfg.st + 0.36 : cfg.t + k * cfg.st, d = isAccent ? 0.2 : cfg.d;
+  tl.to(G.st, { p: 1, duration: d, ease: 'power1.inOut' }, t);
+  tl.to(G.st, { f: 1, duration: 0.24, ease: 'power2.out' }, t + d * 0.55);
+  tl.fromTo(G.fillG, { scale: 1.18, svgOrigin: `${G.cx} ${G.cy}` }, { scale: 1, svgOrigin: `${G.cx} ${G.cy}`, duration: 0.42, ease: 'back.out(2.4)' }, t + d * 0.55);
+  if (G.gd.col === 'gold') {
+    tl.to(G.st, { h: 0.9, duration: 0.08 }, t + d * 0.55);
+    tl.to(G.st, { h: 0, duration: 0.45, ease: 'power2.out' }, t + d * 0.55 + 0.08);
+  }
+  tl.to(G.st, { o: 0, duration: 0.4, ease: 'power1.out' }, t + d + 0.05);
+  logoTextEnd = Math.max(logoTextEnd, t + d + 0.3);
+}
+for (const [ln, cfg] of Object.entries(LINES)) sfx(cfg.t, 'scribble', { n: lineIdx[ln] + 1, stagger: cfg.st, dur: cfg.d });
+sfx(LINES.positivite.t + 0.35, 'impact', { soft: 1 });
+shine('logo', 3.3, 0.8, { parent: logoGroup });
+burst(3.32, 372 + 60 * LS, 424 + 30 * LS, { n: 34, spd: 300, life: 1.1 });
+// dock
+const DOCK = 3.75;
+tl.to(logoGroup, { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, DOCK);
 
 // ---- 1. official theme
-camTo(2.25, 360, 338, 1.5, 1.05, 'power3.inOut');
-sfx(2.2, 'whoosh', { pan: 0.1, soft: 1 });
+const T0 = DOCK + 0.05;
+camTo(T0, 360, 338, 1.5, 1.05, 'power3.inOut');
+sfx(T0 - 0.05, 'whoosh', { pan: 0.1, soft: 1 });
 tl.fromTo(themeBox, { clipPath: 'inset(0% 50% 0% 50% round 16px)', opacity: 0.3 },
-  { clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1, duration: 0.8, ease: 'power3.out' }, 3.05);
-tl.fromTo(rr, { strokeDasharray: perim, strokeDashoffset: perim, opacity: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 2.95);
-tl.to(rr, { opacity: 0, duration: 0.6 }, 3.9);
-sfx(2.95, 'sweep');
+  { clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1, duration: 0.8, ease: 'power3.out' }, T0 + 0.8);
+tl.fromTo(rr, { strokeDasharray: perim, strokeDashoffset: perim, opacity: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, T0 + 0.7);
+tl.to(rr, { opacity: 0, duration: 0.6 }, T0 + 1.65);
+sfx(T0 + 0.7, 'sweep');
 tl.fromTo(themePill, { opacity: 0, scale: 0.2, x: -40, filter: 'brightness(2.5)' },
-  { opacity: 1, scale: 1, x: 0, filter: 'brightness(1)', duration: 0.55, ease: 'back.out(2.2)' }, 3.3);
-sfx(3.3, 'pop');
-type('theme_pill_t', 3.55, { stagger: 0.028 });
-stamp('theme_t1', 3.75, { stagger: 0.045, scale: 2.3 });
-stamp('theme_t2', 4.45, { stagger: 0.038, scale: 2.0 });
-type('theme_sub', 5.1, { stagger: 0.016 });
-shine('theme', 5.75, 0.85);
-camTo(3.7, 372, 340, 1.58, 2.6, 'sine.inOut');
+  { opacity: 1, scale: 1, x: 0, filter: 'brightness(1)', duration: 0.55, ease: 'back.out(2.2)' }, T0 + 1.0);
+sfx(T0 + 1.0, 'pop');
+type('theme_pill_t', T0 + 1.2, { stagger: 0.026 });
+stamp('theme_t1', T0 + 1.4, { stagger: 0.042, scale: 2.3 });
+stamp('theme_t2', T0 + 2.05, { stagger: 0.036, scale: 2.0 });
+type('theme_sub', T0 + 2.65, { stagger: 0.015 });
+shine('theme', T0 + 3.25, 0.8);
+camTo(T0 + 1.3, 372, 340, 1.58, 2.5, 'sine.inOut');
 
-// ---- 2. the organizer (flash cut)
-const F1 = 6.35;
+// ---- 2. ORGANIZER: appears, peels off the poster, comes forward in 3D, sticks back
+const F1 = T0 + 3.95;
 sfx(F1 - 0.55, 'riser', { dur: 0.6 });
 tl.fromTo('#flash', { opacity: 0 }, { opacity: 0.95, duration: 0.14, ease: 'power2.in' }, F1 - 0.14);
 tl.to('#flash', { opacity: 0, duration: 0.55, ease: 'power2.out' }, F1);
 sfx(F1, 'boom');
 camSet(F1, 850, 330, 1.5, 1.2);
-camTo(F1, 845, 360, 1.36, 1.3, 'power2.out', 0);
+camTo(F1, 845, 360, 1.36, 1.1, 'power2.out', 0);
 tl.fromTo(org, { opacity: 0, y: 150, scale: 1.14, filter: 'blur(16px) brightness(2.4)', transformOrigin: '50% 100%' },
-  { opacity: 1, y: 0, scale: 1, filter: 'blur(0px) brightness(1)', duration: 1.5, ease: 'expo.out' }, F1 - 0.05);
-tl.fromTo(aura, { opacity: 0, scale: 0.6 }, { opacity: 0.9, scale: 1, duration: 1.6, ease: 'power2.out' }, F1);
-const raysTw = tl.fromTo(rays, { opacity: 0, rotation: -10 }, { opacity: 0.22, rotation: 25, duration: 15, ease: 'none' }, F1);
+  { opacity: 1, y: 0, scale: 1, filter: 'blur(0px) brightness(1)', duration: 1.2, ease: 'expo.out' }, F1 - 0.05);
+tl.fromTo(aura, { opacity: 0, scale: 0.6 }, { opacity: 0.9, scale: 1, duration: 1.4, ease: 'power2.out' }, F1);
+const raysTw = tl.fromTo(rays, { rotation: -10 }, { rotation: 25, duration: 15, ease: 'none' }, F1);
+tl.fromTo(rays, { opacity: 0 }, { opacity: 0.22, duration: 1.5, ease: 'power1.out' }, F1);
 sfx(F1 + 0.1, 'whoosh', { pan: 0.4, low: 1 });
-shine('org', F1 + 1.25, 1.1);
-// badge: coin drops spinning, pill unrolls, letters stamp bottom -> top
-const B0 = F1 + 1.55;
-camTo(B0 - 0.2, 840, 640, 1.38, 1.3, 'power2.inOut');
+shine('org', F1 + 0.6, 0.8, { sound: false });
+// peel off
+const PEEL0 = F1 + 1.2;
+camTo(PEEL0 - 0.1, W / 2, H / 2, 1.0, 0.9, 'power2.inOut');
+tl.set(orgHero, { opacity: 1 }, PEEL0);
+tl.to(org, { opacity: 0, duration: 0.3, ease: 'power1.in' }, PEEL0);
+tl.fromTo(orgSlotWrap, { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, PEEL0);
+tl.to([aura, rays], { opacity: 0, duration: 0.3 }, PEEL0);
+tl.fromTo(orgHero, { scale: 1, rotationX: 0, rotationY: 0, x: 0, y: 0, filter: 'drop-shadow(0px 0px 0px rgba(5,0,20,0)) drop-shadow(0px 0px 0px rgba(255,200,110,0))' },
+  { scale: 1.05, rotationX: 16, y: -8, filter: 'drop-shadow(0px 26px 26px rgba(5,0,20,0.7)) drop-shadow(0px 0px 7px rgba(255,200,110,0.95))', duration: 0.45, ease: 'power2.out', immediateRender: false }, PEEL0);
+sfx(PEEL0, 'peel');
+// come forward, 3D swing
+const FWD0 = PEEL0 + 0.45;
+const OX = 527 - 840, OY = 610 - 330;
+tl.to(orgHero, { x: OX, y: OY, scale: 1.36, rotationX: -8, rotationY: 34, duration: 0.85, ease: 'power3.inOut' }, FWD0);
+tl.to(orgHero, { filter: 'drop-shadow(0px 48px 40px rgba(5,0,20,0.75)) drop-shadow(0px 0px 10px rgba(255,200,110,0.95))', duration: 0.85 }, FWD0);
+tl.to(dim, { opacity: 0.6, duration: 0.7, ease: 'power2.out' }, FWD0);
+tl.fromTo(rays2, { opacity: 0, rotation: 0, scale: 0.6 }, { opacity: 0.55, rotation: 40, scale: 1.1, duration: 2.6, ease: 'power1.out', immediateRender: false }, FWD0 + 0.2);
+sfx(FWD0, 'whoosh', { pan: -0.4, low: 1 });
+burst(FWD0 + 0.35, 527, 520, { n: 46, spd: 420, life: 1.3, size: 1.3 });
+const HOLD0 = FWD0 + 0.85, HOLD = 1.3;
+tl.to(orgHero, { rotationY: -30, rotationX: 7, scale: 1.42, y: OY - 18, duration: HOLD, ease: 'sine.inOut' }, HOLD0);
+tl.fromTo(ohLight, { backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0', duration: 1.0, ease: 'power1.inOut', immediateRender: false }, HOLD0 + 0.1);
+sfx(HOLD0 + 0.1, 'shine');
+// back onto the poster
+const RET0 = HOLD0 + HOLD;
+tl.to(orgHero, { x: 0, y: 0, scale: 1, rotationX: 0, rotationY: 0, duration: 0.6, ease: 'power3.in' }, RET0);
+tl.to(orgHero, { filter: 'drop-shadow(0px 0px 0px rgba(5,0,20,0)) drop-shadow(0px 0px 0px rgba(255,200,110,0))', duration: 0.6, ease: 'power2.in' }, RET0);
+tl.to(rays2, { opacity: 0, duration: 0.45 }, RET0);
+tl.to(dim, { opacity: 0, duration: 0.6, ease: 'power2.in' }, RET0);
+sfx(RET0 + 0.05, 'whoosh', { pan: 0.4, soft: 1 });
+const STICK = RET0 + 0.6;
+tl.set(org, { opacity: 1 }, STICK);
+tl.set(orgSlotWrap, { opacity: 0 }, STICK);
+tl.to(orgHero, { opacity: 0, duration: 0.2 }, STICK);
+tl.fromTo(orgFlash, { opacity: 0.95 }, { opacity: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, STICK);
+tl.fromTo(orgShock, { opacity: 1, scale: 0.4 }, { opacity: 0, scale: 7, duration: 0.8, ease: 'power2.out', immediateRender: false }, STICK);
+tl.fromTo([aura, rays], { opacity: 0 }, { opacity: (i) => i ? 0.22 : 0.9, duration: 0.6, immediateRender: false }, STICK);
+sfx(STICK, 'stick', { big: 1 }); shake(STICK, 8, 0.45);
+burst(STICK, 840, 360, { n: 40, spd: 380, life: 1.1 });
+// badge
+const B0 = STICK + 0.35;
+camTo(STICK - 0.05, 845, 470, 1.25, 0.6, 'power2.out');
+camTo(B0 + 0.2, 840, 640, 1.38, 1.2, 'power2.inOut');
 tl.fromTo(coin, { opacity: 0, y: -330, rotationY: 900, scale: 1.4 },
   { opacity: 1, y: 0, rotationY: 0, scale: 1, duration: 0.85, ease: 'power3.out' }, B0);
 sfx(B0, 'whoosh', { pan: 0.6, soft: 1 }); sfx(B0 + 0.62, 'coin');
@@ -285,10 +605,10 @@ tl.fromTo(badgePill, { clipPath: 'inset(0% 0% 100% 0% round 33px)', opacity: 1 }
   { clipPath: 'inset(0% 0% 0% 0% round 33px)', duration: 0.65, ease: 'power3.out' }, B0 + 0.55);
 sfx(B0 + 0.55, 'sweep', { soft: 1 });
 stamp('badge_t', B0 + 0.95, { stagger: 0.045, scale: 1.9, dy: 0 });
-shine('badge', B0 + 1.75, 0.8);
+shine('badge', B0 + 1.65, 0.7);
 
 // ---- 3. "Les orateurs positifs"
-const O0 = B0 + 2.0;   // ~9.9
+const O0 = B0 + 1.95;
 camTo(O0 - 0.25, 330, 472, 1.62, 0.95, 'power3.inOut');
 sfx(O0 - 0.25, 'whoosh', { pan: -0.5 });
 tl.fromTo(cream, { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.55, ease: 'power3.out' }, O0 + 0.1);
@@ -296,116 +616,143 @@ tl.fromTo(oratPill, { clipPath: 'inset(0% 100% 0% 0% round 6px)', x: -30 },
   { clipPath: 'inset(0% 0% 0% 0% round 6px)', x: 0, duration: 0.55, ease: 'power3.out' }, O0 + 0.2);
 sfx(O0 + 0.2, 'sweep', { soft: 1 });
 stamp('orat_t', O0 + 0.42, { stagger: 0.035, scale: 2.1 });
-const subEnd = type('orat_sub', O0 + 0.95, { stagger: 0.016 });
+const subEnd = type('orat_sub', O0 + 0.95, { stagger: 0.015 });
 
-// ---- 4. top-row speakers fly in and stick next to the organizer
-const K0 = subEnd + 0.15;   // ~11.6
-camTo(K0 - 0.45, 474, 625, 1.42, 0.9, 'power3.inOut');
-camTo(K0 + 0.5, 480, 640, 1.36, 4 * 0.56 + 0.72 + 0.5 - 0.55 - 0.5 - 0.02, 'sine.inOut');
-const FROM = [
-  { x: -560, y: 300, rotation: -30, rotationY: 60, rotationX: 0 },
-  { x: -180, y: -640, rotation: 20, rotationY: 0, rotationX: -55 },
-  { x: 40, y: 720, rotation: -16, rotationY: 0, rotationX: 60 },
-  { x: 420, y: -600, rotation: 26, rotationY: -50, rotationX: -20 },
-  { x: 640, y: 220, rotation: 32, rotationY: -62, rotationX: 0 },
-];
-const STEP = 0.56, FLY = 0.72;
+// ---- 4. the speakers' frames land on the poster (dimmed, waiting their turn)
+const S0 = subEnd + 0.05;
+const DIMF = 'brightness(0.4) saturate(0.35)';
+camTo(S0 - 0.35, 527, 640, 1.04, 0.85, 'power3.inOut');
+sfx(S0 - 0.35, 'whoosh', { pan: 0, soft: 1 });
 CARDS.forEach((c, i) => {
-  const t = K0 + i * STEP, el = cardEls[c], f = FROM[i], land = t + FLY - 0.08;
-  tl.fromTo(el, { x: f.x, y: f.y, rotation: f.rotation, rotationY: f.rotationY, rotationX: f.rotationX, scale: 2.5,
-      filter: 'blur(9px) drop-shadow(0px 50px 40px rgba(10,0,30,0.65))' },
-    { x: 0, y: 0, rotation: 0, rotationY: 0, rotationX: 0, scale: 1,
-      filter: 'blur(0px) drop-shadow(0px 0px 0px rgba(10,0,30,0))', duration: FLY, ease: 'power4.out' }, t);
-  tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.14, ease: 'none' }, t);
-  sfx(t, 'whoosh', { pan: Math.max(-1, Math.min(1, f.x / 600)) });
-  sfx(land, 'impact');
-  shake(land, 5, 0.32);
-  tl.fromTo(cardFx[c].flash, { opacity: 0 }, { opacity: 0.85, duration: 0.05 }, land - 0.02);
-  tl.to(cardFx[c].flash, { opacity: 0, duration: 0.45, ease: 'power2.out' }, land + 0.03);
-  tl.fromTo(cardFx[c].ring, { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 1.28, duration: 0.6, ease: 'power2.out', immediateRender: false }, land);
-  if (T('name_' + c + '_n')) stamp('name_' + c + '_n', land + 0.05, { stagger: 0.03, scale: 1.8, loud: 0.5 });
-  if (T('name_' + c + '_r')) wipe('name_' + c + '_r', land + 0.35, 0.5);
-  type('cap_' + c, land + 0.3, { stagger: 0.018 });
+  tl.fromTo(slotEl[c], { opacity: 0, scale: 0.55, rotationX: 70, y: 40, filter: DIMF }, { opacity: 1, scale: 1, rotationX: 0, y: 0, filter: DIMF, duration: 0.5, ease: 'back.out(1.6)' }, S0 + i * 0.06);
 });
-const K1 = K0 + 4 * STEP + FLY;   // last top card landed
-
-// ---- 5. bottom row: panel opens, each speaker's slice flies in and locks
-const P0 = K1 + 0.4;   // ~15.0
-camTo(P0 - 0.55, 474, 885, 1.44, 1.0, 'power3.inOut');
-sfx(P0 - 0.55, 'whoosh', { pan: 0, soft: 1 });
-tl.fromTo(panelBase, { opacity: 0, scaleX: 0.04, filter: 'brightness(2.2)' },
-  { opacity: 1, scaleX: 1, filter: 'brightness(1)', duration: 0.6, ease: 'expo.out' }, P0);
-tl.fromTo(panelRing, { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.08, duration: 0.7, ease: 'power2.out', immediateRender: false }, P0 + 0.25);
-sfx(P0, 'sweep');
-const STEP2 = 0.43, FLY2 = 0.62;
+sfx(S0, 'stamp', { n: 5, stagger: 0.06, loud: 0.6 });
+tl.fromTo(panelBase, { opacity: 0, scaleX: 0.04, filter: 'brightness(2.2)' }, { opacity: 1, scaleX: 1, filter: 'brightness(1)', duration: 0.55, ease: 'expo.out' }, S0 + 0.3);
+tl.fromTo(panelRing, { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.08, duration: 0.7, ease: 'power2.out', immediateRender: false }, S0 + 0.5);
+sfx(S0 + 0.3, 'sweep', { soft: 1 });
 BOTTOM.forEach((b, i) => {
-  const t = P0 + 0.45 + i * STEP2, el = stripEls[b], land = t + FLY2 - 0.07;
-  const up = i % 2 === 0;
-  tl.fromTo(el, { x: (i - 3) * 70, y: up ? 520 : -520, rotation: up ? -14 : 12, rotationX: up ? 55 : -55, scale: 1.9,
-      filter: 'blur(7px) drop-shadow(0px 30px 26px rgba(10,0,30,0.6)) drop-shadow(0px 0px 10px rgba(255,210,120,0.9))' },
-    { x: 0, y: 0, rotation: 0, rotationX: 0, scale: 1,
-      filter: 'blur(0px) drop-shadow(0px 0px 0px rgba(10,0,30,0)) drop-shadow(0px 0px 0px rgba(255,210,120,0))', duration: FLY2, ease: 'power4.out' }, t);
-  tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'none' }, t);
-  sfx(t, 'whoosh', { pan: (i - 3) / 3.5 });
-  sfx(land, 'impact', { soft: 1 });
-  shake(land, 3.5, 0.28);
-  tl.fromTo(stripFx[b], { opacity: 0 }, { opacity: 0.7, duration: 0.05 }, land - 0.02);
-  tl.to(stripFx[b], { opacity: 0, duration: 0.4, ease: 'power2.out' }, land + 0.03);
-  if (T('name_' + b + '_n')) stamp('name_' + b + '_n', land + 0.05, { stagger: 0.03, scale: 1.8, loud: 0.5 });
-  if (T('name_' + b + '_r')) wipe('name_' + b + '_r', land + 0.3, 0.45);
-  type('cap_' + b, land + 0.25, { stagger: 0.02 });
+  tl.fromTo(slotEl[b], { opacity: 0, y: 50, scaleY: 0.6, filter: DIMF }, { opacity: 1, y: 0, scaleY: 1, filter: DIMF, duration: 0.45, ease: 'back.out(1.6)' }, S0 + 0.45 + i * 0.045);
 });
-const P1 = P0 + 0.45 + 6 * STEP2 + FLY2;   // ~18.2
-camTo(P0 + 0.6, 472, 905, 1.38, 3.0, 'sine.inOut');
+sfx(S0 + 0.45, 'stamp', { n: 7, stagger: 0.045, loud: 0.5 });
+
+// ---- 5. each frame peels off, comes forward big, presents the speaker, goes back and sticks
+const SP0 = S0 + 1.15, PER = 2.75;
+const PEEL = 0.22, FLY = 0.52, HOLDEND = 2.28, RET = 0.47;
+camTo(SP0 - 0.2, 527, 655, 1.1, 12 * PER, 'none');
+tl.to(dim, { opacity: 0.55, duration: 0.6 }, SP0 + 0.1);
+ALL.forEach((id, i) => {
+  const t = SP0 + i * PER, R = slotRect[id], Hh = heroes[id], h = Hh.h;
+  const sx0 = R.w / HW, sy0 = R.h / HH;
+  const x0 = R.x + R.w / 2 - HCX, y0 = R.y + R.h / 2 - HCY;
+  const dir = i % 2 ? -1 : 1;
+  const fe = t + PEEL + FLY, ret = t + HOLDEND, land = ret + RET;
+  // lift
+  tl.set(h, { visibility: 'visible', x: x0, y: y0, scaleX: sx0, scaleY: sy0, rotationX: 0, rotationY: 0, z: 0 }, t);
+  tl.set(slotEl[id], { opacity: 0 }, t);
+  tl.fromTo(slotPh[id], { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, t);
+  tl.fromTo(Hh.front, { filter: DIMF + ' drop-shadow(0px 0px 0px rgba(5,0,20,0))' },
+    { filter: 'brightness(1.05) saturate(1) drop-shadow(0px 18px 14px rgba(5,0,20,0.6))', duration: PEEL, ease: 'power2.out', immediateRender: false }, t);
+  tl.to(h, { y: y0 - 10, scaleX: sx0 * 1.14, scaleY: sy0 * 1.14, rotationX: -16, duration: PEEL, ease: 'power2.out' }, t);
+  sfx(t, 'peel', { soft: 1 });
+  // fly to the centre, flipping to the big card
+  tl.to(h, { x: 0, y: 0, scaleX: 1, scaleY: 1, rotationX: 0, rotationY: 180 * dir, duration: FLY, ease: 'power3.inOut' }, t + PEEL);
+  sfx(t + PEEL, 'whoosh', { pan: Math.max(-1, Math.min(1, x0 / 400)), soft: 1 });
+  burst(fe - 0.05, HCX, HCY, { n: 24, spd: 330, life: 0.9 });
+  // presentation: photo, name, information
+  tl.to(h, { rotationY: 180 * dir + 5 * dir, y: -8, duration: ret - fe, ease: 'sine.inOut' }, fe);
+  tl.fromTo(Hh.pbg, { scale: 1.14 }, { scale: 1, duration: 1.6, ease: 'power2.out', immediateRender: false }, fe - 0.3);
+  tl.fromTo(Hh.pp, { scale: 1.2, y: 46 }, { scale: 1, y: 0, duration: 1.2, ease: 'expo.out', immediateRender: false }, fe - 0.3);
+  tl.fromTo(Hh.psh, { x: -220 }, { x: 560, duration: 0.8, ease: 'power1.inOut', immediateRender: false }, fe + 0.55);
+  tl.fromTo(Hh.gline, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power3.out', immediateRender: false }, fe - 0.15);
+  const st1 = Math.min(0.03, 0.45 / Hh.nameC.length);
+  Hh.nameC.forEach((c, k) => tl.fromTo(c, { opacity: 0, scale: 2.3, y: -16, filter: 'blur(4px)' },
+    { opacity: 1, scale: 1, y: 0, filter: 'blur(0px)', duration: 0.36, ease: 'back.out(2.2)' }, fe - 0.2 + k * st1));
+  sfx(fe - 0.2, 'stamp', { n: Hh.nameC.length, stagger: st1, loud: 0.8 });
+  const st2 = Math.min(0.012, 0.32 / Hh.roleC.length);
+  Hh.roleC.forEach((c, k) => tl.fromTo(c, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out' }, fe + 0.05 + k * st2));
+  tl.fromTo(Hh.pill, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2.6)' }, fe + 0.15);
+  sfx(fe + 0.15, 'pop');
+  const st3 = Math.min(0.012, 0.25 / Hh.taC.length);
+  Hh.taC.forEach((c, k) => tl.fromTo(c, { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: 0.16, ease: 'power2.out' }, fe + 0.25 + k * st3));
+  const st4 = Math.min(0.022, 0.45 / Hh.tbC.length);
+  Hh.tbC.forEach((c, k) => tl.fromTo(c, { opacity: 0, scale: 1.9, y: -8, filter: 'blur(3px) brightness(2)' },
+    { opacity: 1, scale: 1, y: 0, filter: 'blur(0px) brightness(1)', duration: 0.32, ease: 'back.out(2)' }, fe + 0.35 + k * st4));
+  sfx(fe + 0.35, 'type', { n: Hh.tbC.length, stagger: st4 });
+  if (Hh.qC.length) {
+    const st5 = Math.min(0.01, 0.38 / Hh.qC.length);
+    Hh.qC.forEach((c, k) => tl.fromTo(c, { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out' }, fe + 0.6 + k * st5));
+  }
+  // back to its place
+  tl.to(h, { x: x0, y: y0, scaleX: sx0, scaleY: sy0, rotationY: 360 * dir, rotationX: 0, duration: RET, ease: 'power3.in' }, ret);
+  tl.to(Hh.front, { filter: 'brightness(1) saturate(1) drop-shadow(0px 0px 0px rgba(5,0,20,0))', duration: RET, ease: 'power2.in' }, ret);
+  sfx(ret + 0.05, 'whoosh', { pan: Math.max(-1, Math.min(1, x0 / 400)), soft: 1 });
+  tl.set(h, { visibility: 'hidden' }, land);
+  tl.set(slotEl[id], { opacity: 1, filter: 'brightness(1) saturate(1)' }, land);
+  tl.set(slotPh[id], { opacity: 0 }, land);
+  tl.fromTo(slotFx[id], { opacity: 0 }, { opacity: 0.85, duration: 0.04 }, land - 0.02);
+  tl.to(slotFx[id], { opacity: 0, duration: 0.45, ease: 'power2.out' }, land + 0.03);
+  if (slotRing[id]) tl.fromTo(slotRing[id], { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 1.28, duration: 0.6, ease: 'power2.out', immediateRender: false }, land);
+  sfx(land, 'stick'); shake(land, 5, 0.32);
+  burst(land, R.x + R.w / 2, R.y + R.h / 2, { n: 18, spd: 220, life: 0.7, size: 0.8 });
+  if (T('name_' + id + '_n')) stamp('name_' + id + '_n', land + 0.04, { stagger: 0.025, scale: 1.8, loud: 0.4 });
+  if (T('name_' + id + '_r')) wipe('name_' + id + '_r', land + 0.25, 0.4);
+  type('cap_' + id, land + 0.18, { stagger: 0.016, sound: false });
+});
+const SPEND = SP0 + 11 * PER + HOLDEND + RET;
+tl.to(dim, { opacity: 0, duration: 0.6 }, SPEND - 0.3);
 
 // ---- 6. practical info bar
-const D0 = P1 + 0.45;  // ~18.8
-camTo(D0 - 0.5, 513, 1110, 1.32, 1.0, 'power3.inOut');
+const D0 = SPEND + 0.55;
+camTo(D0 - 0.55, 513, 1110, 1.32, 0.95, 'power3.inOut');
 sfx(D0 - 0.5, 'whoosh', { pan: 0, low: 1 });
 tl.fromTo(dateBar, { opacity: 0, y: 90, scaleX: 0.85, filter: 'blur(10px) brightness(2)' },
   { opacity: 1, y: 0, scaleX: 1, filter: 'blur(0px) brightness(1)', duration: 0.7, ease: 'expo.out' }, D0);
 sfx(D0 + 0.1, 'impact', { soft: 1 });
 seps.forEach((s, i) => tl.fromTo(s, { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: 'power3.out' }, D0 + 0.35 + i * 0.1));
-type('d_day', D0 + 0.45, { stagger: 0.035 });
-stamp('d_date', D0 + 0.75, { stagger: 0.07, scale: 2.2, loud: 1.2 });
-type('d_place', D0 + 1.35, { stagger: 0.035 });
-stamp('d_room', D0 + 1.7, { stagger: 0.055, scale: 2.2, loud: 1.2 });
-type('d_reg', D0 + 2.35, { stagger: 0.032 });
-stamp('d_phone', D0 + 2.7, { stagger: 0.065, scale: 2.2, loud: 1.2 });
-shine('date', D0 + 3.35, 0.9);
-camTo(D0 + 0.6, 518, 1100, 1.26, 3.2, 'sine.inOut');
+type('d_day', D0 + 0.4, { stagger: 0.033 });
+stamp('d_date', D0 + 0.68, { stagger: 0.065, scale: 2.2, loud: 1.2 });
+type('d_place', D0 + 1.25, { stagger: 0.033 });
+stamp('d_room', D0 + 1.58, { stagger: 0.052, scale: 2.2, loud: 1.2 });
+type('d_reg', D0 + 2.2, { stagger: 0.03 });
+stamp('d_phone', D0 + 2.52, { stagger: 0.06, scale: 2.2, loud: 1.2 });
+shine('date', D0 + 3.1, 0.8);
+camTo(D0 + 0.6, 518, 1100, 1.26, 3.0, 'sine.inOut');
 
 // ---- 7. final reveal: flash, full flyer, slow pull-back
-const R0 = D0 + 4.15;  // ~23.0
+const R0 = D0 + 3.85;
 sfx(R0 - 0.8, 'riser', { dur: 0.85 });
 tl.fromTo('#flash', { opacity: 0 }, { opacity: 1, duration: 0.18, ease: 'power2.in', immediateRender: false }, R0 - 0.18);
 tl.to('#flash', { opacity: 0, duration: 0.9, ease: 'power2.out' }, R0 + 0.05);
 sfx(R0, 'boom', { big: 1 });
 camSet(R0, W / 2, H / 2, 1.16, 0);
-camTo(R0, W / 2, H / 2, 1.0, 3.6, 'power2.out');
+camTo(R0, W / 2, H / 2, 1.0, 3.2, 'power2.out');
 tl.to(orig, { opacity: 1, duration: 0.6 }, R0 + 0.05);
 raysTw.duration(R0 - F1);
 tl.to([aura, rays], { opacity: 0, duration: 0.4 }, R0);
-shine('all', R0 + 1.4, 1.6, { opacity: 0.8 });
-shine('org', R0 + 3.2, 1.2, { opacity: 0.7, sound: false });
-shine('badge', R0 + 4.0, 0.8, { opacity: 0.9 });
-shine('date', R0 + 4.6, 1.0, { opacity: 0.9, sound: false });
-const DURATION = R0 + 6.33;  // ~30 s
+shine('all', R0 + 1.2, 1.5, { opacity: 0.8 });
+shine('org', R0 + 2.5, 1.1, { opacity: 0.7, sound: false });
+shine('badge', R0 + 3.1, 0.8, { opacity: 0.9 });
+shine('date', R0 + 3.5, 0.9, { opacity: 0.9, sound: false });
+const DURATION = R0 + 4.5;
 tl.set({}, {}, DURATION);
 tl.fromTo('#vignette', { opacity: 1 }, { opacity: 0.35, duration: 2, immediateRender: false }, R0 + 1);
+sfx(0, 'bed', { dur: DURATION });
 
-// ---------------------------------------------------------------- fx canvas: dust, bokeh, light leaks
+// ---------------------------------------------------------------- fx canvas: dust, bokeh, light leaks, bursts
 const fx = document.getElementById('fx'), g = fx.getContext('2d');
 function rnd(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
-const R = rnd(7);
-const dust = Array.from({ length: 95 }, () => ({ x: R() * VW, y: R() * VH, s: 0.6 + R() * 2.4, v: 12 + R() * 38, ph: R() * 6.28, f: 0.6 + R() * 2.2, d: 0.3 + R() * 0.9, gold: R() < 0.7 }));
-const bokeh = Array.from({ length: 9 }, () => ({ x: R() * VW, y: R() * VH, r: 40 + R() * 110, v: 6 + R() * 18, ph: R() * 6.28, d: 1.2 + R() * 1.0, hue: R() }));
-let lastCam = { x: 268, y: 175, z: 1.95 };
+const Rn = rnd(7);
+const dust = Array.from({ length: 95 }, () => ({ x: Rn() * VW, y: Rn() * VH, s: 0.6 + Rn() * 2.4, v: 12 + Rn() * 38, ph: Rn() * 6.28, f: 0.6 + Rn() * 2.2, d: 0.3 + Rn() * 0.9, gold: Rn() < 0.7 }));
+const bokeh = Array.from({ length: 9 }, () => ({ x: Rn() * VW, y: Rn() * VH, r: 40 + Rn() * 110, v: 6 + Rn() * 18, ph: Rn() * 6.28, d: 1.2 + Rn() * 1.0, hue: Rn() }));
+for (const b of bursts) {
+  const r = rnd(b.seed);
+  b.parts = Array.from({ length: b.n }, () => { const a = r() * 6.283, v = b.spd * (0.35 + r() * 0.85); return { vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, s: (1 + r() * 2.2) * b.size, l: b.life * (0.6 + r() * 0.5), gold: r() < 0.75 }; });
+}
 function drawFx(t) {
   g.clearRect(0, 0, VW, VH);
-  const calm = 1 - 0.65 * Math.min(1, Math.max(0, (t - R0 - 0.8) / 1.5));   // keep the final flyer crisp
-  const px = (C.x - W / 2) * C.z, py = (C.y - H / 2) * C.z;
-  // light leaks (warm, drifting)
+  const calm = 1 - 0.65 * Math.min(1, Math.max(0, (t - R0 - 0.8) / 1.5));
+  const [cx_, cy_, cz_] = camXY();
+  const px = (cx_ - W / 2) * cz_, py = (cy_ - H / 2) * cz_;
   const leak = (cx, cy, r, col, a) => {
     if (a <= 0.003) return;
     const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r);
@@ -414,9 +761,8 @@ function drawFx(t) {
   };
   const pulse = (c, w) => Math.exp(-(((t - c) / w) ** 2));
   leak(VW * (0.1 + 0.08 * Math.sin(t * 0.3)), VH * 0.08, 700, 'rgba(255,120,60,A)', 0.12 * calm + 0.35 * pulse(0.4, 0.8) + 0.25 * pulse(F1, 0.5) + 0.3 * pulse(R0, 0.6));
-  leak(VW * (0.95 - 0.1 * Math.sin(t * 0.21)), VH * (0.85 + 0.05 * Math.cos(t * 0.4)), 800, 'rgba(255,60,200,A)', 0.10 * calm + 0.25 * pulse(F1, 0.6) + 0.25 * pulse(R0, 0.7));
-  leak(VW * 0.5, VH * 0.5, 900, 'rgba(255,200,120,A)', 0.35 * pulse(R0 + 0.1, 0.35));
-  // bokeh (foreground depth, moves against the camera)
+  leak(VW * (0.95 - 0.1 * Math.sin(t * 0.21)), VH * (0.85 + 0.05 * Math.cos(t * 0.4)), 800, 'rgba(255,60,200,A)', 0.10 * calm + 0.25 * pulse(F1, 0.6) + 0.25 * pulse(R0, 0.7) + 0.2 * pulse(STICK, 0.4));
+  leak(VW * 0.5, VH * 0.5, 900, 'rgba(255,200,120,A)', 0.35 * pulse(R0 + 0.1, 0.35) + 0.18 * pulse(STICK, 0.25));
   for (const b of bokeh) {
     let x = (b.x - px * 0.35 * b.d + Math.sin(t * 0.25 + b.ph) * 40) % (VW + 300); if (x < -150) x += VW + 300;
     let y = (b.y - py * 0.35 * b.d - t * b.v) % (VH + 300); if (y < -150) y += VH + 300;
@@ -426,27 +772,53 @@ function drawFx(t) {
     gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(0.8, `rgba(${col},${a * 0.8})`); gr.addColorStop(1, `rgba(${col},0)`);
     g.fillStyle = gr; g.beginPath(); g.arc(x, y, b.r, 0, 6.283); g.fill();
   }
-  // golden dust
+  const spark = (x, y, r, col, a) => {
+    const gr = g.createRadialGradient(x, y, 0, x, y, r * 4);
+    gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(0.25, `rgba(${col},${0.4 * a})`); gr.addColorStop(1, `rgba(${col},0)`);
+    g.fillStyle = gr; g.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+  };
   for (const p of dust) {
     let x = (p.x - px * 0.6 * p.d + Math.sin(t * 0.7 + p.ph) * 18) % VW; if (x < 0) x += VW;
     let y = (p.y - py * 0.6 * p.d - t * p.v) % VH; if (y < 0) y += VH;
     const tw = 0.35 + 0.65 * Math.max(0, Math.sin(t * p.f + p.ph));
-    const r = p.s * (0.8 + 0.6 * C.z / 1.5);
-    const col = p.gold ? '255,206,120' : '255,240,255';
-    const gr = g.createRadialGradient(x, y, 0, x, y, r * 4);
-    gr.addColorStop(0, `rgba(${col},${0.9 * tw})`); gr.addColorStop(0.25, `rgba(${col},${0.35 * tw})`); gr.addColorStop(1, `rgba(${col},0)`);
-    g.fillStyle = gr; g.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+    spark(x, y, p.s * (0.8 + 0.6 * cz_ / 1.5), p.gold ? '255,206,120' : '255,240,255', 0.9 * tw);
+  }
+  for (const b of bursts) {
+    const u = t - b.t;
+    if (u < 0 || u > b.life * 1.2) continue;
+    const [ox, oy] = toScreen(b.x, b.y);
+    for (const q of b.parts) {
+      if (u > q.l) continue;
+      const k = 1 - u / q.l, damp = (1 - Math.exp(-u * 3.2)) / 3.2;
+      spark(ox + q.vx * damp, oy + q.vy * damp + 90 * u * u, q.s * (0.6 + 0.6 * k), q.gold ? '255,214,130' : '255,245,255', k);
+    }
   }
 }
 
 // ---------------------------------------------------------------- render API
+await document.fonts.ready;
+await Promise.all(['400', '500', '700', '800'].map(w => document.fonts.load(`${w} 20px Outfit`)));
 await Promise.all(imgs.map(e => e.decode().catch(() => {})));
 for (const m of Object.values(M.masks)) { const e = new Image(); e.src = A + m.src; await e.decode().catch(() => {}); }
+{ const e = new Image(); e.src = A + mp.src; await e.decode().catch(() => {}); }
+// fit the hero texts inside their card
+for (const id of ALL) {
+  const Hh = heroes[id];
+  let fs = 38;
+  while (Hh.nm.scrollWidth > Hh.nm.clientWidth + 1 && fs > 24) { fs -= 1; Hh.nm.style.fontSize = fs + 'px'; }
+  let k = 1;
+  const base = [[Hh.role, 17], [Hh.ta, 14], [Hh.tb, 25], ...(Hh.qC.length ? [[Hh.qC[0].closest('.hq'), 16]] : [])];
+  while (Hh.band.scrollHeight > Hh.band.clientHeight + 1 && k > 0.7) {
+    k -= 0.03; for (const [e, s] of base) e.style.fontSize = (s * k).toFixed(2) + 'px';
+  }
+  Hh.fit = { fs, k: +k.toFixed(2) };
+}
 window.DURATION = DURATION;
-window.DBG = { F1, B0, O0, subEnd, K0, K1, P0, P1, D0, R0, cardEls, stripEls, tl, C };
+window.DBG = { F1, PEEL0, FWD0, HOLD0, RET0, STICK, B0, O0, subEnd, S0, SP0, PER, SPEND, D0, R0, T0, heroes, tl, C };
 window.SFX = SFX;
 window.renderFrame = (t) => {
   tl.seek(t, false);
+  for (const u of updaters) u(t);
   applyCam(t);
   drawFx(t);
   return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));

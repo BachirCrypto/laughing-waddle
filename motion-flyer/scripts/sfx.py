@@ -143,6 +143,68 @@ def intro():
     return (pad * 0.18 + air) * e
 
 
+def scribble(dur):
+    n = int(dur * SR); t = np.arange(n) / SR
+    nz = rng.standard_normal(n)
+    b, a = signal.butter(2, [1800, 7500], 'band', fs=SR)
+    nz = signal.lfilter(b, a, nz)
+    f = rng.uniform(9, 15)
+    am = np.abs(np.sin(2 * np.pi * f * t + rng.uniform(0, 3))) ** 1.5 * (0.6 + 0.4 * np.sin(2 * np.pi * 3.1 * t) ** 2)
+    env = np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.05).clip(0)
+    return nz * am * env * 0.16
+
+
+def peel(soft=False):
+    d = 0.32; n = int(d * SR); t = np.arange(n) / SR
+    dens = (t / d) ** 1.5
+    imp = (rng.random(n) < 0.004 + 0.03 * dens) * rng.standard_normal(n)
+    b, a = signal.butter(2, 1400, 'high', fs=SR)
+    crack = signal.lfilter(b, a, imp + rng.standard_normal(n) * 0.06 * dens)
+    pop_t = t[t < 0.08]
+    pop = np.sin(2 * np.pi * (180 + 500 * pop_t / 0.08) * pop_t) * np.exp(-pop_t * 50)
+    out = crack * 0.5 * np.minimum(1, (d - t) / 0.03).clip(0)
+    out[-len(pop):] += pop * 0.35
+    return out * (0.6 if soft else 0.9)
+
+
+def stick(big=False):
+    d = 0.6; n = int(d * SR); t = np.arange(n) / SR
+    slap = rng.standard_normal(n) * np.exp(-t * 70)
+    b, a = signal.butter(2, [700, 6000], 'band', fs=SR)
+    slap = signal.lfilter(b, a, slap)
+    f = 120 * np.exp(-t * 10) + 48
+    thump = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * (8 if big else 12))
+    return (slap * 0.55 + thump * 0.9) * (1.0 if big else 0.62)
+
+
+def bed(dur):
+    # soft pad progression (Fmaj7 - Dm7 - Bbmaj7 - Csus) with sub bass, for glue under the effects
+    n = int(dur * SR); t = np.arange(n) / SR
+    out = np.zeros(n, np.float32)
+    chords = [(87.31, [349.2, 440.0, 523.3, 659.3]), (73.42, [293.7, 349.2, 440.0, 523.3]),
+              (58.27, [233.1, 293.7, 349.2, 440.0]), (65.41, [261.6, 349.2, 392.0, 523.3])]
+    L = 4.0
+    for k in range(int(dur / L) + 1):
+        root, notes = chords[k % 4]
+        i0 = int(k * L * SR); i1 = min(n, int((k * L + L + 1.2) * SR))
+        if i0 >= n:
+            break
+        tt = np.arange(i1 - i0) / SR
+        env = np.minimum(1, tt / 0.9) * np.minimum(1, ((L + 1.2) - tt) / 1.2).clip(0)
+        sig = np.zeros(i1 - i0)
+        for fr in notes:
+            for det in (-0.12, 0.12):
+                ph = 2 * np.pi * fr * (1 + det / 100) * tt
+                sig += (np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)) * 0.5
+        sig = sig / len(notes) * 0.5 + np.sin(2 * np.pi * root * tt) * 0.55 + np.sin(4 * np.pi * root * tt) * 0.12
+        out[i0:i1] += (sig * env).astype(np.float32)
+    b, a = signal.butter(2, 1600, 'low', fs=SR)
+    out = signal.lfilter(b, a, out)
+    trem = 1 + 0.08 * np.sin(2 * np.pi * 0.25 * t)
+    fade = np.minimum(1, t / 2.0) * np.minimum(1, (dur - t) / 2.5).clip(0)
+    return out * trem * fade * 0.11
+
+
 for c in cues['cues']:
     t, k = c['t'], c['kind']
     pan = float(c.get('pan', 0))
@@ -170,6 +232,19 @@ for c in cues['cues']:
         add(t, pop(), 0.8)
     elif k == 'sweep':
         add(t, sweep(c.get('soft')), 0.8)
+    elif k == 'scribble':
+        for i in range(c['n']):
+            add(t + i * c['stagger'], scribble(c['dur'] * rng.uniform(0.75, 0.95)), 0.8, rng.uniform(-0.25, 0.25))
+            add(t + i * c['stagger'] + c['dur'] * 0.55, tick(0.5, rng.uniform(2400, 3400)), 0.5)
+    elif k == 'peel':
+        add(t, peel(c.get('soft')), 0.85, pan)
+    elif k == 'stick':
+        add(t, stick(c.get('big')), 0.9, pan * 0.4)
+        if c.get('big'):
+            add(t, boom(False), 0.55)
+    elif k == 'bed':
+        bd = bed(c['dur'])
+        add(t, bd, 1.0, -0.15); add(t + 0.013, bd, 0.6, 0.3)
     elif k == 'intro':
         add(t, intro(), 0.9)
         add(t + 0.2, sparkle(1.6), 1.2)
