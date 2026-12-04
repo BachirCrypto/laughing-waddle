@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Motion flyer - Journée Internationale de la Positivité</title>
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #view { position: relative; width: 1080px; height: 1312px; overflow: hidden; background: #12052e; }
+  #stage { position: absolute; left: 0; top: 0; width: 1054px; height: 1280px; transform-origin: 0 0; }
+  #cam { position: absolute; left: 0; top: 0; width: 1054px; height: 1280px; transform-origin: 0 0; perspective: 1700px; }
+  .L { position: absolute; display: block; transform-origin: 50% 50%; backface-visibility: hidden; }
+  .L img, img.L { display: block; }
+  .wrap { position: absolute; transform-origin: 50% 50%; }
+  .wrap > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .flashbox { position: absolute; background: #fff; mix-blend-mode: screen; opacity: 0; pointer-events: none; }
+  .ring { position: absolute; border: 3px solid rgba(255, 214, 120, .95); box-shadow: 0 0 18px rgba(255, 200, 90, .9), inset 0 0 12px rgba(255, 200, 90, .6); opacity: 0; }
+  .cursor { position: absolute; width: 3px; background: linear-gradient(#ffe7a3, #f2a93b); box-shadow: 0 0 10px #ffc14d, 0 0 3px #fff; border-radius: 2px; opacity: 0; }
+  .shine { position: absolute; overflow: hidden; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; mix-blend-mode: screen; pointer-events: none; }
+  .shine > div { position: absolute; top: -20%; height: 140%; width: 45%; left: 0;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,246,220,.15) 35%, rgba(255,255,255,.85) 50%, rgba(255,246,220,.15) 65%, rgba(255,255,255,0) 100%); }
+  #fx { position: absolute; left: 0; top: 0; mix-blend-mode: screen; pointer-events: none; }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(8,0,24,.55) 100%); }
+  #flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, #fff6e6 45%, #ffd9a8 100%); opacity: 0; pointer-events: none; }
+  #black { position: absolute; inset: 0; background: #000; pointer-events: none; }
+  #rays { position: absolute; left: 905px; top: 250px; width: 1600px; height: 1600px; margin: -800px 0 0 -800px; opacity: 0;
+    background: repeating-conic-gradient(from 0deg, rgba(255,240,255,.55) 0deg 4deg, rgba(255,255,255,0) 4deg 15deg);
+    -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 25%, rgba(0,0,0,0) 60%);
+    mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 25%, rgba(0,0,0,0) 60%); mix-blend-mode: screen; }
+  #aura { position: absolute; left: 520px; top: -120px; width: 760px; height: 900px; opacity: 0; mix-blend-mode: screen;
+    background: radial-gradient(ellipse 50% 48% at 50% 45%, rgba(255,220,255,.55) 0%, rgba(190,120,255,.25) 45%, rgba(120,40,255,0) 75%); }
+</style>
+</head>
+<body>
+<div id="view">
+  <div id="stage"><div id="cam"></div></div>
+  <canvas id="fx" width="1080" height="1312"></canvas>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+  <div id="black"></div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+(async function () {
+const A = 'assets/';
+const M = await (await fetch(A + 'manifest.json')).json();
+const W = M.w, H = M.h, VW = 1080, VH = 1312, S = VW / W;
+document.getElementById('stage').style.transform = `scale(${S})`;
+const cam = document.getElementById('cam');
+const tl = gsap.timeline({ paused: true });
+const SFX = [];               // sound design cues, exported for the audio pass
+const sfx = (t, kind, extra = {}) => SFX.push(Object.assign({ t: +t.toFixed(3), kind }, extra));
+const shakes = [];            // camera shakes {t, amp, dur}
+const imgs = [];
+
+// ---------------------------------------------------------------- builders
+function img(p, parent = cam, cls = 'L') {
+  const e = new Image();
+  e.src = A + p.src; e.className = cls;
+  Object.assign(e.style, { left: p.x + 'px', top: p.y + 'px', width: p.w + 'px', height: p.h + 'px' });
+  parent.appendChild(e); imgs.push(e);
+  return e;
+}
+function wrap(p, parent = cam) {          // positioned box containing an image at 0,0
+  const d = document.createElement('div');
+  d.className = 'wrap';
+  Object.assign(d.style, { left: p.x + 'px', top: p.y + 'px', width: p.w + 'px', height: p.h + 'px' });
+  const e = new Image(); e.src = A + p.src; d.appendChild(e); imgs.push(e);
+  parent.appendChild(d);
+  return d;
+}
+function div(cls, box, parent = cam, style = {}) {
+  const d = document.createElement('div'); d.className = cls;
+  Object.assign(d.style, { left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px' }, style);
+  parent.appendChild(d); return d;
+}
+const L = id => M.layers[id];
+const T = id => M.texts[id];
+
+// ---------------------------------------------------------------- text animators
+const textEls = {};
+function buildText(id, parent = cam) {
+  textEls[id] = T(id).pieces.map(p => img(p, parent));
+  return textEls[id];
+}
+function lineBoxes(id) {
+  const lines = {};
+  for (const p of T(id).pieces) {
+    const l = lines[p.line] || (lines[p.line] = { top: 1e9, bot: -1e9 });
+    l.top = Math.min(l.top, p.y); l.bot = Math.max(l.bot, p.y + p.h);
+  }
+  return lines;
+}
+// letters slam onto the flyer one by one
+function stamp(id, t, o = {}) {
+  const els = textEls[id], st = o.stagger ?? 0.04, sc = o.scale ?? 2.0, dur = o.dur ?? 0.42;
+  els.forEach((e, i) => {
+    tl.fromTo(e, { opacity: 0, scale: sc, y: o.dy ?? -10, rotation: (i % 2 ? 5 : -5) * (o.rot ?? 1), filter: 'blur(5px) brightness(2.4)' },
+      { opacity: 1, scale: 1, y: 0, rotation: 0, filter: 'blur(0px) brightness(1)', duration: dur, ease: 'back.out(2.3)' }, t + i * st);
+  });
+  sfx(t, 'stamp', { n: els.length, stagger: st, loud: o.loud ?? 1 });
+  return t + (els.length - 1) * st + dur;
+}
+// handwriting / typewriter: letters appear left to right with a glowing caret
+function type(id, t, o = {}) {
+  const els = textEls[id], st = o.stagger ?? 0.03, dur = o.dur ?? 0.22;
+  const pcs = T(id).pieces, lines = lineBoxes(id);
+  const c = div('cursor', { x: pcs[0].x, y: lines[pcs[0].line].top, w: 3, h: lines[pcs[0].line].bot - lines[pcs[0].line].top });
+  tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.08 }, t - 0.05);
+  els.forEach((e, i) => {
+    const p = pcs[i], ln = lines[p.line];
+    tl.fromTo(e, { opacity: 0, y: 5, scale: 0.55, filter: 'blur(2px)' },
+      { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: dur, ease: 'power3.out' }, t + i * st);
+    tl.set(c, { left: p.x + p.w + 1, top: ln.top - 1, height: ln.bot - ln.top + 2 }, t + i * st + 0.02);
+  });
+  const end = t + (els.length - 1) * st + dur;
+  tl.to(c, { opacity: 0, duration: 0.25 }, end + 0.15);
+  sfx(t, 'type', { n: els.length, stagger: st });
+  return end;
+}
+// small print: soft wipe from left to right
+function wipe(id, t, dur = 0.55) {
+  for (const e of textEls[id]) {
+    tl.fromTo(e, { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0.2 },
+      { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: dur, ease: 'power2.inOut' }, t);
+  }
+  return t + dur;
+}
+// light sweep across a group (mask = union alpha of the group)
+function shine(maskId, t, dur = 0.9, o = {}) {
+  const m = M.masks[maskId];
+  const box = div('shine', m, o.parent ?? cam, {
+    WebkitMaskImage: `url(${A + m.src})`, maskImage: `url(${A + m.src})`, opacity: o.opacity ?? 0.95,
+  });
+  const band = document.createElement('div'); box.appendChild(band);
+  const bw = Math.max(80, m.w * 0.45);
+  band.style.width = bw + 'px';
+  tl.fromTo(band, { x: -bw * 1.2 }, { x: m.w + bw * 0.2, duration: dur, ease: 'power1.inOut' }, t);
+  if (o.sound !== false) sfx(t, 'shine');
+}
+// camera shake impulse
+function shake(t, amp = 6, dur = 0.35) { shakes.push({ t, amp, dur }); }
+
+// ---------------------------------------------------------------- scene graph (bottom -> top)
+const bgWrap = div('wrap', L('bg_ext')); { const e = new Image(); e.src = A + L('bg_ext').src; bgWrap.appendChild(e); imgs.push(e); }
+const rays = div('', { x: 0, y: 0, w: 0, h: 0 }); rays.id = 'rays'; rays.style.width = ''; rays.style.height = ''; rays.style.left = ''; rays.style.top = '';
+const aura = div('', { x: 0, y: 0, w: 0, h: 0 }); aura.id = 'aura'; ['width', 'height', 'left', 'top'].forEach(k => aura.style[k] = '');
+const org = wrap(L('organizer'));
+const logoGroup = div('wrap', { x: 0, y: 0, w: W, h: H }); logoGroup.style.transformOrigin = '290px 168px';
+const logoIcon = wrap(L('logo_icon'), logoGroup);
+['logo_t1', 'logo_t2', 'logo_t3', 'logo_t4'].forEach(id => buildText(id, logoGroup));
+const themeBox = wrap(L('theme_box'));
+// outline drawn around the theme box
+const TB = [107, 275, 608, 400];
+const svgNS = 'http://www.w3.org/2000/svg';
+const svg = document.createElementNS(svgNS, 'svg');
+Object.assign(svg.style, { position: 'absolute', left: (TB[0] - 4) + 'px', top: (TB[1] - 4) + 'px', overflow: 'visible' });
+svg.setAttribute('width', TB[2] - TB[0] + 8); svg.setAttribute('height', TB[3] - TB[1] + 8);
+const rr = document.createElementNS(svgNS, 'rect');
+rr.setAttribute('x', 4); rr.setAttribute('y', 4); rr.setAttribute('width', TB[2] - TB[0]); rr.setAttribute('height', TB[3] - TB[1]);
+rr.setAttribute('rx', 16); rr.setAttribute('fill', 'none'); rr.setAttribute('stroke', '#ffe2a6'); rr.setAttribute('stroke-width', 2.5);
+rr.style.filter = 'drop-shadow(0 0 6px #ffb84a)';
+svg.appendChild(rr); cam.appendChild(svg);
+const perim = 2 * (TB[2] - TB[0] + TB[3] - TB[1]);
+['theme_t1', 'theme_t2', 'theme_sub'].forEach(id => buildText(id));
+const themePill = wrap(L('theme_pill')); buildText('theme_pill_t');
+const cream = wrap(L('cream_bar'));
+const oratPill = wrap(L('orat_pill')); buildText('orat_t'); buildText('orat_sub');
+
+const CARDS = ['alabibou', 'jonas', 'sylvie', 'tapsoba', 'ousseni'];
+const BOTTOM = ['tiraogo', 'sylvain', 'roger', 'soulama', 'omar', 'bagayan', 'neya'];
+const cardEls = {}, cardFx = {};
+for (const c of CARDS) {
+  cardEls[c] = wrap(L('card_' + c));
+  const p = L('card_' + c);
+  cardFx[c] = { flash: div('flashbox', p, cam, { borderRadius: '10px' }), ring: div('ring', p, cam, { borderRadius: '12px' }) };
+  ['name_' + c + '_n', 'name_' + c + '_r'].forEach(t => T(t) && buildText(t));
+  buildText('cap_' + c);
+}
+const panelBase = wrap(L('panel_base'));
+const panelRing = div('ring', { x: 107, y: 843, w: 728, h: 199 }, cam, { borderRadius: '14px' });
+const stripEls = {}, stripFx = {};
+for (const b of BOTTOM) {
+  const p = L('strip_' + b);
+  stripEls[b] = wrap(p);
+  stripFx[b] = div('flashbox', p, cam, { borderRadius: '4px' });
+}
+for (const b of BOTTOM) {
+  ['name_' + b + '_n', 'name_' + b + '_r'].forEach(t => T(t) && buildText(t));
+  buildText('cap_' + b);
+}
+const badgePill = wrap(L('badge_pill')); buildText('badge_t');
+const coin = wrap(L('badge_coin'));
+const dateBar = wrap(L('datebar'));
+const seps = [wrap(L('sep0')), wrap(L('sep1'))];
+['d_day', 'd_date', 'd_place', 'd_room', 'd_reg', 'd_phone'].forEach(id => buildText(id));
+const orig = wrap(L('original')); orig.style.opacity = 0;
+
+// ---------------------------------------------------------------- camera
+const C = { x: 380, y: 425, z: 1.5, r: -1.2 };
+function camTo(t, x, y, z, dur, ease = 'power3.inOut', r = 0) {
+  tl.to(C, { x, y, z, r, duration: dur, ease }, t);
+}
+function camSet(t, x, y, z, r = 0) { tl.set(C, { x, y, z, r }, t); }
+function applyCam(time) {
+  let { x, y, z, r } = C;
+  // keep the frame inside the flyer (overscan bg covers small excess)
+  const hw = W / (2 * z), hh = H / (2 * z);
+  x = Math.min(Math.max(x, hw - 20), W - hw);
+  y = Math.min(Math.max(y, hh - 20), H - hh + 130);
+  if (z <= 1.0001) { x = W / 2; y = H / 2; }
+  let sx = 0, sy = 0, sr = 0;
+  for (const s of shakes) {
+    const u = time - s.t;
+    if (u < 0 || u > s.dur) continue;
+    const k = s.amp * Math.exp(-u * 9) * (1 - u / s.dur);
+    sx += k * Math.sin(u * 83); sy += k * Math.cos(u * 71); sr += k * 0.06 * Math.sin(u * 57);
+  }
+  cam.style.transform = `translate(${W / 2 + sx}px, ${H / 2 + sy}px) rotate(${r + sr}deg) scale(${z}) translate(${-x}px, ${-y}px)`;
+  // depth: background drifts less than the foreground
+  const k = Math.min(1, Math.max(0, (z - 1) / 0.35));
+  bgWrap.style.transform = `translate(${(x - W / 2) * 0.10 * k}px, ${(y - H / 2) * 0.07 * k}px) scale(${1 + 0.05 * k})`;
+  org.style.translate = `${-(x - W / 2) * 0.025 * k}px ${-(y - H / 2) * 0.02 * k}px`;
+}
+
+// ================================================================ TIMELINE
+// ---- 0. intro: from black, light leak, extreme close-up on the logo
+tl.fromTo('#black', { opacity: 1 }, { opacity: 0, duration: 0.9, ease: 'power2.out' }, 0.05);
+sfx(0.0, 'intro');
+camTo(0, 372, 415, 1.44, 2.25, 'sine.inOut', 0);
+// the logo is revealed big in the middle of the frame, then docks into its place
+tl.fromTo(logoGroup, { x: 372 - 290, y: 415 - 168, scale: 1.18 }, { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2.2);
+
+// logo icon: spins and lands
+tl.fromTo(logoIcon, { opacity: 0, scale: 0.2, rotation: -220, filter: 'blur(12px) brightness(2.5)' },
+  { opacity: 1, scale: 1, rotation: 0, filter: 'blur(0px) brightness(1)', duration: 1.1, ease: 'expo.out' }, 0.25);
+sfx(0.25, 'whoosh', { pan: -0.3 }); sfx(0.75, 'impact', { soft: 1 });
+shake(0.7, 3, 0.3);
+stamp('logo_t1', 0.75, { stagger: 0.05 });
+stamp('logo_t2', 0.98, { stagger: 0.03 });
+stamp('logo_t3', 1.35, { stagger: 0.08, scale: 1.5 });
+stamp('logo_t4', 1.45, { stagger: 0.05, scale: 2.6, dur: 0.5, loud: 1.4 });
+shine('logo', 1.95, 0.8);
+
+// ---- 1. official theme
+camTo(2.25, 360, 338, 1.5, 1.05, 'power3.inOut');
+sfx(2.2, 'whoosh', { pan: 0.1, soft: 1 });
+tl.fromTo(themeBox, { clipPath: 'inset(0% 50% 0% 50% round 16px)', opacity: 0.3 },
+  { clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1, duration: 0.8, ease: 'power3.out' }, 3.05);
+tl.fromTo(rr, { strokeDasharray: perim, strokeDashoffset: perim, opacity: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 2.95);
+tl.to(rr, { opacity: 0, duration: 0.6 }, 3.9);
+sfx(2.95, 'sweep');
+tl.fromTo(themePill, { opacity: 0, scale: 0.2, x: -40, filter: 'brightness(2.5)' },
+  { opacity: 1, scale: 1, x: 0, filter: 'brightness(1)', duration: 0.55, ease: 'back.out(2.2)' }, 3.3);
+sfx(3.3, 'pop');
+type('theme_pill_t', 3.55, { stagger: 0.028 });
+stamp('theme_t1', 3.75, { stagger: 0.045, scale: 2.3 });
+stamp('theme_t2', 4.45, { stagger: 0.038, scale: 2.0 });
+type('theme_sub', 5.1, { stagger: 0.016 });
+shine('theme', 5.75, 0.85);
+camTo(3.7, 372, 340, 1.58, 2.6, 'sine.inOut');
+
+// ---- 2. the organizer (flash cut)
+const F1 = 6.35;
+sfx(F1 - 0.55, 'riser', { dur: 0.6 });
+tl.fromTo('#flash', { opacity: 0 }, { opacity: 0.95, duration: 0.14, ease: 'power2.in' }, F1 - 0.14);
+tl.to('#flash', { opacity: 0, duration: 0.55, ease: 'power2.out' }, F1);
+sfx(F1, 'boom');
+camSet(F1, 850, 330, 1.5, 1.2);
+camTo(F1, 845, 360, 1.36, 1.3, 'power2.out', 0);
+tl.fromTo(org, { opacity: 0, y: 150, scale: 1.14, filter: 'blur(16px) brightness(2.4)', transformOrigin: '50% 100%' },
+  { opacity: 1, y: 0, scale: 1, filter: 'blur(0px) brightness(1)', duration: 1.5, ease: 'expo.out' }, F1 - 0.05);
+tl.fromTo(aura, { opacity: 0, scale: 0.6 }, { opacity: 0.9, scale: 1, duration: 1.6, ease: 'power2.out' }, F1);
+const raysTw = tl.fromTo(rays, { opacity: 0, rotation: -10 }, { opacity: 0.22, rotation: 25, duration: 15, ease: 'none' }, F1);
+sfx(F1 + 0.1, 'whoosh', { pan: 0.4, low: 1 });
+shine('org', F1 + 1.25, 1.1);
+// badge: coin drops spinning, pill unrolls, letters stamp bottom -> top
+const B0 = F1 + 1.55;
+camTo(B0 - 0.2, 840, 640, 1.38, 1.3, 'power2.inOut');
+tl.fromTo(coin, { opacity: 0, y: -330, rotationY: 900, scale: 1.4 },
+  { opacity: 1, y: 0, rotationY: 0, scale: 1, duration: 0.85, ease: 'power3.out' }, B0);
+sfx(B0, 'whoosh', { pan: 0.6, soft: 1 }); sfx(B0 + 0.62, 'coin');
+shake(B0 + 0.62, 3, 0.25);
+tl.fromTo(badgePill, { clipPath: 'inset(0% 0% 100% 0% round 33px)', opacity: 1 },
+  { clipPath: 'inset(0% 0% 0% 0% round 33px)', duration: 0.65, ease: 'power3.out' }, B0 + 0.55);
+sfx(B0 + 0.55, 'sweep', { soft: 1 });
+stamp('badge_t', B0 + 0.95, { stagger: 0.045, scale: 1.9, dy: 0 });
+shine('badge', B0 + 1.75, 0.8);
+
+// ---- 3. "Les orateurs positifs"
+const O0 = B0 + 2.0;   // ~9.9
+camTo(O0 - 0.25, 330, 472, 1.62, 0.95, 'power3.inOut');
+sfx(O0 - 0.25, 'whoosh', { pan: -0.5 });
+tl.fromTo(cream, { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.55, ease: 'power3.out' }, O0 + 0.1);
+tl.fromTo(oratPill, { clipPath: 'inset(0% 100% 0% 0% round 6px)', x: -30 },
+  { clipPath: 'inset(0% 0% 0% 0% round 6px)', x: 0, duration: 0.55, ease: 'power3.out' }, O0 + 0.2);
+sfx(O0 + 0.2, 'sweep', { soft: 1 });
+stamp('orat_t', O0 + 0.42, { stagger: 0.035, scale: 2.1 });
+const subEnd = type('orat_sub', O0 + 0.95, { stagger: 0.016 });
+
+// ---- 4. top-row speakers fly in and stick next to the organizer
+const K0 = subEnd + 0.15;   // ~11.6
+camTo(K0 - 0.45, 474, 625, 1.42, 0.9, 'power3.inOut');
+camTo(K0 + 0.5, 480, 640, 1.36, 4 * 0.56 + 0.72 + 0.5 - 0.55 - 0.5 - 0.02, 'sine.inOut');
+const FROM = [
+  { x: -560, y: 300, rotation: -30, rotationY: 60, rotationX: 0 },
+  { x: -180, y: -640, rotation: 20, rotationY: 0, rotationX: -55 },
+  { x: 40, y: 720, rotation: -16, rotationY: 0, rotationX: 60 },
+  { x: 420, y: -600, rotation: 26, rotationY: -50, rotationX: -20 },
+  { x: 640, y: 220, rotation: 32, rotationY: -62, rotationX: 0 },
+];
+const STEP = 0.56, FLY = 0.72;
+CARDS.forEach((c, i) => {
+  const t = K0 + i * STEP, el = cardEls[c], f = FROM[i], land = t + FLY - 0.08;
+  tl.fromTo(el, { x: f.x, y: f.y, rotation: f.rotation, rotationY: f.rotationY, rotationX: f.rotationX, scale: 2.5,
+      filter: 'blur(9px) drop-shadow(0px 50px 40px rgba(10,0,30,0.65))' },
+    { x: 0, y: 0, rotation: 0, rotationY: 0, rotationX: 0, scale: 1,
+      filter: 'blur(0px) drop-shadow(0px 0px 0px rgba(10,0,30,0))', duration: FLY, ease: 'power4.out' }, t);
+  tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.14, ease: 'none' }, t);
+  sfx(t, 'whoosh', { pan: Math.max(-1, Math.min(1, f.x / 600)) });
+  sfx(land, 'impact');
+  shake(land, 5, 0.32);
+  tl.fromTo(cardFx[c].flash, { opacity: 0 }, { opacity: 0.85, duration: 0.05 }, land - 0.02);
+  tl.to(cardFx[c].flash, { opacity: 0, duration: 0.45, ease: 'power2.out' }, land + 0.03);
+  tl.fromTo(cardFx[c].ring, { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 1.28, duration: 0.6, ease: 'power2.out', immediateRender: false }, land);
+  if (T('name_' + c + '_n')) stamp('name_' + c + '_n', land + 0.05, { stagger: 0.03, scale: 1.8, loud: 0.5 });
+  if (T('name_' + c + '_r')) wipe('name_' + c + '_r', land + 0.35, 0.5);
+  type('cap_' + c, land + 0.3, { stagger: 0.018 });
+});
+const K1 = K0 + 4 * STEP + FLY;   // last top card landed
+
+// ---- 5. bottom row: panel opens, each speaker's slice flies in and locks
+const P0 = K1 + 0.4;   // ~15.0
+camTo(P0 - 0.55, 474, 885, 1.44, 1.0, 'power3.inOut');
+sfx(P0 - 0.55, 'whoosh', { pan: 0, soft: 1 });
+tl.fromTo(panelBase, { opacity: 0, scaleX: 0.04, filter: 'brightness(2.2)' },
+  { opacity: 1, scaleX: 1, filter: 'brightness(1)', duration: 0.6, ease: 'expo.out' }, P0);
+tl.fromTo(panelRing, { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.08, duration: 0.7, ease: 'power2.out', immediateRender: false }, P0 + 0.25);
+sfx(P0, 'sweep');
+const STEP2 = 0.43, FLY2 = 0.62;
+BOTTOM.forEach((b, i) => {
+  const t = P0 + 0.45 + i * STEP2, el = stripEls[b], land = t + FLY2 - 0.07;
+  const up = i % 2 === 0;
+  tl.fromTo(el, { x: (i - 3) * 70, y: up ? 520 : -520, rotation: up ? -14 : 12, rotationX: up ? 55 : -55, scale: 1.9,
+      filter: 'blur(7px) drop-shadow(0px 30px 26px rgba(10,0,30,0.6)) drop-shadow(0px 0px 10px rgba(255,210,120,0.9))' },
+    { x: 0, y: 0, rotation: 0, rotationX: 0, scale: 1,
+      filter: 'blur(0px) drop-shadow(0px 0px 0px rgba(10,0,30,0)) drop-shadow(0px 0px 0px rgba(255,210,120,0))', duration: FLY2, ease: 'power4.out' }, t);
+  tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'none' }, t);
+  sfx(t, 'whoosh', { pan: (i - 3) / 3.5 });
+  sfx(land, 'impact', { soft: 1 });
+  shake(land, 3.5, 0.28);
+  tl.fromTo(stripFx[b], { opacity: 0 }, { opacity: 0.7, duration: 0.05 }, land - 0.02);
+  tl.to(stripFx[b], { opacity: 0, duration: 0.4, ease: 'power2.out' }, land + 0.03);
+  if (T('name_' + b + '_n')) stamp('name_' + b + '_n', land + 0.05, { stagger: 0.03, scale: 1.8, loud: 0.5 });
+  if (T('name_' + b + '_r')) wipe('name_' + b + '_r', land + 0.3, 0.45);
+  type('cap_' + b, land + 0.25, { stagger: 0.02 });
+});
+const P1 = P0 + 0.45 + 6 * STEP2 + FLY2;   // ~18.2
+camTo(P0 + 0.6, 472, 905, 1.38, 3.0, 'sine.inOut');
+
+// ---- 6. practical info bar
+const D0 = P1 + 0.45;  // ~18.8
+camTo(D0 - 0.5, 513, 1110, 1.32, 1.0, 'power3.inOut');
+sfx(D0 - 0.5, 'whoosh', { pan: 0, low: 1 });
+tl.fromTo(dateBar, { opacity: 0, y: 90, scaleX: 0.85, filter: 'blur(10px) brightness(2)' },
+  { opacity: 1, y: 0, scaleX: 1, filter: 'blur(0px) brightness(1)', duration: 0.7, ease: 'expo.out' }, D0);
+sfx(D0 + 0.1, 'impact', { soft: 1 });
+seps.forEach((s, i) => tl.fromTo(s, { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: 'power3.out' }, D0 + 0.35 + i * 0.1));
+type('d_day', D0 + 0.45, { stagger: 0.035 });
+stamp('d_date', D0 + 0.75, { stagger: 0.07, scale: 2.2, loud: 1.2 });
+type('d_place', D0 + 1.35, { stagger: 0.035 });
+stamp('d_room', D0 + 1.7, { stagger: 0.055, scale: 2.2, loud: 1.2 });
+type('d_reg', D0 + 2.35, { stagger: 0.032 });
+stamp('d_phone', D0 + 2.7, { stagger: 0.065, scale: 2.2, loud: 1.2 });
+shine('date', D0 + 3.35, 0.9);
+camTo(D0 + 0.6, 518, 1100, 1.26, 3.2, 'sine.inOut');
+
+// ---- 7. final reveal: flash, full flyer, slow pull-back
+const R0 = D0 + 4.15;  // ~23.0
+sfx(R0 - 0.8, 'riser', { dur: 0.85 });
+tl.fromTo('#flash', { opacity: 0 }, { opacity: 1, duration: 0.18, ease: 'power2.in', immediateRender: false }, R0 - 0.18);
+tl.to('#flash', { opacity: 0, duration: 0.9, ease: 'power2.out' }, R0 + 0.05);
+sfx(R0, 'boom', { big: 1 });
+camSet(R0, W / 2, H / 2, 1.16, 0);
+camTo(R0, W / 2, H / 2, 1.0, 3.6, 'power2.out');
+tl.to(orig, { opacity: 1, duration: 0.6 }, R0 + 0.05);
+raysTw.duration(R0 - F1);
+tl.to([aura, rays], { opacity: 0, duration: 0.4 }, R0);
+shine('all', R0 + 1.4, 1.6, { opacity: 0.8 });
+shine('org', R0 + 3.2, 1.2, { opacity: 0.7, sound: false });
+shine('badge', R0 + 4.0, 0.8, { opacity: 0.9 });
+shine('date', R0 + 4.6, 1.0, { opacity: 0.9, sound: false });
+const DURATION = R0 + 6.33;  // ~30 s
+tl.set({}, {}, DURATION);
+tl.fromTo('#vignette', { opacity: 1 }, { opacity: 0.35, duration: 2, immediateRender: false }, R0 + 1);
+
+// ---------------------------------------------------------------- fx canvas: dust, bokeh, light leaks
+const fx = document.getElementById('fx'), g = fx.getContext('2d');
+function rnd(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+const R = rnd(7);
+const dust = Array.from({ length: 95 }, () => ({ x: R() * VW, y: R() * VH, s: 0.6 + R() * 2.4, v: 12 + R() * 38, ph: R() * 6.28, f: 0.6 + R() * 2.2, d: 0.3 + R() * 0.9, gold: R() < 0.7 }));
+const bokeh = Array.from({ length: 9 }, () => ({ x: R() * VW, y: R() * VH, r: 40 + R() * 110, v: 6 + R() * 18, ph: R() * 6.28, d: 1.2 + R() * 1.0, hue: R() }));
+let lastCam = { x: 268, y: 175, z: 1.95 };
+function drawFx(t) {
+  g.clearRect(0, 0, VW, VH);
+  const calm = 1 - 0.65 * Math.min(1, Math.max(0, (t - R0 - 0.8) / 1.5));   // keep the final flyer crisp
+  const px = (C.x - W / 2) * C.z, py = (C.y - H / 2) * C.z;
+  // light leaks (warm, drifting)
+  const leak = (cx, cy, r, col, a) => {
+    if (a <= 0.003) return;
+    const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+    gr.addColorStop(0, col.replace('A', a)); gr.addColorStop(1, col.replace('A', 0));
+    g.fillStyle = gr; g.fillRect(0, 0, VW, VH);
+  };
+  const pulse = (c, w) => Math.exp(-(((t - c) / w) ** 2));
+  leak(VW * (0.1 + 0.08 * Math.sin(t * 0.3)), VH * 0.08, 700, 'rgba(255,120,60,A)', 0.12 * calm + 0.35 * pulse(0.4, 0.8) + 0.25 * pulse(F1, 0.5) + 0.3 * pulse(R0, 0.6));
+  leak(VW * (0.95 - 0.1 * Math.sin(t * 0.21)), VH * (0.85 + 0.05 * Math.cos(t * 0.4)), 800, 'rgba(255,60,200,A)', 0.10 * calm + 0.25 * pulse(F1, 0.6) + 0.25 * pulse(R0, 0.7));
+  leak(VW * 0.5, VH * 0.5, 900, 'rgba(255,200,120,A)', 0.35 * pulse(R0 + 0.1, 0.35));
+  // bokeh (foreground depth, moves against the camera)
+  for (const b of bokeh) {
+    let x = (b.x - px * 0.35 * b.d + Math.sin(t * 0.25 + b.ph) * 40) % (VW + 300); if (x < -150) x += VW + 300;
+    let y = (b.y - py * 0.35 * b.d - t * b.v) % (VH + 300); if (y < -150) y += VH + 300;
+    const a = (0.07 + 0.05 * Math.sin(t * 0.8 + b.ph)) * calm;
+    const gr = g.createRadialGradient(x, y, b.r * 0.55, x, y, b.r);
+    const col = b.hue < 0.5 ? '255,190,110' : '200,140,255';
+    gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(0.8, `rgba(${col},${a * 0.8})`); gr.addColorStop(1, `rgba(${col},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, b.r, 0, 6.283); g.fill();
+  }
+  // golden dust
+  for (const p of dust) {
+    let x = (p.x - px * 0.6 * p.d + Math.sin(t * 0.7 + p.ph) * 18) % VW; if (x < 0) x += VW;
+    let y = (p.y - py * 0.6 * p.d - t * p.v) % VH; if (y < 0) y += VH;
+    const tw = 0.35 + 0.65 * Math.max(0, Math.sin(t * p.f + p.ph));
+    const r = p.s * (0.8 + 0.6 * C.z / 1.5);
+    const col = p.gold ? '255,206,120' : '255,240,255';
+    const gr = g.createRadialGradient(x, y, 0, x, y, r * 4);
+    gr.addColorStop(0, `rgba(${col},${0.9 * tw})`); gr.addColorStop(0.25, `rgba(${col},${0.35 * tw})`); gr.addColorStop(1, `rgba(${col},0)`);
+    g.fillStyle = gr; g.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+  }
+}
+
+// ---------------------------------------------------------------- render API
+await Promise.all(imgs.map(e => e.decode().catch(() => {})));
+for (const m of Object.values(M.masks)) { const e = new Image(); e.src = A + m.src; await e.decode().catch(() => {}); }
+window.DURATION = DURATION;
+window.DBG = { F1, B0, O0, subEnd, K0, K1, P0, P1, D0, R0, cardEls, stripEls, tl, C };
+window.SFX = SFX;
+window.renderFrame = (t) => {
+  tl.seek(t, false);
+  applyCam(t);
+  drawFx(t);
+  return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+window.renderFrame(0);
+window.READY = true;
+})();
+</script>
+</body>
+</html>
