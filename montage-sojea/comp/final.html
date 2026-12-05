@@ -313,7 +313,7 @@ window.renderFrame = async (t) => {
     if (curM.get(m.img) !== s) { m.img.src = s; curM.set(m.img, s); jobs.push(m.img.decode()); }
   }
   await Promise.all(jobs);
-  tl.seek(t, false);
+  tl.seek(Math.max(t, 1e-4), false); // t=0 exactly would skip the zero-duration sets placed at 0
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 };
 Promise.all(['600 46px Poppins', '700 34px Poppins', '800 104px Poppins', '500 30px Poppins', '700 21px Montserrat', '300 80px Poppins']
