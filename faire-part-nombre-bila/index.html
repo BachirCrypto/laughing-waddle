@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mariage religieux — Familles Nombré &amp; Bila</title>
+<style>
+/* ------------------------------------------------------------------
+   POLICES (fichiers locaux dans ./fonts)
+------------------------------------------------------------------- */
+@font-face{font-family:"Montserrat";font-weight:400;src:url(fonts/montserrat-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";font-weight:400;src:url(fonts/montserrat-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Montserrat";font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:100 900;src:url(fonts/fraunces-latin-full-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:500;src:url(fonts/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:600;src:url(fonts/jost-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Amiri";font-weight:400;src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Amiri";font-weight:700;src:url(fonts/amiri-arabic-700-normal.woff2) format("woff2")}
+
+/* ------------------------------------------------------------------
+   PALETTE — changer ces valeurs suffit pour recolorer tout le visuel
+------------------------------------------------------------------- */
+:root{
+  --primary:#A8476A;        /* « Mariage », noms de familles, ruban */
+  --primary-dark:#7E2F4D;
+  --secondary:#8A3A2A;      /* prénoms des mariés */
+  --ink:#1f1b1c;            /* textes */
+  --gold-dark:#8a6114;
+  --gold:#c99a3a;
+  --gold-light:#f3dc94;
+  --bg-top:#fdf9f0;         /* fond */
+  --bg-mid:#f9edd2;
+  --bg-bottom:#f2d9a6;
+  --heart:#fffdf9;          /* cœur central */
+  --heart-edge:#f4e6d6;
+  --flower-light:#f7c9d8;   /* roses */
+  --flower-mid:#de7fa2;
+  --flower-dark:#a8476a;
+  --flower-deep:#6f2442;
+  --leaf-light:#a9c79b;
+  --leaf-dark:#4f7d55;
+  --accent-leaf:#9b2f3c;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:1500px;overflow:hidden;background:#fff}
+#poster{position:relative;width:1200px;height:1500px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 42%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.55) 45%, rgba(255,255,255,0) 75%),
+    linear-gradient(172deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
+  font-family:"Montserrat",sans-serif;color:var(--ink);
+}
+/* rayons de lumière */
+#rays{position:absolute;inset:-200px -200px 0 -200px;
+  background:repeating-conic-gradient(from 180deg at 50% 0%, rgba(255,255,255,.55) 0deg 2.2deg, rgba(255,255,255,0) 2.2deg 7deg);
+  -webkit-mask-image:radial-gradient(ellipse 60% 75% at 50% 10%, #000 0%, rgba(0,0,0,.5) 45%, transparent 80%);
+          mask-image:radial-gradient(ellipse 60% 75% at 50% 10%, #000 0%, rgba(0,0,0,.5) 45%, transparent 80%);
+  filter:blur(5px);opacity:.75}
+svg.layer{position:absolute;left:0;top:0;width:1200px;height:1500px;overflow:visible}
+
+.t{position:absolute;left:0;width:1200px;text-align:center}
+.bism{top:62px;font-family:"Amiri",serif;font-weight:700;font-size:40px;line-height:1;direction:rtl;
+  background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 45%,var(--gold-dark) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.title{top:96px;font-family:"Bodoni Moda",serif;font-size:168px;line-height:1;color:var(--primary);
+  letter-spacing:-1px;font-variation-settings:"opsz" 96}
+.title span{display:inline-block;transform:scaleX(.9);transform-origin:50% 50%}
+.kind{top:292px;font-family:"Montserrat";font-weight:600;font-size:17px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-dark)}
+.kind b{font-weight:600;padding-left:.42em}
+.kind::before,.kind::after{content:"";display:inline-block;width:70px;height:1.5px;vertical-align:middle;margin:0 22px 3px}
+.kind::before{background:linear-gradient(90deg,transparent,var(--gold))}
+.kind::after{background:linear-gradient(90deg,var(--gold),transparent);margin-left:8px}
+.families-lead{top:326px;font-weight:400;font-size:47px;line-height:1.15;color:#262224}
+.families{top:381px;font-weight:800;font-size:70px;line-height:1.1;color:var(--primary);letter-spacing:.5px}
+.lead{top:470px;font-weight:700;font-size:25px;line-height:1.32;color:var(--ink)}
+
+.name{position:absolute;top:722px;width:300px;text-align:center;font-family:"Fraunces",serif;font-weight:700;
+  font-size:47px;line-height:1.02;color:var(--secondary);font-variation-settings:"SOFT" 100,"opsz" 72,"WONK" 0;letter-spacing:-.3px}
+.name.left{left:140px}
+.name.right{left:760px}
+
+.info{top:895px;font-weight:700;font-size:25.5px;line-height:1.42;color:var(--ink)}
+.info em{font-style:normal;color:var(--primary)}
+.info .dua{display:block;margin-top:6px;font-weight:600;font-size:23px;color:var(--secondary)}
+
+.quote{top:1098px;left:300px;width:600px;font-family:"Jost",sans-serif;font-weight:500;font-size:28.5px;line-height:1.16;color:#141213}
+.ribbon-text{top:1263px;font-family:"Fraunces",serif;font-weight:700;font-size:25px;color:#fff;letter-spacing:.3px;
+  font-variation-settings:"SOFT" 0,"opsz" 40,"WONK" 0}
+</style>
+</head>
+<body>
+<div id="poster">
+  <div id="rays"></div>
+
+  <!-- Décor : bokeh, cœur, ornements, alliances, fleurs (généré plus bas) -->
+  <svg class="layer" id="deco" viewBox="0 0 1200 1500" xmlns="http://www.w3.org/2000/svg"></svg>
+
+  <!-- TEXTES -->
+  <div class="t bism">بسم الله الرحمن الرحيم</div>
+  <div class="t title"><span>Mariage</span></div>
+  <div class="t kind">Religieux<b>·</b> Musulman</div>
+  <div class="t families-lead">Les grandes familles</div>
+  <div class="t families">NOMBRÉ &amp; BILA</div>
+  <div class="t lead">ainsi que leurs familles alliées seront honorées de votre<br>présence au mariage de leurs enfants.</div>
+
+  <div class="name left">Nombré<br>Bachirou</div>
+  <div class="name right">Bila<br>Amdiatou</div>
+
+  <div class="t info">Le mariage religieux musulman sera célébré le<br>
+    <em>dimanche 13 décembre 2026</em> à <em>Malenga Nagsoré</em>.
+    <span class="dua">Qu’Allah bénisse cette union.</span></div>
+
+  <div class="t quote">Et parmi Ses signes, Il a créé de vous, pour vous, des épouses pour que vous viviez en tranquillité avec elles, et Il a mis entre vous de l’affection et de la bonté.</div>
+  <div class="t ribbon-text">Sourate Ar-Rûm 30:21</div>
+
+  <!-- Fleurs au premier plan -->
+  <svg class="layer" id="front" viewBox="0 0 1200 1500" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+
+<script>
+/* ==================================================================
+   Décor vectoriel
+================================================================== */
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const P = {}; ['primary','primary-dark','secondary','gold-dark','gold','gold-light','heart','heart-edge',
+  'flower-light','flower-mid','flower-dark','flower-deep','leaf-light','leaf-dark','accent-leaf'].forEach(k=>P[k]=css('--'+k));
+
+let uid = 0; const id = p => `${p}${++uid}`;
+
+/* ---------- Dégradés et filtres partagés ---------- */
+const defs = `
+<defs>
+  <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="${P['gold-dark']}"/><stop offset=".35" stop-color="${P['gold-light']}"/>
+    <stop offset=".6" stop-color="${P['gold']}"/><stop offset="1" stop-color="${P['gold-dark']}"/>
+  </linearGradient>
+  <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="${P['gold']}" stop-opacity="0"/><stop offset=".5" stop-color="${P['gold']}"/>
+    <stop offset="1" stop-color="${P['gold']}" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="heartFill" cx=".5" cy=".42" r=".62">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="${P['heart']}"/>
+    <stop offset=".86" stop-color="${P['heart-edge']}"/><stop offset="1" stop-color="${P['heart-edge']}"/>
+  </radialGradient>
+  <filter id="heartShadow" x="-10%" y="-10%" width="120%" height="125%">
+    <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#9c7a4a" flood-opacity=".18"/>
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#8a6a3a" flood-opacity=".18"/>
+  </filter>
+  <filter id="soft" x="-100%" y="-200%" width="300%" height="500%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="watercolor" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="goldGlow" x="-5%" y="-5%" width="110%" height="110%">
+    <feDropShadow dx="0" dy="1" stdDeviation=".6" flood-color="#5a3c08" flood-opacity=".35"/>
+  </filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>
+    <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .2  0 0 0 .06 0"/>
+  </filter>
+
+  <!-- Or des alliances -->
+  <linearGradient id="ringOuter" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#6e4709"/><stop offset=".1" stop-color="#a87a1e"/>
+    <stop offset=".24" stop-color="#f0cf6b"/><stop offset=".34" stop-color="#fff6cf"/>
+    <stop offset=".44" stop-color="#e5b94f"/><stop offset=".58" stop-color="#9b6a15"/>
+    <stop offset=".7" stop-color="#d9aa3e"/><stop offset=".8" stop-color="#fbe7a3"/>
+    <stop offset=".9" stop-color="#c38f2a"/><stop offset="1" stop-color="#6e4709"/>
+  </linearGradient>
+  <linearGradient id="ringShade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff3c4" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".75" stop-color="#5a3605" stop-opacity="0"/><stop offset="1" stop-color="#5a3605" stop-opacity=".45"/>
+  </linearGradient>
+  <linearGradient id="ringFace" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff2bd"/><stop offset=".45" stop-color="#e2b24a"/>
+    <stop offset=".7" stop-color="#fbe39a"/><stop offset="1" stop-color="#b9861f"/>
+  </linearGradient>
+  <linearGradient id="ringInner" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#7a520f"/><stop offset=".25" stop-color="#d9a945"/>
+    <stop offset=".45" stop-color="#fff0b8"/><stop offset=".6" stop-color="#c9952e"/>
+    <stop offset=".85" stop-color="#f6d77a"/><stop offset="1" stop-color="#7a520f"/>
+  </linearGradient>
+
+  <radialGradient id="ringShadow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#6b4a1c" stop-opacity=".32"/><stop offset=".55" stop-color="#6b4a1c" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#6b4a1c" stop-opacity="0"/>
+  </radialGradient>
+  <!-- Fleurs -->
+  <linearGradient id="petal" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="${P['flower-dark']}"/><stop offset=".55" stop-color="${P['flower-mid']}"/>
+    <stop offset="1" stop-color="${P['flower-light']}"/>
+  </linearGradient>
+  <linearGradient id="petalIn" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="${P['flower-deep']}"/><stop offset=".6" stop-color="${P['flower-dark']}"/>
+    <stop offset="1" stop-color="${P['flower-mid']}"/>
+  </linearGradient>
+  <radialGradient id="roseCup" cx=".5" cy=".35" r=".7">
+    <stop offset="0" stop-color="${P['flower-deep']}"/><stop offset=".55" stop-color="${P['flower-dark']}"/>
+    <stop offset="1" stop-color="${P['flower-mid']}"/>
+  </radialGradient>
+  <linearGradient id="leaf" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="${P['leaf-dark']}"/><stop offset="1" stop-color="${P['leaf-light']}"/>
+  </linearGradient>
+  <linearGradient id="leafRed" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="${P['flower-deep']}"/><stop offset="1" stop-color="${P['accent-leaf']}"/>
+  </linearGradient>
+</defs>`;
+
+/* ---------- Bokeh ---------- */
+function bokeh(){
+  const pts=[[150,330,60,.35],[1060,300,80,.3],[980,560,40,.35],[210,620,46,.3],[90,900,70,.22],[1110,960,64,.22],
+             [600,40,90,.28],[330,170,30,.4],[880,160,36,.38],[1040,760,26,.35],[160,1080,34,.3]];
+  return pts.map(([x,y,r,o])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${o}" filter="url(#soft)"/>`).join('');
+}
+
+/* ---------- Cœur ---------- */
+function heartPath(x,y,w,h){
+  const X=v=>(x+v*w/1000).toFixed(1), Y=v=>(y+v*h/800).toFixed(1);
+  return `M${X(500)},${Y(118)} C${X(445)},${Y(28)} ${X(345)},${Y(0)} ${X(258)},${Y(0)}
+    C${X(105)},${Y(0)} ${X(0)},${Y(112)} ${X(0)},${Y(262)}
+    C${X(0)},${Y(470)} ${X(238)},${Y(612)} ${X(500)},${Y(800)}
+    C${X(762)},${Y(612)} ${X(1000)},${Y(470)} ${X(1000)},${Y(262)}
+    C${X(1000)},${Y(112)} ${X(895)},${Y(0)} ${X(742)},${Y(0)}
+    C${X(655)},${Y(0)} ${X(555)},${Y(28)} ${X(500)},${Y(118)} Z`;
+}
+function heart(){
+  const big = heartPath(40,580,1120,890);
+  const inner = heartPath(70,608,1060,842);
+  return `<path d="${big}" fill="url(#heartFill)" filter="url(#heartShadow)"/>
+          <path d="${inner}" fill="none" stroke="url(#goldStroke)" stroke-width="1.6" opacity=".75"/>`;
+}
+
+/* ---------- Ornements d'angle (filigrane doré) ---------- */
+function cornerOrnament(){
+  const s = `fill="none" stroke="url(#goldStroke)" stroke-linecap="round" stroke-linejoin="round"`;
+  return `<g filter="url(#goldGlow)">
+    <!-- spirale d'angle -->
+    <path ${s} stroke-width="3" d="M70,48 C70,30 52,24 41,31 C29,39 30,58 44,62 C55,65 62,55 56,48 C51,43 44,47 47,52"/>
+    <!-- bras horizontal -->
+    <path ${s} stroke-width="2.6" d="M70,48 C110,46 128,32 165,34 C196,36 205,52 228,47 C246,43 250,25 238,20 C228,16 220,27 228,32"/>
+    <path ${s} stroke-width="1.6" d="M95,60 C128,58 150,70 182,63 C200,59 208,66 214,74"/>
+    <path ${s} stroke-width="1.4" d="M150,34 C158,22 172,18 182,24 C189,29 184,38 178,34"/>
+    <circle cx="262" cy="34" r="3.4" fill="${P['gold']}"/><circle cx="276" cy="34" r="2" fill="${P['gold']}"/>
+    <!-- bras vertical -->
+    <path ${s} stroke-width="2.6" d="M44,62 C48,104 32,128 34,165 C36,196 52,205 47,228 C43,246 25,250 20,238 C16,228 27,220 32,228"/>
+    <path ${s} stroke-width="1.6" d="M60,95 C58,128 70,150 63,182 C59,200 66,208 74,214"/>
+    <path ${s} stroke-width="1.4" d="M34,150 C22,158 18,172 24,182 C29,189 38,184 34,178"/>
+    <circle cx="34" cy="262" r="3.4" fill="${P['gold']}"/><circle cx="34" cy="276" r="2" fill="${P['gold']}"/>
+    <!-- feuille diagonale -->
+    <path ${s} stroke-width="2" d="M58,58 C78,70 96,90 104,112"/>
+    <path d="M104,112 C96,96 98,84 110,78 C116,92 114,104 104,112 Z" fill="${P['gold']}" opacity=".9"/>
+    <path d="M86,84 C80,72 82,64 92,60 C96,70 94,78 86,84 Z" fill="${P['gold']}" opacity=".8"/>
+    <path d="M84,86 C72,80 64,82 60,92 C70,96 78,94 84,86 Z" fill="${P['gold']}" opacity=".8"/>
+  </g>`;
+}
+
+/* ---------- Séparateur doré ---------- */
+function divider(cx,cy){
+  const s=`fill="none" stroke="url(#goldStroke)" stroke-linecap="round"`;
+  return `<g transform="translate(${cx},${cy})" filter="url(#goldGlow)">
+    <rect x="-215" y="-.9" width="160" height="1.8" fill="url(#goldH)"/>
+    <rect x="55" y="-.9" width="160" height="1.8" fill="url(#goldH)"/>
+    <path ${s} stroke-width="2.2" d="M-50,0 C-40,-14 -22,-14 -18,-3 C-15,6 -26,10 -30,3 C-33,-2 -27,-5 -25,-1"/>
+    <path ${s} stroke-width="2.2" d="M50,0 C40,-14 22,-14 18,-3 C15,6 26,10 30,3 C33,-2 27,-5 25,-1"/>
+    <path ${s} stroke-width="1.8" d="M-18,6 C-10,14 10,14 18,6"/>
+    <path d="M0,-11 L7,0 L0,11 L-7,0 Z" fill="${P['gold']}"/>
+    <circle cx="-62" cy="0" r="2.6" fill="${P['gold']}"/><circle cx="62" cy="0" r="2.6" fill="${P['gold']}"/>
+  </g>`;
+}
+
+/* ---------- Ruban ---------- */
+function ribbon(cx,cy,w,h){
+  const x=cx-w/2, y=cy-h/2, n=22;
+  const shape=`M${x},${y} L${x+w},${y} L${x+w-n},${cy} L${x+w},${y+h} L${x},${y+h} L${x+n},${cy} Z`;
+  return `<defs><linearGradient id="rib" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${P['primary']}"/><stop offset="1" stop-color="${P['primary-dark']}"/></linearGradient></defs>
+    <path d="${shape}" fill="${P['primary-dark']}" opacity=".25" transform="translate(0,4)" filter="url(#blur3)"/>
+    <path d="${shape}" fill="url(#rib)"/>
+    <path d="M${x+n+10},${y+5} L${x+w-n-10},${y+5}" stroke="#fff" stroke-opacity=".25" stroke-width="1"/>`;
+}
+
+/* ---------- Alliances en or ---------- */
+function ring(R,k,hh,t){
+  const Ri=R-t, ry=R*k, ri=Ri*k, m=id('rm'), c=id('rc'), c2=id('rc'), pad=R+20;
+  return `<defs>
+      <clipPath id="${c}"><ellipse cx="0" cy="${hh}" rx="${Ri}" ry="${ri}"/></clipPath>
+      <clipPath id="${c2}"><path clip-rule="evenodd" d="M${-pad},${-pad} H${pad} V${pad+hh} H${-pad} Z M${-Ri},${hh} a${Ri},${ri} 0 1,0 ${2*Ri},0 a${Ri},${ri} 0 1,0 ${-2*Ri},0 Z"/></clipPath>
+      <mask id="${m}" maskUnits="userSpaceOnUse" x="${-pad}" y="${-pad}" width="${2*pad}" height="${2*pad+hh}">
+        <ellipse cx="0" cy="0" rx="${R}" ry="${ry}" fill="#fff"/>
+        <rect x="${-R}" y="0" width="${2*R}" height="${hh}" fill="#fff"/>
+        <ellipse cx="0" cy="${hh}" rx="${R}" ry="${ry}" fill="#fff"/>
+        <ellipse cx="0" cy="0" rx="${Ri}" ry="${ri}" fill="#000" clip-path="url(#${c})"/>
+      </mask>
+    </defs>
+    <g mask="url(#${m})">
+      <rect x="${-R}" y="${-ry}" width="${2*R}" height="${2*ry+hh}" fill="url(#ringOuter)"/>
+      <rect x="${-R}" y="${-ry}" width="${2*R}" height="${2*ry+hh}" fill="url(#ringShade)"/>
+    </g>
+    <path fill-rule="evenodd" fill="url(#ringFace)"
+      d="M${-R},0 a${R},${ry} 0 1,0 ${2*R},0 a${R},${ry} 0 1,0 ${-2*R},0 Z M${-Ri},0 a${Ri},${ri} 0 1,0 ${2*Ri},0 a${Ri},${ri} 0 1,0 ${-2*Ri},0 Z"/>
+    <g clip-path="url(#${c2})">
+      <ellipse cx="0" cy="0" rx="${Ri}" ry="${ri}" fill="url(#ringInner)"/>
+      <ellipse cx="0" cy="${-ri*.35}" rx="${Ri*.8}" ry="${ri*.5}" fill="#fff8dc" opacity=".25"/>
+    </g>
+    <path d="M${-R*.92},${ry*.4} A${R},${ry} 0 0,0 ${R*.92},${ry*.4}" fill="none" stroke="#fff7d6" stroke-width="1.4" opacity=".8"/>
+    <path d="M${-R*.96},${hh+ry*.3} A${R},${ry} 0 0,0 ${R*.96},${hh+ry*.3}" fill="none" stroke="#5a3605" stroke-width="1.2" opacity=".35"/>`;
+}
+function rings(cx,cy){
+  const A = `<g transform="translate(-38,-6) rotate(-64)">${ring(78,.4,24,7)}</g>`;
+  const B = `<g transform="translate(42,22) rotate(-14)">${ring(80,.42,24,7)}</g>`;
+  const clip = id('ic');
+  return `<g transform="translate(${cx},${cy})">
+      <ellipse cx="8" cy="100" rx="160" ry="20" fill="url(#ringShadow)"/>
+      ${A}${B}
+      <defs><clipPath id="${clip}"><circle cx="-14" cy="62" r="34"/></clipPath></defs>
+      <g clip-path="url(#${clip})">${A.replace(/id="(r[mc]\d+)"/g,'id="$1b"').replace(/url\(#(r[mc]\d+)\)/g,'url(#$1b)')}</g>
+    </g>`;
+}
+
+/* ---------- Roses aquarelle ---------- */
+function petalPath(L,W){
+  return `M0,0 C${-W},${-L*.25} ${-W*.95},${-L*.86} ${-W*.32},${-L} C${-W*.12},${-L*1.03} ${-W*.04},${-L*.94} 0,${-L*.96}
+          C${W*.04},${-L*.94} ${W*.12},${-L*1.03} ${W*.32},${-L} C${W*.95},${-L*.86} ${W},${-L*.25} 0,0 Z`;
+}
+function rose(cx,cy,r,rot=0){
+  let g = `<g transform="translate(${cx},${cy}) rotate(${rot})" filter="url(#watercolor)">`;
+  g += `<ellipse cx="${r*.06}" cy="${r*.12}" rx="${r*1.02}" ry="${r*.95}" fill="${P['flower-deep']}" opacity=".18" filter="url(#blur3)"/>`;
+  // couronne extérieure
+  for(let i=0;i<7;i++){
+    const a=i*360/7+8, L=r*(.98+((i*37)%5)*.02), W=r*.7;
+    g+=`<path d="${petalPath(L,W)}" transform="rotate(${a})" fill="url(#petal)" stroke="${P['flower-light']}" stroke-width="1.2" stroke-opacity=".7"/>`;
+  }
+  // couronne médiane
+  for(let i=0;i<6;i++){
+    const a=i*60+34, L=r*.76, W=r*.56;
+    g+=`<path d="${petalPath(L,W)}" transform="rotate(${a})" fill="url(#petal)" stroke="#fff" stroke-width="1.1" stroke-opacity=".45"/>`;
+  }
+  // coupe centrale
+  g+=`<circle r="${r*.5}" fill="url(#roseCup)"/>`;
+  // spirale de pétales internes (croissants)
+  const cres=[[.46,-10,.0,-.06,'url(#petal)'],[.4,120,.03,.04,'url(#petalIn)'],[.34,240,-.03,.02,'url(#petal)'],
+              [.27,10,.02,-.02,'url(#petalIn)'],[.2,140,-.01,.02,'url(#petal)'],[.13,260,.0,0,'url(#petalIn)']];
+  for(const [s,a,dx,dy,f] of cres){
+    const R=r*s;
+    g+=`<path transform="translate(${r*dx},${r*dy}) rotate(${a})" d="M${-R},0 A${R},${R} 0 0,1 ${R},0 A${R*1.05},${R*.55} 0 0,1 ${-R},0 Z"
+         fill="${f}" stroke="${P['flower-light']}" stroke-width="1" stroke-opacity=".8"/>`;
+  }
+  g+=`<circle r="${r*.06}" fill="${P['flower-deep']}" opacity=".8"/>`;
+  return g+`</g>`;
+}
+function leaf(x,y,len,w,ang,fill='url(#leaf)'){
+  return `<g transform="translate(${x},${y}) rotate(${ang})">
+    <path d="M0,0 C${w},${-len*.25} ${w*.85},${-len*.78} 0,${-len} C${-w*.85},${-len*.78} ${-w},${-len*.25} 0,0 Z" fill="${fill}"/>
+    <path d="M0,0 Q${w*.12},${-len*.5} 0,${-len*.92}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.1"/>
+  </g>`;
+}
+function sprig(x1,y1,cx,cy,x2,y2,n,size,fill='url(#leaf)'){
+  let g=`<path d="M${x1},${y1} Q${cx},${cy} ${x2},${y2}" fill="none" stroke="${P['leaf-dark']}" stroke-width="2" stroke-linecap="round"/>`;
+  for(let i=1;i<=n;i++){
+    const t=i/(n+1), u=1-t;
+    const px=u*u*x1+2*u*t*cx+t*t*x2, py=u*u*y1+2*u*t*cy+t*t*y2;
+    const dx=2*u*(cx-x1)+2*t*(x2-cx), dy=2*u*(cy-y1)+2*t*(y2-cy);
+    const base=Math.atan2(dy,dx)*180/Math.PI+90;
+    const s=size*(1-t*.35);
+    g+=leaf(px,py,s,s*.55,base-50,fill)+leaf(px,py,s,s*.55,base-130+180,fill);
+  }
+  g+=leaf(x2,y2,size*.7,size*.4,Math.atan2(y2-cy,x2-cx)*180/Math.PI+90,fill);
+  return g;
+}
+function bouquet(){
+  return `<g>
+    ${sprig(70,1250,40,1150,88,1060,5,30)}
+    ${sprig(150,1450,240,1505,345,1462,6,26)}
+    ${leaf(120,1235,74,30,28)}
+    ${leaf(46,1300,70,28,-62)}
+    ${leaf(176,1305,80,30,62)}
+    ${leaf(190,1360,64,22,96,'url(#leafRed)')}
+    ${leaf(205,1392,56,18,118,'url(#leafRed)')}
+    ${leaf(172,1410,50,16,140,'url(#leafRed)')}
+    ${leaf(55,1460,70,28,-120)}
+    ${leaf(160,1455,72,28,128)}
+    ${rose(92,1262,56,15)}
+    ${rose(104,1398,80,-10)}
+    ${leaf(150,1265,56,24,70)}
+    ${leaf(55,1335,54,22,-80)}
+  </g>`;
+}
+
+/* ---------- Assemblage ---------- */
+const W=1200;
+document.getElementById('deco').innerHTML = defs + `
+  <rect width="1200" height="1500" filter="url(#grain)"/>
+  ${bokeh()}
+  <g>${cornerOrnament()}</g>
+  <g transform="translate(${W},0) scale(-1,1)">${cornerOrnament()}</g>
+  ${heart()}
+  ${rings(600,768)}
+  ${divider(600,1062)}
+  ${ribbon(600,1281,380,52)}`;
+document.getElementById('front').innerHTML = `
+  ${bouquet()}
+  <g transform="translate(${W},0) scale(-1,1)">${bouquet()}</g>`;
+</script>
+</body>
+</html>
