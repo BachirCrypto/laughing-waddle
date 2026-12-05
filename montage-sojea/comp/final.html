@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SOJEA × Juris-Impact Consult — montage final</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="final.css">
+</head>
+<body>
+<div id="stage">
+  <div id="aroll" class="layer"><div id="apush" class="layer"><img id="aimg" class="fill" alt=""></div></div>
+  <div id="tint" class="layer" style="background:radial-gradient(ellipse at center,rgba(10,18,52,.15),rgba(6,10,30,.55));opacity:0"></div>
+  <div id="fx" class="layer"></div>
+  <div id="subs" class="layer"></div>
+  <div id="ui" class="layer">
+    <div class="badge" id="badge" style="opacity:0">
+      <div class="lg eea"><img src="../assets/logo-eea.png" alt=""></div>
+      <div class="x">×</div>
+      <div class="lg jic"><img src="../assets/logo-jic-emblem.png" alt=""></div>
+      <div class="bt"><small>PARTENARIAT</small><b>Entreprendre en Afrique<i>×</i>Juris-Impact Consult</b></div>
+    </div>
+  </div>
+  <div id="black" class="layer" style="background:#000;opacity:0"></div>
+</div>
+
+<script src="../lib/gsap.min.js"></script>
+<script src="../build/words.js"></script>
+<script>
+const FPS = 30, INTRO = 1.6, AFRAMES = 1223, VDUR = AFRAMES / FPS, OUTRO = 3.0;
+window.COMP_DURATION = INTRO + VDUR + OUTRO;
+window.SFX = [];
+const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+const fx = document.getElementById('fx'), subsEl = document.getElementById('subs');
+const arollEl = document.getElementById('aroll'), apush = document.getElementById('apush'), aimg = document.getElementById('aimg');
+const tint = document.getElementById('tint'), badge = document.getElementById('badge');
+const tl = gsap.timeline({ paused: true });
+const SEG = window.WORDS;                                  // [{t0,t1,words:[{w,s,e}]}] in video time
+const G = (v) => v + INTRO;                               // video time -> global time
+const ws = (seg, i) => SEG[seg - 1].words[i].s, we = (seg, i) => SEG[seg - 1].words[i].e;
+const sfx = (name, t, gain = 0.25) => window.SFX.push({ name, t: +t.toFixed(3), gain });
+const PIN = '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
+const PLANE = '<svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg>';
+const USER = '<svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5Z"/></svg>';
+const UP = '<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8v6h2V3h-10v2h6l-6.6 6.6-4-4L1.6 15.4Z"/></svg>';
+
+/* ---------- media layers (frame sequences) ---------- */
+const MEDIA = [];
+function mediaCard(o) {
+  const el = $(`<div class="mcard glass" style="left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px"><div class="in"><img alt=""></div></div>`);
+  (o.parent || fx).appendChild(el);
+  const img = el.querySelector('img');
+  if (o.photo) img.src = o.photo; else MEDIA.push({ img, ...o });
+  return el;
+}
+
+/* ---------- hide / reveal the speakers ---------- */
+function hide(t0, t1, opt = {}) {
+  const b = opt.blur || 26;
+  tl.to(arollEl, { filter: `blur(${b}px) brightness(.8)`, scale: 1.08, duration: 0.42, ease: 'power2.inOut' }, t0);
+  tl.to(tint, { opacity: 1, duration: 0.42 }, t0);
+  tl.to(arollEl, { filter: 'blur(0px) brightness(1)', scale: 1, duration: 0.38, ease: 'power2.inOut' }, t1 - 0.38);
+  tl.to(tint, { opacity: 0, duration: 0.38 }, t1 - 0.38);
+  sfx('whoosh', t0 - 0.12, 0.28); sfx('whoosh', t1 - 0.45, 0.16);
+}
+function subsOff(t0, t1) {
+  tl.to(subsEl, { autoAlpha: 0, duration: 0.15 }, t0);
+  tl.to(subsEl, { autoAlpha: 1, duration: 0.15 }, t1);
+}
+function chip(html, cls = '') { return $(`<div class="chip ${cls}">${html}</div>`); }
+
+/* ---------- subtitles (glass pill, moving highlight) ---------- */
+function buildSubs() {
+  const groups = [];
+  SEG.forEach((s, si) => {
+    let cur = [], len = 0;
+    s.words.forEach((w, i) => {
+      cur.push(w); len += w.w.length + 1;
+      const punct = /[.,!?]$/.test(w.w), last = i === s.words.length - 1;
+      if (last || len > 30 || (punct && len > 14)) { groups.push({ seg: si, words: cur }); cur = []; len = 0; }
+    });
+  });
+  groups.forEach((g, gi) => {
+    const next = groups[gi + 1];
+    g.start = G(g.words[0].s - 0.06);
+    const naturalEnd = G(g.words[g.words.length - 1].e + 0.25);
+    g.contNext = next && G(next.words[0].s - 0.06) - naturalEnd < 0.35;
+    g.end = g.contNext ? G(next.words[0].s - 0.06) : naturalEnd;
+  });
+  groups.forEach((g, gi) => {
+    const p = $('<div class="pill"><div class="pbg"></div><div class="row"><div class="hl"></div></div></div>'); subsEl.appendChild(p);
+    const bg = p.firstChild, row = p.lastChild, hl = row.firstChild;
+    const masks = g.words.map(w => { const m = $(`<span class="mask"><span>${w.w}</span></span>`); row.appendChild(m); return m; });
+    const boxes = masks.map(m => ({ x: m.offsetLeft, w: m.offsetWidth }));
+    const bw = (i) => 38 + boxes[i].x + boxes[i].w + 38;
+    tl.set(bg, { width: bw(0) }, 0);
+    const prevCont = gi > 0 && groups[gi - 1].contNext;
+    tl.set(p, { autoAlpha: 0 }, 0);
+    tl.set(masks.map(m => m.firstChild), { yPercent: 110 }, 0).set(hl, { opacity: 0, x: boxes[0].x, width: boxes[0].w }, 0);
+    if (prevCont) tl.set(p, { autoAlpha: 1 }, g.start);
+    else tl.fromTo(p, { autoAlpha: 0, y: 36, scale: .94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.3, ease: 'back.out(1.7)', immediateRender: false }, g.start);
+    g.words.forEach((w, i) => {
+      const t = G(w.s - 0.04);
+      tl.to(masks[i].firstChild, { yPercent: 0, duration: 0.22, ease: 'power3.out' }, t);
+      tl.to(hl, { x: boxes[i].x, width: boxes[i].w, opacity: 1, duration: i ? 0.15 : 0.01, ease: 'power2.out' }, t);
+      if (i) tl.to(bg, { width: bw(i), duration: 0.2, ease: 'power2.out' }, t - 0.02);
+    });
+    if (g.contNext) tl.set(p, { autoAlpha: 0 }, g.end);
+    else tl.to(p, { autoAlpha: 0, y: 20, duration: 0.2, ease: 'power2.in' }, g.end);
+  });
+}
+
+function buildAll() {
+  /* ===== INTRO: partnership card that becomes the badge ===== */
+  tl.set(arollEl, { filter: 'blur(30px) brightness(.7)', scale: 1.1 }, 0).set(tint, { opacity: 1 }, 0);
+  const ic = $(`<div class="card glass" style="left:330px;top:250px;width:1260px;height:580px">
+      <div class="k">PARTENARIAT</div>
+      <div style="display:flex;align-items:center;gap:46px;margin:34px 0 30px">
+        <div style="width:230px;height:230px;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 0 0 4px #fff,0 20px 40px rgba(0,0,0,.3)"><img src="../assets/logo-eea.png" style="width:100%;height:100%"></div>
+        <div style="font:300 80px/1 Poppins;color:#FFE3A1">×</div>
+        <div style="width:230px;height:230px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#39405a,#1b2030 70%);box-shadow:0 0 0 4px #E2B355,0 20px 40px rgba(0,0,0,.3)"><img src="../assets/logo-jic-full.png" style="width:74%"></div>
+      </div>
+      <div style="font:700 40px/1.2 Poppins;color:#fff;white-space:nowrap">Entreprendre en Afrique <span style="color:#FFE3A1;font-weight:500">×</span> Cabinet Juris-Impact Consult</div>
+    </div>`); fx.appendChild(ic);
+  const [ick, icl, ict] = ic.children;
+  tl.fromTo(ic, { opacity: 0, y: 120, scale: .86 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.4)', immediateRender: true }, 0.05);
+  tl.fromTo(ick, { opacity: 0, letterSpacing: '.7em' }, { opacity: 1, letterSpacing: '.32em', duration: 0.6, ease: 'power3.out', immediateRender: true }, 0.2);
+  tl.fromTo(icl.children, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, stagger: 0.1, ease: 'back.out(2)', immediateRender: true }, 0.25);
+  tl.fromTo(ict, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', immediateRender: true }, 0.45);
+  tl.to(ic, { x: -780, y: -420, scale: .16, opacity: 0, duration: 0.5, ease: 'power3.in' }, 1.15);
+  tl.fromTo(badge, { opacity: 0, x: -30, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: 'back.out(1.6)', immediateRender: true }, 1.5);
+  tl.to(arollEl, { filter: 'blur(0px) brightness(1)', scale: 1, duration: 0.45, ease: 'power2.out' }, 1.3);
+  tl.to(tint, { opacity: 0, duration: 0.45 }, 1.3);
+  sfx('whoosh', 0.0, 0.32); sfx('pop', 0.28, 0.2); sfx('pop', 0.38, 0.2); sfx('whoosh', 1.1, 0.22);
+
+  /* ===== slow push-in on every A-roll shot ===== */
+  SEG.forEach(s => tl.fromTo(apush, { scale: 1 }, { scale: 1.035, duration: s.t1 - s.t0, ease: 'none', immediateRender: false }, G(s.t0)));
+
+  const tag = (name, role, x, y) => { const e = $(`<div class="tag glass-dark" style="left:${x}px;top:${y}px"><div class="dot">${USER}</div><div><b>${name}</b>${role ? `<small>${role}</small>` : ''}</div></div>`); fx.appendChild(e); return e; };
+  /* ===== 1. Niamey chip, then Cabinet card ===== */
+  const c1 = chip(`${PIN}NIAMEY · NIGER`); c1.style.cssText = 'position:absolute;right:46px;top:52px'; fx.appendChild(c1);
+  const tNia = G(ws(1, 7)), tCab = G(ws(1, 12) - 0.2), tE1 = G(SEG[1].t0 + 0.05);
+  tl.fromTo(c1, { opacity: 0, y: -20, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(2)', immediateRender: true }, tNia - 0.05);
+  tl.to(c1, { opacity: 0, y: -16, duration: 0.2 }, tCab);
+  sfx('pop', tNia - 0.05, 0.18);
+  hide(tCab, tE1); subsOff(tCab, tE1 - 0.1);
+  const cab = $(`<div class="card glass" style="left:310px;top:220px;width:1300px;height:620px;flex-direction:row;gap:60px;justify-content:center">
+      <img src="../assets/logo-jic-full.png" style="height:420px">
+      <div style="display:flex;flex-direction:column;align-items:flex-start;text-align:left">
+        <div class="k" style="padding-left:0">CABINET</div>
+        <div class="t1" style="margin-top:14px"><span class="mask"><span>Juris-Impact</span></span></div>
+        <div class="t1 " style="margin-top:-6px"><span class="mask"><span class="grad-gold" style="padding-bottom:8px">Consult</span></span></div>
+        <div class="chip" style="margin-top:26px">${PIN}NIAMEY · NIGER</div>
+      </div></div>`); fx.appendChild(cab);
+  const [cabLogo, cabTxt] = cab.children, cabM = cab.querySelectorAll('.mask > span');
+  tl.fromTo(cab, { opacity: 0, y: 150, scale: .86 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.4)', immediateRender: true }, tCab + 0.08);
+  tl.fromTo(cabLogo, { opacity: 0, scale: .7, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(1.6)', immediateRender: true }, tCab + 0.2);
+  tl.fromTo(cabTxt.children[0], { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, immediateRender: true }, tCab + 0.3);
+  tl.fromTo(cabM, { yPercent: 110 }, { yPercent: 0, duration: 0.45, stagger: 0.14, ease: 'power3.out', immediateRender: true }, tCab + 0.35);
+  tl.fromTo(cabTxt.children[3], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: true }, tCab + 0.7);
+  tl.to(cab, { opacity: 0, y: -80, scale: 1.04, duration: 0.3, ease: 'power2.in' }, tE1 - 0.42);
+
+  /* ===== 2. name tags ===== */
+  const tR = tag('Madame Rachida', '', 840, 690), tA = tag('Madame Anatou', '', 1440, 600);
+  const tE2 = G(SEG[2].t0 + 0.12);
+  [[tR, G(ws(2, 3) - 0.05)], [tA, G(ws(2, 6) - 0.05)]].forEach(([e, t]) => {
+    tl.fromTo(e, { opacity: 0, x: -40, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: 'back.out(1.8)', immediateRender: true }, t);
+    tl.fromTo(e.querySelector('b'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.4, ease: 'power2.out', immediateRender: true }, t + 0.1);
+    tl.to(e, { opacity: 0, x: 30, duration: 0.25, ease: 'power2.in' }, tE2 - 0.1);
+    sfx('pop', t, 0.18);
+  });
+
+  /* ===== 3. Ouagadougou photos ===== */
+  const tO = G(SEG[2].t0 + 0.05), tOe = G(ws(3, 13) - 0.02);
+  hide(tO, tOe);
+  const oc = chip(`${PIN}OUAGADOUGOU · SOJEA`, 'gold'); oc.style.cssText = 'position:absolute;left:50%;top:150px;transform:translateX(-50%)'; fx.appendChild(oc);
+  const p3 = mediaCard({ x: 560, y: 225, w: 800, h: 540, photo: '../assets/ouaga3.jpg' });
+  const p2 = mediaCard({ x: 150, y: 250, w: 380, h: 560, photo: '../assets/ouaga2.jpg' });
+  const p1 = mediaCard({ x: 1390, y: 250, w: 380, h: 560, photo: '../assets/ouaga1.jpg' });
+  tl.fromTo(oc, { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: true }, tO + 0.15);
+  [[p3, 0.12, -1.5], [p2, 0.42, -6], [p1, 0.62, 5]].forEach(([e, d, r], i) => {
+    tl.fromTo(e, { opacity: 0, y: 220, rotation: r * 2.5, scale: .8 }, { opacity: 1, y: 0, rotation: r, scale: 1, duration: 0.6, ease: 'back.out(1.3)', immediateRender: true }, tO + d);
+    tl.fromTo(e.querySelector('img'), { scale: 1.0 }, { scale: 1.12, duration: tOe - tO, ease: 'none', immediateRender: true }, tO + d);
+    tl.to(e, { opacity: 0, y: -60, scale: .96, duration: 0.3, ease: 'power2.in' }, tOe - 0.45 + i * 0.04);
+    sfx('pop', tO + d + 0.05, 0.12);
+  });
+  tl.to(oc, { opacity: 0, duration: 0.25 }, tOe - 0.45);
+
+  /* ===== 4. "dans leur bureau" : office b-rolls ===== */
+  const tB = G(ws(4, 0) - 0.18), tBe = G(SEG[4].t0 + 0.12);
+  hide(tB, tBe);
+  const b1 = mediaCard({ x: 520, y: 105, w: 420, h: 740, src: 'broll1', start: tB, from: 0 });
+  const b3 = mediaCard({ x: 980, y: 105, w: 420, h: 740, src: 'broll3', start: tB + 0.1, from: 10 });
+  [[b1, 0.08, -3], [b3, 0.2, 3]].forEach(([e, d, r]) => {
+    tl.fromTo(e, { opacity: 0, y: 260, rotation: r * 2, scale: .85 }, { opacity: 1, y: 0, rotation: r, scale: 1, duration: 0.55, ease: 'back.out(1.3)', immediateRender: true }, tB + d);
+    tl.to(e, { opacity: 0, y: -80, duration: 0.28, ease: 'power2.in' }, tBe - 0.42);
+  });
+
+  /* ===== 5. SOJEA community : kakemono + text ===== */
+  const tS = G(ws(6, 3) - 0.2), tSe = G(SEG[6].t0 + 0.45);
+  hide(tS, tSe);
+  const sp = $(`<div class="card glass" style="left:230px;top:250px;width:820px;height:560px;align-items:flex-start;text-align:left;padding:0 70px">
+      <div style="display:flex;align-items:center;gap:22px"><div style="width:92px;height:92px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 3px #fff"><img src="../assets/logo-eea.png" style="width:100%;height:100%"></div><div class="k" style="padding-left:0;letter-spacing:.24em">COMMUNAUTÉ</div></div>
+      <div class="t1" style="font-size:150px;margin-top:20px"><span class="mask"><span class="grad-blue" style="padding-bottom:10px">SOJEA</span></span></div>
+      <div style="font:600 36px/1.25 Poppins;color:#fff;margin-top:6px"><span class="mask"><span>Sommet des Jeunes</span></span><br><span class="mask"><span>Entrepreneurs Africains</span></span></div></div>`); fx.appendChild(sp);
+  const b4 = mediaCard({ x: 1150, y: 110, w: 430, h: 750, src: 'broll4', start: tS, from: 0 });
+  tl.fromTo(sp, { opacity: 0, x: -120, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: 0.55, ease: 'back.out(1.3)', immediateRender: true }, tS + 0.08);
+  tl.fromTo(sp.firstElementChild, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: true }, tS + 0.25);
+  tl.fromTo(sp.querySelectorAll('.mask > span'), { yPercent: 110 }, { yPercent: 0, duration: 0.45, stagger: 0.12, ease: 'power3.out', immediateRender: true }, tS + 0.3);
+  tl.fromTo(b4, { opacity: 0, x: 160, rotation: 6, scale: .88 }, { opacity: 1, x: 0, rotation: 2, scale: 1, duration: 0.6, ease: 'back.out(1.3)', immediateRender: true }, tS + 0.15);
+  tl.to([sp, b4], { opacity: 0, y: -70, duration: 0.3, ease: 'power2.in', stagger: 0.05 }, tSe - 0.45);
+
+  /* ===== 6. growth chip ===== */
+  const gc = chip(`${UP}UNE COMMUNAUTÉ QUI GRANDIT`); gc.style.cssText = 'position:absolute;right:46px;top:52px'; fx.appendChild(gc);
+  const tG = G(ws(7, 6) - 0.1);
+  tl.fromTo(gc, { opacity: 0, y: -20, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(2)', immediateRender: true }, tG);
+  tl.to(gc, { opacity: 0, y: -16, duration: 0.2 }, G(SEG[7].t0 + 0.9));
+  sfx('pop', tG, 0.16);
+
+  /* ===== 7. President tag, then the trip ===== */
+  const tV = G(ws(8, 3) - 0.12), tVe = G(SEG[7].t1 + 0.12);
+  [[G(SEG[0].t0 + 0.25), tCab - 0.05, 150, 600], [G(SEG[7].t0 + 0.02), tV - 0.05, 120, 640]].forEach(([a, b, x, y]) => {
+    const tP = tag('Fabrice KAFANDO', 'PRÉSIDENT DU SOJEA', x, y);
+    tl.fromTo(tP, { opacity: 0, x: -40, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: 'back.out(1.8)', immediateRender: true }, a);
+    tl.fromTo(tP.querySelector('b'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.45, ease: 'power2.out', immediateRender: true }, a + 0.1);
+    tl.to(tP, { opacity: 0, x: 30, duration: 0.22, ease: 'power2.in' }, b - 0.22);
+    sfx('pop', a, 0.18);
+  });
+  hide(tV, tVe);
+  const route = $(`<div class="chip gold" style="position:absolute;right:46px;top:52px;font-size:26px;padding:14px 28px">OUAGADOUGOU <span style="display:inline-flex;transform:rotate(90deg)">${PLANE}</span> NIAMEY</div>`); fx.appendChild(route);
+  const v6 = mediaCard({ x: 330, y: 150, w: 400, h: 700, src: 'broll6', start: tV, from: 40 });
+  const v5 = mediaCard({ x: 760, y: 135, w: 400, h: 720, src: 'broll5', start: tV + 0.15, from: 10 });
+  const v2 = mediaCard({ x: 1190, y: 150, w: 400, h: 700, src: 'broll2', start: tV + 0.3, from: 0 });
+  tl.fromTo(route, { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: true }, tV + 0.1);
+  tl.fromTo(route.querySelector('span'), { x: -14 }, { x: 14, duration: tVe - tV, ease: 'none', immediateRender: true }, tV);
+  [[v6, 0.05, -4], [v5, 0.2, 0], [v2, 0.35, 4]].forEach(([e, d, r]) => {
+    tl.fromTo(e, { opacity: 0, y: 260, rotation: r * 2, scale: .85 }, { opacity: 1, y: 0, rotation: r, scale: 1, duration: 0.55, ease: 'back.out(1.3)', immediateRender: true }, tV + d);
+    tl.to(e, { opacity: 0, y: -80, duration: 0.28, ease: 'power2.in' }, tVe - 0.45 + d * 0.2);
+  });
+  tl.to(route, { opacity: 0, duration: 0.2 }, tVe - 0.45);
+
+  /* ===== 8. "les projets futurs et millionnaires de l'Afrique" ===== */
+  const tJ = G(SEG[9].t0 - 0.12), tJe = G(SEG[11].t1 - 0.25);
+  hide(tJ, tJe); subsOff(tJ, tJe - 0.1);
+  const pj = $(`<div class="card glass" style="left:310px;top:200px;width:1300px;height:680px">
+      <div class="k">POUR ENTRETENIR</div>
+      <div class="t1" style="margin-top:22px"><span class="mask"><span>les projets futurs</span></span></div>
+      <div class="t1" style="font-size:136px"><span class="mask"><span class="grad-gold" style="padding-bottom:12px">et millionnaires</span></span></div>
+      <div class="t1" style="font-size:96px"><span class="mask"><span class="grad-blue" style="padding-bottom:10px">de l’Afrique</span></span></div></div>`); fx.appendChild(pj);
+  const pjm = pj.querySelectorAll('.mask > span');
+  tl.fromTo(pj, { opacity: 0, y: 150, scale: .86 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.4)', immediateRender: true }, tJ + 0.05);
+  tl.fromTo(pj.firstElementChild, { opacity: 0, letterSpacing: '.6em' }, { opacity: 1, letterSpacing: '.32em', duration: 0.5, immediateRender: true }, tJ + 0.15);
+  [[0, G(ws(10, 0) - 0.05)], [1, G(ws(11, 0) - 0.05)], [2, G(ws(12, 0) - 0.05)]].forEach(([i, t]) => {
+    tl.fromTo(pjm[i], { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: 'power3.out', immediateRender: true }, t);
+    sfx('pop', t, 0.12);
+  });
+  tl.to(pjm[1], { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1, ease: 'power1.inOut' }, G(ws(11, 1)));
+  tl.to(pj, { opacity: 0, y: -80, scale: 1.04, duration: 0.3, ease: 'power2.in' }, tJe - 0.42);
+
+  /* ===== 9. "Le SOJEA est à Niamey" ===== */
+  const tN = G(SEG[13].t0 - 0.15), tNe = G(SEG[14].t0 + 0.38);
+  hide(tN, tNe); subsOff(tN, tNe - 0.1);
+  const nc = $(`<div class="card glass" style="left:370px;top:260px;width:1180px;height:560px">
+      <div class="chip">${PIN}NIGER</div>
+      <div class="t1" style="margin-top:18px"><span class="mask"><span>Le SOJEA est à</span></span></div>
+      <div class="t1" style="font-size:168px;letter-spacing:-.04em"><span class="mask"><span class="grad-blue" style="padding-bottom:10px">Niamey</span></span></div></div>`); fx.appendChild(nc);
+  const ncm = nc.querySelectorAll('.mask > span');
+  tl.fromTo(nc, { opacity: 0, y: 160, scale: .86 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.4)', immediateRender: true }, tN + 0.08);
+  tl.fromTo(nc.firstElementChild, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: true }, tN + 0.25);
+  tl.fromTo(ncm[0], { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: 'power3.out', immediateRender: true }, G(ws(14, 2)));
+  tl.fromTo(ncm[1], { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: 'power3.out', immediateRender: true }, G(ws(14, 6)));
+  sfx('pop', G(ws(14, 6)), 0.16);
+  tl.to(nc, { opacity: 0, y: -80, scale: 1.04, duration: 0.3, ease: 'power2.in' }, tNe - 0.42);
+
+  /* ===== OUTRO ===== */
+  const tX = G(VDUR) - 0.15;
+  tl.to(arollEl, { filter: 'blur(30px) brightness(.7)', scale: 1.1, duration: 0.6, ease: 'power2.inOut' }, tX);
+  tl.to(tint, { opacity: 1, duration: 0.6 }, tX);
+  tl.to(badge, { opacity: 0, x: -30, duration: 0.3 }, tX);
+  tl.to(subsEl, { autoAlpha: 0, duration: 0.2 }, tX);
+  sfx('whoosh', tX - 0.1, 0.3);
+  const oc2 = $(`<div class="card glass" style="left:360px;top:230px;width:1200px;height:620px">
+      <div class="k">PARTENARIAT</div>
+      <div style="display:flex;align-items:center;gap:46px;margin:30px 0 26px">
+        <div style="width:210px;height:210px;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 0 0 4px #fff,0 20px 40px rgba(0,0,0,.3)"><img src="../assets/logo-eea.png" style="width:100%;height:100%"></div>
+        <div style="font:300 76px/1 Poppins;color:#FFE3A1">×</div>
+        <div style="width:210px;height:210px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#39405a,#1b2030 70%);box-shadow:0 0 0 4px #E2B355,0 20px 40px rgba(0,0,0,.3)"><img src="../assets/logo-jic-full.png" style="width:74%"></div>
+      </div>
+      <div style="font:700 38px/1.2 Poppins;color:#fff">Entreprendre en Afrique <span style="color:#FFE3A1;font-weight:500">×</span> Cabinet Juris-Impact Consult</div>
+      <div class="chip" style="margin-top:26px">SOJEA · SOMMET DES JEUNES ENTREPRENEURS AFRICAINS</div></div>`); fx.appendChild(oc2);
+  const [o2k, o2l, o2t, o2c] = oc2.children;
+  tl.fromTo(oc2, { opacity: 0, y: 140, scale: .86 }, { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: 'back.out(1.4)', immediateRender: true }, tX + 0.2);
+  tl.fromTo(o2k, { opacity: 0, letterSpacing: '.7em' }, { opacity: 1, letterSpacing: '.32em', duration: 0.6, immediateRender: true }, tX + 0.35);
+  tl.fromTo(o2l.children, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, stagger: 0.1, ease: 'back.out(2)', immediateRender: true }, tX + 0.4);
+  tl.fromTo(o2t, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: true }, tX + 0.6);
+  tl.fromTo(o2c, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'back.out(2)', immediateRender: true }, tX + 0.8);
+  sfx('pop', tX + 0.45, 0.2); sfx('pop', tX + 0.55, 0.2);
+  tl.to('#black', { opacity: 1, duration: 0.5, ease: 'power1.in' }, window.COMP_DURATION - 0.5);
+
+  buildSubs();
+}
+
+let cur = '';
+const curM = new Map();
+window.renderFrame = async (t) => {
+  const v = t - INTRO;
+  const f = Math.max(0, Math.min(AFRAMES - 1, Math.floor(v * FPS + 1e-6)));
+  const jobs = [];
+  const src = `../build/frames/aroll/${String(f + 1).padStart(5, '0')}.jpg`;
+  if (src !== cur) { aimg.src = src; cur = src; jobs.push(aimg.decode()); }
+  for (const m of MEDIA) {
+    const lt = t - m.start; if (lt < -0.5 || lt > 6) continue;
+    const n = { broll1: 52, broll2: 82, broll3: 55, broll4: 55, broll5: 126, broll6: 164 }[m.src];
+    const fi = Math.max(0, Math.min(n - 1, (m.from || 0) + Math.floor(Math.max(0, lt) * FPS)));
+    const s = `../build/frames/${m.src}/${String(fi + 1).padStart(5, '0')}.jpg`;
+    if (curM.get(m.img) !== s) { m.img.src = s; curM.set(m.img, s); jobs.push(m.img.decode()); }
+  }
+  await Promise.all(jobs);
+  tl.seek(t, false);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+Promise.all(['600 46px Poppins', '700 34px Poppins', '800 104px Poppins', '500 30px Poppins', '700 21px Montserrat', '300 80px Poppins']
+  .map(f => document.fonts.load(f))).then(() => document.fonts.ready)
+  .then(() => { buildAll(); tl.seek(0); window.COMP_READY = true; });
+</script>
+</body>
+</html>
