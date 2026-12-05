@@ -1,0 +1,38 @@
+@import url(fonts.css);
+:root{
+  --navy:#0B1640; --navy-2:#131F55; --royal:#1F45C4; --royal-2:#2E5BE8; --sky:#8FB4FF;
+  --orange:#F7931E; --gold:#E2B355; --gold-1:#FFE3A1; --gold-2:#E9B95A; --gold-3:#B8862F;
+  --plum:#2A2340; --red:#E1121B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0;pointer-events:none}
+.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ---------- partnership badge ---------- */
+.badge{
+  position:absolute; left:46px; top:40px; height:96px; display:flex; align-items:center; gap:14px;
+  padding:12px 30px 12px 12px; border-radius:60px;
+  background:linear-gradient(120deg, rgba(11,22,64,.78), rgba(19,31,85,.62));
+  -webkit-backdrop-filter:blur(14px) saturate(1.4); backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:0 14px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(226,179,85,.45);
+}
+.badge .lg{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;overflow:hidden;flex:none}
+.badge .lg.eea{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.badge .lg.eea img{width:100%;height:100%}
+.badge .lg.jic{background:radial-gradient(circle at 35% 30%, #39405a, #1b2030 70%);box-shadow:0 0 0 2px rgba(226,179,85,.9)}
+.badge .lg.jic img{width:78%}
+.badge .x{font:700 30px/1 "Montserrat";color:var(--gold-1);margin:0 -2px}
+.badge .bt{display:flex;flex-direction:column;margin-left:8px;gap:2px}
+.badge .bt small{font:700 13px/1 "Montserrat";letter-spacing:.32em;color:var(--gold-1)}
+.badge .bt b{font:700 21px/1.15 "Montserrat";color:#fff;letter-spacing:.01em;white-space:nowrap}
+.badge .bt b i{font-style:normal;color:var(--gold-1);font-weight:600;margin:0 6px}
+
+/* ---------- demo label ---------- */
+.label{
+  position:absolute; right:46px; top:52px; padding:14px 26px; border-radius:40px;
+  font:800 24px/1 "Montserrat"; letter-spacing:.14em; color:#0B1640; background:#fff;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.label em{font-style:normal;color:var(--royal)}

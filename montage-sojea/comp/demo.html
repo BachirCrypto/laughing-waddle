@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Démo styles d'animation texte</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* ===== shared helpers ===== */
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .w{display:inline-block;white-space:pre}
+  .mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em}
+  .mask > span{display:inline-block}
+  .shade-b{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(0deg,rgba(5,10,30,.72),rgba(5,10,30,0))}
+
+  /* ===== A — IMPACT ===== */
+  .A-sub{position:absolute;left:0;right:0;top:770px;text-align:center;font:400 104px/1 "Anton";letter-spacing:.01em;color:#fff;text-transform:uppercase}
+  .A-sub .w{margin:0 .1em;text-shadow:0 7px 0 rgba(11,22,64,.9),0 0 30px rgba(0,0,0,.45)}
+  .A-sub .w.k{color:var(--orange)}
+  .A-bar{position:absolute;top:-20%;height:140%;width:150%;left:-185%;transform:skewX(-18deg)}
+  .A-title{font:400 1px/1 "Anton";color:#fff;text-transform:uppercase;text-align:center}
+  .A-title .l1{font-size:230px;line-height:.9;display:block;letter-spacing:.01em}
+  .A-title .l2{font-size:110px;line-height:1;display:block;color:transparent;-webkit-text-stroke:3px #fff;letter-spacing:.08em;margin:6px 0}
+  .A-title .l3{font-size:300px;line-height:.86;display:block;color:var(--orange);text-shadow:0 12px 0 #0B1640}
+  .A-pin{position:absolute;width:120px;height:120px}
+  .A-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 2px,transparent 2.5px);background-size:34px 34px}
+
+  /* ===== B — PRESTIGE ===== */
+  .B-sub{position:absolute;left:0;right:0;top:880px;text-align:center;font:600 50px/1.2 "Montserrat";color:#fff;letter-spacing:-.005em;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+  .B-sub .w{margin:0 .13em}
+  .gold-t{background:linear-gradient(180deg,#FFF1C9 0%,#F2C76A 48%,#B8862F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .B-sub .uline{position:absolute;left:50%;top:76px;height:3px;width:520px;margin-left:-260px;background:linear-gradient(90deg,rgba(226,179,85,0),#E9B95A,rgba(226,179,85,0));transform-origin:50% 50%}
+  .B-veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(14,21,56,.72),rgba(6,10,28,.92))}
+  .B-line{position:absolute;left:50%;height:2px;width:900px;margin-left:-450px;background:linear-gradient(90deg,rgba(226,179,85,0),#E9B95A 30%,#FFE3A1 50%,#E9B95A 70%,rgba(226,179,85,0))}
+  .B-kicker{font:700 24px/1 "Montserrat";letter-spacing:.6em;color:var(--gold-1);margin-bottom:26px;padding-left:.6em}
+  .B-t1{font:italic 700 118px/1 "Playfair Display";color:#fff}
+  .B-t2{font:800 190px/1 "Playfair Display";margin-top:4px}
+  .B-foot{font:600 20px/1 "Montserrat";letter-spacing:.42em;color:rgba(255,255,255,.75);margin-top:40px;padding-left:.42em}
+
+  /* ===== C — GLASS ===== */
+  .C-pill{
+    position:absolute;left:50%;top:860px;transform:translateX(-50%);
+    padding:22px 40px;border-radius:999px;white-space:nowrap;
+    background:rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+    box-shadow:0 20px 50px rgba(0,0,0,.30),inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.22);
+    font:600 46px/1.1 "Poppins";color:#fff;letter-spacing:-.01em
+  }
+  .C-pill .row{position:relative;display:flex;gap:14px}
+  .C-hl{position:absolute;top:-6px;height:calc(100% + 12px);border-radius:16px;background:linear-gradient(180deg,#3A66F2,#1F45C4);box-shadow:0 6px 18px rgba(31,69,196,.55),inset 0 1px 0 rgba(255,255,255,.45)}
+  .C-pill .mask{position:relative;padding:0 6px}
+  .C-card{
+    position:absolute;left:50%;top:50%;width:1180px;height:560px;margin:-280px 0 0 -590px;border-radius:64px;
+    background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));
+    -webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);
+    box-shadow:0 40px 90px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.25),inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 0 60px rgba(255,255,255,.12);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden
+  }
+  .C-card .k{font:500 38px/1 "Poppins";color:rgba(255,255,255,.85);letter-spacing:.02em}
+  .C-card .t1{font:800 108px/1.05 "Poppins";color:#fff;letter-spacing:-.03em;margin-top:18px}
+  .C-card .t2{font:800 168px/1 "Poppins";letter-spacing:-.04em}
+  .C-card .t2 .mask > span{padding-bottom:10px;background:linear-gradient(95deg,#9CC0FF 0%,#FFFFFF 45%,#FFD27A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:10px}
+  .C-chip{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:40px;background:rgba(31,69,196,.85);font:600 24px/1 "Poppins";color:#fff;letter-spacing:.06em;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+
+  /* ===== D — MARKER ===== */
+  .D-sub{position:absolute;left:0;right:0;top:790px;text-align:center;font:900 76px/1.12 "Montserrat";text-transform:uppercase;letter-spacing:-.01em}
+  .D-sub .line{position:relative;display:inline-flex;gap:22px}
+  .D-sub .w{position:relative;color:rgba(255,255,255,.42);text-shadow:0 4px 18px rgba(0,0,0,.35);z-index:1}
+  .D-mark{position:absolute;top:2px;height:88px;background:var(--orange);border-radius:10px;transform:skewX(-8deg);box-shadow:0 8px 24px rgba(247,147,30,.45);z-index:0}
+  .D-panel{position:absolute;left:0;width:100%;height:50%}
+  .D-sweep{position:absolute;top:50%;height:22px;margin-top:-11px;width:100%;background:var(--orange)}
+  .D-t{font:900 1px/1 "Montserrat";text-transform:uppercase;color:#fff;letter-spacing:-.02em}
+  .D-top{position:absolute;left:0;right:0;bottom:calc(50% + 34px);text-align:center;font-size:170px}
+  .D-bot{position:absolute;left:0;right:0;top:calc(50% + 34px);text-align:center;font-size:170px}
+  .D-box{position:relative;display:inline-block;padding:0 26px;color:#0B1640}
+  .D-box i{position:absolute;inset:0;background:#fff;border-radius:14px;z-index:-1;transform-origin:0 50%}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="aroll" class="layer"><img id="aimg" class="fill" alt=""></div>
+  <div id="fx" class="layer"></div>
+  <div id="ui" class="layer">
+    <div class="badge" id="badge">
+      <div class="lg eea"><img src="../assets/logo-eea.png" alt=""></div>
+      <div class="x">×</div>
+      <div class="lg jic"><img src="../assets/logo-jic-emblem.png" alt=""></div>
+      <div class="bt"><small>PARTENARIAT</small><b>Entreprendre en Afrique<i>×</i>Juris-Impact Consult</b></div>
+    </div>
+    <div class="label" id="label"></div>
+  </div>
+  <div id="flash" class="layer" style="background:#fff;opacity:0"></div>
+</div>
+
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/CustomEase.min.js"></script>
+<script>
+gsap.registerPlugin(CustomEase);
+const FPS = 30, BLOCK = 162 / FPS, AFIRST = 1061;           // demo excerpt: A-roll frames 1061..1222
+const SPLIT = 61 / FPS, MERCI = 118 / FPS;                   // cuts inside the excerpt
+window.COMP_DURATION = 4 * BLOCK;
+const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+const fx = document.getElementById('fx'), arollEl = document.getElementById('aroll'), aimg = document.getElementById('aimg');
+const tl = gsap.timeline({ paused: true });
+CustomEase.create('snap', 'M0,0 C0.12,0.9 0.24,1.02 1,1');
+CustomEase.create('whip', 'M0,0 C0.7,0 0.2,1 1,1');
+
+// word timings (seconds from the start of the excerpt)
+const PHRASE = [['Donc',0.06],['vraiment',0.19],['bienvenue',0.46],['à',0.86],['vous,',0.99],['Monsieur',1.13],['le',1.40],['Président.',1.53]];
+const KEY = new Set(['bienvenue','Président.','Monsieur','le']);
+const PEND = SPLIT;
+
+function block(k, name, build) {
+  const o = k * BLOCK, root = $('<div class="layer"></div>'); fx.appendChild(root);
+  tl.set(root, { autoAlpha: 0 }, 0).set(root, { autoAlpha: 1 }, o).set(root, { autoAlpha: 0 }, o + BLOCK - 0.001);
+  tl.set('#label', { innerHTML: name }, o);
+  if (k > 0) tl.fromTo('#flash', { opacity: 0.85 }, { opacity: 0, duration: 0.28, ease: 'power2.out', immediateRender: false }, o);
+  tl.set(arollEl, { filter: 'blur(0px) brightness(1)', scale: 1 }, o);
+  build(root, o);
+}
+
+function buildAll(){
+/* ================= A — IMPACT ================= */
+block(0, 'STYLE A — <em>IMPACT</em>', (R, o) => {
+  // captions: 1-3 words at a time, each word slams in
+  const chunks = [[0, 2], [2, 5], [5, 8]];
+  chunks.forEach(([a, b], ci) => {
+    const el = $('<div class="A-sub"></div>'); R.appendChild(el);
+    const ws = PHRASE.slice(a, b).map(([w]) => { const s = $(`<span class="w${KEY.has(w) && w !== 'le' && w!=='Monsieur' ? ' k' : ''}">${w.replace(/[.,]/g, '')}</span>`); el.appendChild(s); return s; });
+    const t0 = o + PHRASE[a][1] - 0.03, t1 = o + (b < PHRASE.length ? PHRASE[b][1] - 0.03 : PEND - 0.12);
+    tl.set(el, { autoAlpha: 0 }, o).set(el, { autoAlpha: 1 }, t0).set(el, { autoAlpha: 0 }, t1);
+    ws.forEach((s, i) => {
+      const tw = o + PHRASE[a + i][1] - 0.03;
+      tl.fromTo(s, { scale: 1.55, y: 30, opacity: 0, rotation: i % 2 ? 3 : -3 }, { scale: 1, y: 0, opacity: 1, rotation: 0, duration: 0.22, ease: 'back.out(2.4)', immediateRender: true }, tw);
+    });
+  });
+  // title card
+  const cols = ['#F7931E', '#0B1640', '#1F45C4'];
+  const bars = cols.map((c, i) => { const b = $(`<div class="A-bar" style="background:${c}"></div>`); R.appendChild(b); return b; });
+  const bg = $('<div class="layer" style="background:radial-gradient(ellipse at 50% 40%,#2E5BE8,#1F45C4 45%,#132E8F)"><div class="A-dots"></div></div>'); R.appendChild(bg);
+  const title = $(`<div class="center"><div class="A-title"><span class="l1">Le SOJEA</span><span class="l2">est à</span><span class="l3">Niamey</span></div></div>`); R.appendChild(title);
+  const [l1, l2, l3] = title.querySelectorAll('span');
+  const ti = o + SPLIT - 0.18;
+  tl.set(bg, { autoAlpha: 0 }, o).set(title, { autoAlpha: 0 }, o);
+  bars.forEach((b, i) => tl.fromTo(b, { x: 0 }, { x: '230%', duration: 0.42, ease: 'power3.inOut', immediateRender: true }, ti + i * 0.05));
+  tl.set(bg, { autoAlpha: 1 }, ti + 0.26).set(title, { autoAlpha: 1 }, ti + 0.26);
+  tl.fromTo(l1, { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'power4.out', immediateRender: true }, ti + 0.26);
+  tl.fromTo(l2, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.25, ease: 'back.out(2)', immediateRender: true }, ti + 0.52);
+  tl.fromTo(l3, { y: 260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'back.out(1.6)', immediateRender: true }, ti + 0.72);
+  tl.to(title, { keyframes: [{ x: -14, y: 8, duration: 0.04 }, { x: 12, y: -6, duration: 0.04 }, { x: -6, y: 4, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }] }, ti + 0.98);
+  tl.to(title, { scale: 1.06, duration: 1.0, ease: 'none' }, ti + 0.3);
+  // exit: bars come back the other way
+  const te = o + MERCI - 0.2;
+  const outBars = cols.slice().reverse().map(c => { const b = $(`<div class="A-bar" style="background:${c};left:125%"></div>`); R.appendChild(b); return b; });
+  outBars.forEach((b, i) => tl.fromTo(b, { x: 0 }, { x: '-240%', duration: 0.42, ease: 'power3.inOut', immediateRender: true }, te + i * 0.05));
+  tl.set([bg, title], { autoAlpha: 0 }, te + 0.24);
+  // merci
+  const m = $('<div class="A-sub"><span class="w">Merci&nbsp;!</span><span class="w k">Merci&nbsp;!</span></div>'); R.appendChild(m);
+  tl.set(m, { autoAlpha: 0 }, o).set(m, { autoAlpha: 1 }, o + MERCI + 0.05);
+  [0.05, 0.62].forEach((d, i) => tl.fromTo(m.children[i], { scale: 1.6, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 0.24, ease: 'back.out(2.4)', immediateRender: true }, o + MERCI + d));
+});
+
+/* ================= B — PRESTIGE ================= */
+block(1, 'STYLE B — <em>PRESTIGE</em>', (R, o) => {
+  R.appendChild($('<div class="shade-b"></div>'));
+  const el = $('<div class="B-sub"></div>'); R.appendChild(el);
+  const ws = PHRASE.map(([w]) => { const s = $(`<span class="w${['Monsieur','le','Président.'].includes(w) ? ' gold-t' : ''}">${w}</span>`); el.appendChild(s); return s; });
+  const ul = $('<div class="uline"></div>'); el.appendChild(ul);
+  tl.set(ws, { opacity: 0 }, o);
+  ws.forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 22, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.32, ease: 'power3.out', immediateRender: false }, o + PHRASE[i][1] - 0.04));
+  tl.fromTo(ul, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'power2.out', immediateRender: true }, o + 1.2);
+  tl.to(el, { opacity: 0, y: -10, filter: 'blur(8px)', duration: 0.2 }, o + SPLIT - 0.2);
+  // title over blurred footage
+  const veil = $('<div class="B-veil"></div>'); R.appendChild(veil);
+  const lt = $('<div class="B-line" style="top:300px"></div>'), lb = $('<div class="B-line" style="top:780px"></div>'); R.append(lt, lb);
+  const ttl = $(`<div class="center"><div class="B-kicker">ON PEUT DIRE QUE</div><div class="B-t1">le SOJEA est à</div><div class="B-t2 gold-t">Niamey</div><div class="B-foot">ENTREPRENDRE EN AFRIQUE &nbsp;×&nbsp; JURIS-IMPACT CONSULT</div></div>`); R.appendChild(ttl);
+  const [kk, t1, t2, ft] = ttl.children;
+  const ti = o + SPLIT - 0.22, te = o + MERCI - 0.25;
+  tl.fromTo(arollEl, { filter: 'blur(0px) brightness(1)', scale: 1 }, { filter: 'blur(26px) brightness(.8)', scale: 1.08, duration: 0.45, ease: 'power2.inOut', immediateRender: false }, ti);
+  tl.fromTo(veil, { opacity: 0 }, { opacity: 1, duration: 0.45, immediateRender: true }, ti);
+  tl.fromTo([lt, lb], { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: 'power3.out', immediateRender: true }, ti + 0.2);
+  tl.fromTo(kk, { opacity: 0, letterSpacing: '1.1em' }, { opacity: 1, letterSpacing: '.6em', duration: 0.7, ease: 'power3.out', immediateRender: true }, ti + 0.25);
+  tl.fromTo(t1, { opacity: 0, y: 30, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.55, ease: 'power3.out', immediateRender: true }, ti + 0.35);
+  tl.fromTo(t2, { opacity: 0, letterSpacing: '.35em', filter: 'blur(14px)' }, { opacity: 1, letterSpacing: '.01em', filter: 'blur(0px)', duration: 0.8, ease: 'power3.out', immediateRender: true }, ti + 0.5);
+  tl.fromTo(ft, { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: true }, ti + 0.9);
+  tl.to([ttl, lt, lb], { opacity: 0, duration: 0.3, ease: 'power2.in' }, te);
+  tl.to(veil, { opacity: 0, duration: 0.35 }, te + 0.1);
+  tl.to(arollEl, { filter: 'blur(0px) brightness(1)', scale: 1, duration: 0.4, ease: 'power2.inOut' }, te + 0.1);
+  const m = $('<div class="B-sub"><span class="w">Merci,</span><span class="w gold-t">merci&nbsp;!</span></div>'); R.appendChild(m);
+  tl.set(m.children, { opacity: 0 }, o);
+  tl.fromTo(m.children, { opacity: 0, y: 22, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.35, stagger: 0.55, ease: 'power3.out', immediateRender: false }, o + MERCI + 0.08);
+});
+
+/* ================= C — GLASS ================= */
+block(2, 'STYLE C — <em>GLASS</em>', (R, o) => {
+  const pill = $('<div class="C-pill"><div class="row"></div></div>'); R.appendChild(pill);
+  const row = pill.firstChild, hl = $('<div class="C-hl"></div>'); row.appendChild(hl);
+  const ws = PHRASE.map(([w]) => { const m = $(`<span class="mask"><span>${w}</span></span>`); row.appendChild(m); return m; });
+  // measure word boxes for the moving highlight
+  const boxes = ws.map(m => ({ x: m.offsetLeft, w: m.offsetWidth }));
+  tl.set(ws.map(m => m.firstChild), { yPercent: 110 }, o).set(hl, { opacity: 0 }, o);
+  tl.fromTo(pill, { opacity: 0, y: 40, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(1.7)', immediateRender: true }, o);
+  ws.forEach((m, i) => {
+    const t = o + PHRASE[i][1] - 0.03;
+    tl.to(m.firstChild, { yPercent: 0, duration: 0.24, ease: 'power3.out' }, t);
+    tl.to(hl, { x: boxes[i].x, width: boxes[i].w, opacity: 1, duration: i ? 0.16 : 0.01, ease: 'power2.out' }, t);
+  });
+  tl.to(pill, { opacity: 0, y: 30, scale: .95, duration: 0.2, ease: 'power2.in' }, o + SPLIT - 0.2);
+  // glass card over the blurred scene
+  const card = $(`<div class="C-card"><div class="C-chip"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>NIGER</div><div class="t1"><span class="mask"><span>Le SOJEA est à</span></span></div><div class="t2"><span class="mask"><span>Niamey</span></span></div></div>`); R.appendChild(card);
+  const chip = card.children[0], m1 = card.querySelector('.t1 .mask > span'), m2 = card.querySelector('.t2 .mask > span');
+  const ti = o + SPLIT - 0.2, te = o + MERCI - 0.25;
+  tl.fromTo(arollEl, { filter: 'blur(0px) brightness(1)', scale: 1 }, { filter: 'blur(24px) brightness(.85)', scale: 1.1, duration: 0.45, ease: 'power2.inOut', immediateRender: false }, ti);
+  tl.fromTo(card, { opacity: 0, y: 160, scale: .86 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.4)', immediateRender: true }, ti + 0.1);
+  tl.fromTo(chip, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: true }, ti + 0.3);
+  tl.fromTo(m1, { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: 'power3.out', immediateRender: true }, ti + 0.35);
+  tl.fromTo(m2, { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: 'power3.out', immediateRender: true }, ti + 0.5);
+  tl.to(card, { opacity: 0, y: -80, scale: 1.04, duration: 0.3, ease: 'power2.in' }, te);
+  tl.to(arollEl, { filter: 'blur(0px) brightness(1)', scale: 1, duration: 0.4, ease: 'power2.inOut' }, te + 0.1);
+  const pm = $('<div class="C-pill"><div class="row"><span class="mask"><span>Merci&nbsp;! Merci&nbsp;!</span></span></div></div>'); R.appendChild(pm);
+  tl.set(pm, { opacity: 0 }, o);
+  tl.fromTo(pm, { opacity: 0, y: 40, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(1.7)', immediateRender: false }, o + MERCI + 0.08);
+});
+
+/* ================= D — MARKER ================= */
+block(3, 'STYLE D — <em>MARKER</em>', (R, o) => {
+  R.appendChild($('<div class="shade-b"></div>'));
+  const el = $('<div class="D-sub"></div>'); R.appendChild(el);
+  const lines = [[0, 5], [5, 8]];
+  const all = [];
+  lines.forEach(([a, b]) => {
+    const ln = $('<div><div class="line"></div></div>'); el.appendChild(ln);
+    const L = ln.firstChild, mk = $('<div class="D-mark"></div>'); L.appendChild(mk);
+    PHRASE.slice(a, b).forEach(([w], j) => { const s = $(`<span class="w">${w.replace(/[.,]/g, '')}</span>`); L.appendChild(s); all.push({ s, mk, i: a + j }); });
+  });
+  tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power3.out', immediateRender: true }, o);
+  all.forEach(({ s, mk, i }, n) => {
+    const t = o + PHRASE[i][1] - 0.03, first = n === 0 || all[n - 1].mk !== mk;
+    tl.to(mk, { x: s.offsetLeft - 10, width: s.offsetWidth + 20, opacity: 1, duration: first ? 0.01 : 0.14, ease: 'power2.out' }, t);
+    tl.to(s, { color: '#fff', duration: 0.08 }, t);
+    if (n && all[n - 1].mk !== mk) tl.to(all[n - 1].mk, { opacity: 0, duration: 0.1 }, t);
+  });
+  tl.set(el.querySelectorAll('.D-mark'), { opacity: 0, width: 0 }, o);
+  tl.to(el, { opacity: 0, duration: 0.15 }, o + SPLIT - 0.12);
+  // split panels title
+  const top = $('<div class="D-panel" style="top:0;background:linear-gradient(180deg,#0B1640,#131F55)"></div>');
+  const bot = $('<div class="D-panel" style="top:50%;background:linear-gradient(0deg,#132E8F,#1F45C4)"></div>');
+  const sw = $('<div class="D-sweep"></div>');
+  const tt = $('<div class="D-t D-top"><span class="mask"><span>Le SOJEA</span></span></div>');
+  const tb = $('<div class="D-t D-bot"><span class="mask"><span>est à <span class="D-box"><i></i>Niamey</span></span></span></div>');
+  R.append(top, bot, sw, tt, tb);
+  const ti = o + SPLIT - 0.2, te = o + MERCI - 0.25;
+  tl.fromTo(top, { xPercent: -101 }, { xPercent: 0, duration: 0.32, ease: 'power4.out', immediateRender: true }, ti);
+  tl.fromTo(bot, { xPercent: 101 }, { xPercent: 0, duration: 0.32, ease: 'power4.out', immediateRender: true }, ti + 0.04);
+  tl.fromTo(sw, { scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: 0.35, ease: 'power3.inOut', immediateRender: true }, ti + 0.22);
+  tl.fromTo(tt.querySelector('.mask > span'), { yPercent: 105 }, { yPercent: 0, duration: 0.4, ease: 'power3.out', immediateRender: true }, ti + 0.38);
+  tl.fromTo(tb.querySelector('.mask > span'), { yPercent: -105 }, { yPercent: 0, duration: 0.4, ease: 'power3.out', immediateRender: true }, ti + 0.46);
+  tl.fromTo(tb.querySelector('.D-box i'), { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: 'power3.inOut', immediateRender: true }, ti + 0.75);
+  tl.to(top, { xPercent: 101, duration: 0.32, ease: 'power3.in' }, te);
+  tl.to(bot, { xPercent: -101, duration: 0.32, ease: 'power3.in' }, te);
+  tl.to([tt, tb, sw], { opacity: 0, duration: 0.15 }, te);
+  const m = $('<div class="D-sub"><div class="line"><div class="D-mark" style="width:0"></div><span class="w">Merci</span><span class="w">Merci</span></div></div>'); R.appendChild(m);
+  const [mk] = m.querySelectorAll('.D-mark'), [w1, w2] = m.querySelectorAll('.w');
+  tl.set(m, { opacity: 0 }, o).set(m, { opacity: 1 }, o + MERCI + 0.05);
+  tl.to(mk, { x: w1.offsetLeft - 10, width: w1.offsetWidth + 20, duration: 0.01 }, o + MERCI + 0.05).to(w1, { color: '#fff', duration: .08 }, o + MERCI + 0.05);
+  tl.to(mk, { x: w2.offsetLeft - 10, width: w2.offsetWidth + 20, duration: 0.15 }, o + MERCI + 0.62).to(w2, { color: '#fff', duration: .08 }, o + MERCI + 0.62);
+});
+
+// badge entrance (once)
+tl.fromTo('#badge', { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'power3.out', immediateRender: true }, 0.1);
+
+}
+let cur = '';
+window.renderFrame = async (t) => {
+  const k = Math.min(3, Math.floor(t / BLOCK + 1e-6));
+  const f = AFIRST + Math.min(161, Math.floor((t - k * BLOCK) * FPS + 1e-6));
+  const src = `../build/frames/aroll/${String(f + 1).padStart(5, '0')}.jpg`;
+  if (src !== cur) { aimg.src = src; cur = src; await aimg.decode(); }
+  tl.seek(t, false);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+Promise.all([
+  document.fonts.load('400 40px Anton'), document.fonts.load('600 40px Montserrat'), document.fonts.load('900 40px Montserrat'),
+  document.fonts.load('700 40px Montserrat'), document.fonts.load('italic 700 40px "Playfair Display"'), document.fonts.load('800 40px "Playfair Display"'),
+  document.fonts.load('600 40px Poppins'), document.fonts.load('800 40px Poppins'), document.fonts.load('500 40px Poppins'),
+]).then(() => document.fonts.ready).then(() => { buildAll(); tl.seek(0); window.COMP_READY = true; });
+</script>
+</body>
+</html>
