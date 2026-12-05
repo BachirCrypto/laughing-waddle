@@ -57,3 +57,12 @@
 .mcard .in{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#111}
 .mcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mcard .cap{position:absolute;left:22px;bottom:22px}
+
+/* compact partnership badge: top-centre slot that no head ever reaches (checked frame by frame) */
+.badge.badge-c{left:810px;top:14px;width:300px;height:64px;gap:10px;padding:8px 18px 8px 9px;border-radius:40px;justify-content:center}
+.badge-c .lgs{display:flex;align-items:center;gap:6px}
+.badge-c .lg{width:46px;height:46px}
+.badge-c .lg.eea{box-shadow:0 0 0 1.5px #fff}
+.badge-c .lg.jic{box-shadow:0 0 0 1.5px rgba(226,179,85,.9)}
+.badge-c .x{font:700 20px/1 "Montserrat";color:#FFE3A1;margin:0}
+.badge-c small{font:700 12.5px/1 "Montserrat";letter-spacing:.28em;color:#FFE3A1;white-space:nowrap}

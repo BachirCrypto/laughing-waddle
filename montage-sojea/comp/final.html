@@ -13,11 +13,9 @@
   <div id="fx" class="layer"></div>
   <div id="subs" class="layer"></div>
   <div id="ui" class="layer">
-    <div class="badge" id="badge" style="opacity:0">
-      <div class="lg eea"><img src="../assets/logo-eea.png" alt=""></div>
-      <div class="x">×</div>
-      <div class="lg jic"><img src="../assets/logo-jic-emblem.png" alt=""></div>
-      <div class="bt"><small>PARTENARIAT</small><b>Entreprendre en Afrique<i>×</i>Juris-Impact Consult</b></div>
+    <div class="badge badge-c" id="badge" style="opacity:0">
+      <div class="lgs"><div class="lg eea"><img src="../assets/logo-eea.png" alt=""></div><div class="x">×</div><div class="lg jic"><img src="../assets/logo-jic-emblem.png" alt=""></div></div>
+      <small>PARTENARIAT</small>
     </div>
   </div>
   <div id="black" class="layer" style="background:#000;opacity:0"></div>
@@ -101,7 +99,7 @@ function buildSubs() {
     g.words.forEach((w, i) => {
       const t = G(w.s - 0.04);
       tl.to(masks[i].firstChild, { yPercent: 0, duration: 0.22, ease: 'power3.out' }, t);
-      tl.to(hl, { x: boxes[i].x, width: boxes[i].w, opacity: 1, duration: i ? 0.15 : 0.01, ease: 'power2.out' }, t);
+      tl.to(hl, { x: boxes[i].x, width: boxes[i].w, opacity: 1, duration: i ? 0.15 : 0.18, ease: 'power2.out' }, i ? t : t + 0.03);
       if (i) tl.to(bg, { width: bw(i), duration: 0.2, ease: 'power2.out' }, t - 0.02);
     });
     if (g.contNext) tl.set(p, { autoAlpha: 0 }, g.end);
@@ -126,8 +124,8 @@ function buildAll() {
   tl.fromTo(ick, { opacity: 0, letterSpacing: '.7em' }, { opacity: 1, letterSpacing: '.32em', duration: 0.6, ease: 'power3.out', immediateRender: true }, 0.2);
   tl.fromTo(icl.children, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, stagger: 0.1, ease: 'back.out(2)', immediateRender: true }, 0.25);
   tl.fromTo(ict, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', immediateRender: true }, 0.45);
-  tl.to(ic, { x: -780, y: -420, scale: .16, opacity: 0, duration: 0.5, ease: 'power3.in' }, 1.15);
-  tl.fromTo(badge, { opacity: 0, x: -30, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: 'back.out(1.6)', immediateRender: true }, 1.5);
+  tl.to(ic, { x: 0, y: -494, scale: .24, opacity: 0, duration: 0.5, ease: 'power3.in' }, 1.15);
+  tl.fromTo(badge, { opacity: 0, y: -20, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'back.out(1.6)', immediateRender: true }, 1.5);
   tl.to(arollEl, { filter: 'blur(0px) brightness(1)', scale: 1, duration: 0.45, ease: 'power2.out' }, 1.3);
   tl.to(tint, { opacity: 0, duration: 0.45 }, 1.3);
   sfx('whoosh', 0.0, 0.32); sfx('pop', 0.28, 0.2); sfx('pop', 0.38, 0.2); sfx('whoosh', 1.1, 0.22);
@@ -160,27 +158,27 @@ function buildAll() {
   tl.to(cab, { opacity: 0, y: -80, scale: 1.04, duration: 0.3, ease: 'power2.in' }, tE1 - 0.42);
 
   /* ===== 2. name tags ===== */
-  const tR = tag('Madame Rachida', '', 840, 690), tA = tag('Madame Anatou', '', 1440, 600);
+  const tR = tag('Madame Rachida', '', 840, 720), tA = tag('Madame Anatou', '', 1440, 700);
   const tE2 = G(SEG[2].t0 + 0.12);
   [[tR, G(ws(2, 3) - 0.05)], [tA, G(ws(2, 6) - 0.05)]].forEach(([e, t]) => {
     tl.fromTo(e, { opacity: 0, x: -40, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: 'back.out(1.8)', immediateRender: true }, t);
     tl.fromTo(e.querySelector('b'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.4, ease: 'power2.out', immediateRender: true }, t + 0.1);
-    tl.to(e, { opacity: 0, x: 30, duration: 0.25, ease: 'power2.in' }, tE2 - 0.1);
+    tl.to(e, { opacity: 0, x: 30, duration: 0.25, ease: 'power2.in' }, tE2 - 0.3);
     sfx('pop', t, 0.18);
   });
 
   /* ===== 3. Ouagadougou photos ===== */
   const tO = G(SEG[2].t0 + 0.05), tOe = G(ws(3, 13) - 0.02);
   hide(tO, tOe);
-  const oc = chip(`${PIN}OUAGADOUGOU · SOJEA`, 'gold'); oc.style.cssText = 'position:absolute;left:50%;top:150px;transform:translateX(-50%)'; fx.appendChild(oc);
-  const p3 = mediaCard({ x: 560, y: 225, w: 800, h: 540, photo: '../assets/ouaga3.jpg' });
+  const oc = chip(`${PIN}OUAGADOUGOU · SOJEA`, 'gold'); oc.style.cssText = 'position:absolute;left:50%;top:136px;transform:translateX(-50%)'; fx.appendChild(oc);
+  const p3 = mediaCard({ x: 570, y: 245, w: 780, h: 525, photo: '../assets/ouaga3.jpg' });
   const p2 = mediaCard({ x: 150, y: 250, w: 380, h: 560, photo: '../assets/ouaga2.jpg' });
   const p1 = mediaCard({ x: 1390, y: 250, w: 380, h: 560, photo: '../assets/ouaga1.jpg' });
   tl.fromTo(oc, { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: true }, tO + 0.15);
   [[p3, 0.12, -1.5], [p2, 0.42, -6], [p1, 0.62, 5]].forEach(([e, d, r], i) => {
     tl.fromTo(e, { opacity: 0, y: 220, rotation: r * 2.5, scale: .8 }, { opacity: 1, y: 0, rotation: r, scale: 1, duration: 0.6, ease: 'back.out(1.3)', immediateRender: true }, tO + d);
     tl.fromTo(e.querySelector('img'), { scale: 1.0 }, { scale: 1.12, duration: tOe - tO, ease: 'none', immediateRender: true }, tO + d);
-    tl.to(e, { opacity: 0, y: -60, scale: .96, duration: 0.3, ease: 'power2.in' }, tOe - 0.45 + i * 0.04);
+    tl.to(e, { opacity: 0, y: -30, scale: .94, duration: 0.3, ease: 'power2.in' }, tOe - 0.45 + i * 0.04);
     sfx('pop', tO + d + 0.05, 0.12);
   });
   tl.to(oc, { opacity: 0, duration: 0.25 }, tOe - 0.45);
@@ -188,11 +186,11 @@ function buildAll() {
   /* ===== 4. "dans leur bureau" : office b-rolls ===== */
   const tB = G(ws(4, 0) - 0.18), tBe = G(SEG[4].t0 + 0.12);
   hide(tB, tBe);
-  const b1 = mediaCard({ x: 520, y: 105, w: 420, h: 740, src: 'broll1', start: tB, from: 0 });
-  const b3 = mediaCard({ x: 980, y: 105, w: 420, h: 740, src: 'broll3', start: tB + 0.1, from: 10 });
+  const b1 = mediaCard({ x: 540, y: 150, w: 400, h: 700, src: 'broll1', start: tB, from: 0 });
+  const b3 = mediaCard({ x: 980, y: 150, w: 400, h: 700, src: 'broll3', start: tB + 0.1, from: 10 });
   [[b1, 0.08, -3], [b3, 0.2, 3]].forEach(([e, d, r]) => {
     tl.fromTo(e, { opacity: 0, y: 260, rotation: r * 2, scale: .85 }, { opacity: 1, y: 0, rotation: r, scale: 1, duration: 0.55, ease: 'back.out(1.3)', immediateRender: true }, tB + d);
-    tl.to(e, { opacity: 0, y: -80, duration: 0.28, ease: 'power2.in' }, tBe - 0.42);
+    tl.to(e, { opacity: 0, y: -30, scale: .94, duration: 0.28, ease: 'power2.in' }, tBe - 0.42);
   });
 
   /* ===== 5. SOJEA community : kakemono + text ===== */
@@ -218,7 +216,7 @@ function buildAll() {
 
   /* ===== 7. President tag, then the trip ===== */
   const tV = G(ws(8, 3) - 0.12), tVe = G(SEG[7].t1 + 0.12);
-  [[G(SEG[0].t0 + 0.25), tCab - 0.05, 150, 600], [G(SEG[7].t0 + 0.02), tV - 0.05, 120, 640]].forEach(([a, b, x, y]) => {
+  [[G(SEG[0].t0 + 0.25), tCab - 0.05, 150, 700], [G(SEG[7].t0 + 0.02), tV - 0.05, 120, 640]].forEach(([a, b, x, y]) => {
     const tP = tag('Fabrice KAFANDO', 'PRÉSIDENT DU SOJEA', x, y);
     tl.fromTo(tP, { opacity: 0, x: -40, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: 'back.out(1.8)', immediateRender: true }, a);
     tl.fromTo(tP.querySelector('b'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.45, ease: 'power2.out', immediateRender: true }, a + 0.1);
@@ -228,13 +226,13 @@ function buildAll() {
   hide(tV, tVe);
   const route = $(`<div class="chip gold" style="position:absolute;right:46px;top:52px;font-size:26px;padding:14px 28px">OUAGADOUGOU <span style="display:inline-flex;transform:rotate(90deg)">${PLANE}</span> NIAMEY</div>`); fx.appendChild(route);
   const v6 = mediaCard({ x: 330, y: 150, w: 400, h: 700, src: 'broll6', start: tV, from: 40 });
-  const v5 = mediaCard({ x: 760, y: 135, w: 400, h: 720, src: 'broll5', start: tV + 0.15, from: 10 });
+  const v5 = mediaCard({ x: 760, y: 150, w: 400, h: 700, src: 'broll5', start: tV + 0.15, from: 10 });
   const v2 = mediaCard({ x: 1190, y: 150, w: 400, h: 700, src: 'broll2', start: tV + 0.3, from: 0 });
   tl.fromTo(route, { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: true }, tV + 0.1);
   tl.fromTo(route.querySelector('span'), { x: -14 }, { x: 14, duration: tVe - tV, ease: 'none', immediateRender: true }, tV);
   [[v6, 0.05, -4], [v5, 0.2, 0], [v2, 0.35, 4]].forEach(([e, d, r]) => {
     tl.fromTo(e, { opacity: 0, y: 260, rotation: r * 2, scale: .85 }, { opacity: 1, y: 0, rotation: r, scale: 1, duration: 0.55, ease: 'back.out(1.3)', immediateRender: true }, tV + d);
-    tl.to(e, { opacity: 0, y: -80, duration: 0.28, ease: 'power2.in' }, tVe - 0.45 + d * 0.2);
+    tl.to(e, { opacity: 0, y: -30, scale: .94, duration: 0.28, ease: 'power2.in' }, tVe - 0.45 + d * 0.2);
   });
   tl.to(route, { opacity: 0, duration: 0.2 }, tVe - 0.45);
 
@@ -275,7 +273,7 @@ function buildAll() {
   const tX = G(VDUR) - 0.15;
   tl.to(arollEl, { filter: 'blur(30px) brightness(.7)', scale: 1.1, duration: 0.6, ease: 'power2.inOut' }, tX);
   tl.to(tint, { opacity: 1, duration: 0.6 }, tX);
-  tl.to(badge, { opacity: 0, x: -30, duration: 0.3 }, tX);
+  tl.to(badge, { opacity: 0, y: -20, duration: 0.3 }, tX);
   tl.to(subsEl, { autoAlpha: 0, duration: 0.2 }, tX);
   sfx('whoosh', tX - 0.1, 0.3);
   const oc2 = $(`<div class="card glass" style="left:360px;top:230px;width:1200px;height:620px">
