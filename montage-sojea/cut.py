@@ -1,8 +1,8 @@
-"""Assemble the cleaned A-roll from edl.json: 1920x1080/30fps, alternating punch-in to hide jump cuts."""
+"""Assemble the cleaned A-roll from edl.json: 1920x1080/30fps, plain cuts (zooms are added in the composition)."""
 import json, subprocess, sys
 edl = json.load(open('edl.json'))
 out = sys.argv[1] if len(sys.argv) > 1 else 'build/aroll.mp4'
-zooms = [1.00, 1.12, 1.00, 1.10, 1.04, 1.14, 1.00, 1.10, 1.03, 1.12, 1.00, 1.10, 1.02, 1.12, 1.00]
+zooms = [1.00]  # no punch-ins: the two zooms the client wants are animated in the composition
 fc = []; cat = []
 for i, s in enumerate(edl):
     z = zooms[i % len(zooms)]

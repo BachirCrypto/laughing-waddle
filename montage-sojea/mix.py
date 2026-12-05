@@ -2,10 +2,10 @@
 import json, subprocess, sys
 video, out = sys.argv[1], sys.argv[2]
 d = json.load(open('build/sfx.json'))
-ev = d['sfx'] + [{'name': 'impact', 't': 0.5, 'gain': 0.16}, {'name': 'impact', 't': d['dur'] - 3.0 + 0.35, 'gain': 0.2}]
+ev = d['sfx']
 inputs = ['-i', video, '-i', 'build/aroll.mp4']
 off = int(d['intro'] * 1000)
-fc = [f'[1:a]adelay={off}|{off}[voice]']
+fc = [f'[1:a]adelay={off}|{off}[voice]' if off else '[1:a]anull[voice]']
 for i, e in enumerate(ev):
     inputs += ['-i', f"assets/sfx/{e['name']}.wav"]; ms = max(0, int(e['t'] * 1000))
     fc.append(f"[{i + 2}:a]volume={e['gain']},adelay={ms}|{ms}[s{i}]")

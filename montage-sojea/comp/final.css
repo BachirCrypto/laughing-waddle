@@ -16,7 +16,7 @@
 
 /* subtitles */
 .pill{
-  position:absolute;left:50%;top:872px;transform:translateX(-50%);
+  position:absolute;left:50%;top:920px;transform:translateX(-50%);
   padding:20px 38px;border-radius:999px;white-space:nowrap;
   font:600 46px/1.1 "Poppins";color:#fff;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.18)
 }
@@ -66,3 +66,10 @@
 .badge-c .lg.jic{box-shadow:0 0 0 1.5px rgba(226,179,85,.9)}
 .badge-c .x{font:700 20px/1 "Montserrat";color:#FFE3A1;margin:0}
 .badge-c small{font:700 12.5px/1 "Montserrat";letter-spacing:.28em;color:#FFE3A1;white-space:nowrap}
+
+/* large b-roll feature + blurred fill of the same clip */
+.mcard.big{padding:9px;border-radius:34px}
+.mcard.big .in{border-radius:26px}
+.bfill{position:absolute;inset:0;overflow:hidden;opacity:0}
+.bfill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(38px) brightness(.62) saturate(1.25);transform:scale(1.15)}
+.bfill::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,18,52,.1),rgba(6,10,30,.5))}
