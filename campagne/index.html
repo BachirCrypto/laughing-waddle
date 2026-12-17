@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Plan de campagne de 12 vidéos courtes au format vertical pour promouvoir une formation de montage vidéo et motion design avec Claude, trois vidéos par jour jusqu'au 20 décembre. Chaque vidéo parle d'un problème pour un profil (commerçants, étudiants, entrepreneurs, salariés, créateurs, organisations) puis présente la formation comme la solution. Aperçus animés dans un style motion design corporate (fonds blancs et bleus, texte qui suit la voix, pilules, cartes pictogrammes, carrousels), scripts de voix off et réglages de voix pour Google AI Studio. Ressemble à un storyboard animé ou à une bible de campagne réseaux sociaux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Rubik+Dirt&family=Yellowtail&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Rubik+Dirt&family=Yellowtail&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0f5087;--bg2:#0b3d68;--ink:#fff;--mut:rgba(255,255,255,.8);--y:#f7e23b;--g:#45b52a;--r:#e3342f}
 :root[data-theme=dark]{--bg:#0a3b64;--bg2:#072c4c}
@@ -109,7 +109,7 @@ button.cp:hover,button.cp:focus-visible{background:var(--y);color:#111;outline:n
 .story time{font-weight:800;color:var(--y);font-variant-numeric:tabular-nums}
 .story q{grid-column:2;font-style:italic;color:var(--mut);font-size:14px}
 .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;border:1.5px solid rgba(255,255,255,.7);vertical-align:-1px}
-.sw.w{background:#fff}.sw.b{background:#0f5087}
+.sw.w{background:#fff}.sw.b{background:#0f5087}.sw.d{background:#071a2f}
 
 /* voix */
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
@@ -134,6 +134,7 @@ button.cp:hover,button.cp:focus-visible{background:var(--y);color:#111;outline:n
 .need li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--bg2);border-radius:14px;padding:14px 18px}
 .need li b{color:var(--y)}
 .need em{font-style:normal;font:800 13px Montserrat,sans-serif;background:var(--y);color:#111;padding:5px 10px;border-radius:999px;white-space:nowrap}
+#style h4{margin:0 0 12px}
 .needh{font:800 15px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--y);margin:30px 0 12px}
 @media(max-width:560px){.need li{grid-template-columns:minmax(0,1fr)}.need em{justify-self:start}}
 footer{font-size:14px;color:var(--mut)}
@@ -435,6 +436,124 @@ footer{font-size:14px;color:var(--mut)}
 .stage .cout span{display:inline-block}
 .stage .cout .k{color:var(--y)}
 .stage .plab{position:absolute;left:2.6cqw;top:2.2cqw;font:700 3cqw/1 Montserrat,sans-serif;color:rgba(255,255,255,.75);text-transform:none}
+
+/* ===== fond nuit (inspirations Trois Coups et sous.radar) ===== */
+.stage .sc.d{--ink:#fff;--inv:#071a2f;--k:var(--y);--soft:rgba(255,255,255,.08);--mut:rgba(255,255,255,.62);--cut:#0a223d;color:#fff}
+.stage .sc.d .sbg{background:linear-gradient(rgba(140,190,255,.055) 1px,transparent 1px) 50% 0/8cqw 8cqw,linear-gradient(90deg,rgba(140,190,255,.055) 1px,transparent 1px) 50% 0/8cqw 8cqw,radial-gradient(70% 42% at 50% 58%,rgba(38,128,228,.42),transparent 72%),radial-gradient(140% 90% at 50% 45%,#0b2b4e,#05121f 75%)}
+.stage .sc.d .gn{color:#8ce06d}
+.stage .sc.d .lgl{box-shadow:0 0 2.6cqw rgba(247,226,59,.55)}
+/* mot encadré (poignées de sélection) et pilule de verre */
+.stage .kw.q,.stage .kw.p{z-index:0;font-weight:800;color:var(--ink)}
+.stage .kw.q{margin:0 .1em}
+.stage .kw.p{margin:0 .26em}
+.stage .kw.q>i{position:absolute;left:-.13em;right:-.13em;top:.03em;bottom:-.04em;border:.05em solid var(--g);background:rgba(69,181,42,.15);border-radius:.05em;z-index:-1}
+.stage .kw.q>i::before,.stage .kw.q>i::after{content:'';position:absolute;width:.2em;height:.2em;border-radius:50%;background:#fff;border:.05em solid var(--g);box-sizing:border-box}
+.stage .kw.q>i::before{left:-.12em;top:-.12em}
+.stage .kw.q>i::after{right:-.12em;bottom:-.12em}
+.stage .kw.p>i{position:absolute;left:-.3em;right:-.3em;top:-.05em;bottom:-.1em;border-radius:.7em;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.09));border:.03em solid rgba(255,255,255,.5);box-shadow:inset 0 .05em .08em rgba(255,255,255,.45),0 .12em .4em rgba(0,0,0,.3);z-index:-1}
+.stage .sc.w .kw.p>i{background:linear-gradient(180deg,#fff,#e4edf7);border-color:rgba(12,63,107,.14);box-shadow:0 .1em .35em rgba(12,63,107,.22)}
+.stage .say.cap{font-weight:500;letter-spacing:-.01em;line-height:1.25}
+/* barre de recherche / prompt en verre */
+.stage .prm{width:100%;display:flex;flex-direction:column;align-items:center}
+.stage .pbx{position:relative;width:86cqw;display:flex;align-items:center;gap:2.6cqw;padding:2.4cqw 2.4cqw 2.4cqw 3.6cqw;border-radius:8cqw;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:.3cqw solid rgba(255,255,255,.24);box-shadow:0 3cqw 9cqw rgba(0,0,0,.4),inset 0 .3cqw .6cqw rgba(255,255,255,.16);text-align:left;color:#fff}
+.stage .sc.w .pbx{background:#fff;border-color:rgba(12,63,107,.12);box-shadow:0 2cqw 8cqw rgba(12,63,107,.22);color:var(--nv)}
+.stage .pbx>svg,.stage .srch>svg{flex:none;width:6cqw;height:6cqw;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;opacity:.75}
+.stage .ptx{flex:1;font:600 4.5cqw/1.3 Montserrat,sans-serif;min-height:5.85cqw}
+.stage .ptx .pw,.stage .ptx .pw span{display:inline-block;white-space:nowrap}
+.stage .pcar{display:inline-block;width:.45cqw;height:5cqw;background:currentColor;vertical-align:-1cqw;margin-left:.4cqw}
+.stage .porb{flex:none;position:relative;width:11cqw;height:11cqw;border-radius:50%;background:radial-gradient(circle at 34% 30%,#d6ecff,#4aa3f5 42%,#0f5087);box-shadow:0 0 4cqw rgba(74,163,245,.75)}
+.stage .porb svg{position:absolute;left:27%;top:27%;width:46%;height:46%;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.stage .porb.sm{width:8cqw;height:8cqw}
+.stage .pln{display:block;width:84cqw;height:.45cqw;margin:8cqw 0 7cqw;border-radius:1cqw;background:linear-gradient(90deg,transparent,#7cc4ff 25%,#fff 50%,#7cc4ff 75%,transparent);box-shadow:0 0 3cqw .6cqw rgba(74,163,245,.6)}
+.stage .sc.w .pln{background:linear-gradient(90deg,transparent,#1c7fd1 30%,#0f5087 50%,#1c7fd1 70%,transparent);box-shadow:0 0 2.4cqw rgba(28,127,209,.45)}
+.stage .prm .kick{margin-bottom:7cqw}
+.stage .pbx.solo{border-radius:7cqw}
+.stage .pbx.solo .ptx{font-size:5.6cqw}
+/* onglets */
+.stage .tbw{width:100%;display:flex;flex-direction:column;align-items:center}
+.stage .tbar{position:relative;display:flex;width:84cqw;padding:1.4cqw;border-radius:8cqw;background:rgba(255,255,255,.08);border:.3cqw solid rgba(255,255,255,.18);box-shadow:0 2cqw 6cqw rgba(0,0,0,.35)}
+.stage .sc.w .tbar{background:#eef3f9;border-color:rgba(12,63,107,.1);box-shadow:none}
+.stage .tsl{position:absolute;left:1.4cqw;top:1.4cqw;bottom:1.4cqw;border-radius:7cqw;background:#fff;box-shadow:0 .8cqw 2.4cqw rgba(0,0,0,.3)}
+.stage .sc.w .tsl{background:var(--nv)}
+.stage .tbar span{position:relative;flex:1;font:800 4.2cqw/1 Montserrat,sans-serif;padding:3cqw 0;white-space:nowrap}
+.stage .tcv{position:relative;width:84cqw;height:74cqw;margin-top:5cqw}
+.stage .tcd{position:absolute;inset:0;border-radius:6cqw;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:.3cqw solid rgba(255,255,255,.2);box-shadow:0 4cqw 10cqw rgba(0,0,0,.4)}
+.stage .sc.w .tcd{background:#fff;border-color:rgba(12,63,107,.1);box-shadow:0 3cqw 8cqw rgba(12,63,107,.2)}
+.stage .tcd small{position:absolute;left:5cqw;top:4.6cqw;font:700 3.4cqw/1 Montserrat,sans-serif;color:var(--mut)}
+.stage .tcd b{font:900 6.6cqw/1.1 Montserrat,sans-serif;margin-top:4cqw}
+.stage .tcd em{font:600 3.8cqw/1.2 Montserrat,sans-serif;font-style:normal;color:var(--mut);margin-top:1.6cqw}
+.stage .tpi{--cut:#ffe0cc;width:36cqw;height:36cqw;border-radius:6cqw;background:#ffe0cc;color:#c2551d;display:grid;place-items:center}
+.stage .tpi svg{width:24cqw;height:24cqw}
+.stage .tpr{font:900 17cqw/1 Montserrat,sans-serif;color:#0c3f6b;background:var(--y);padding:3cqw 5cqw;border-radius:4cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.3)}
+.stage .tsr{display:flex;gap:1.6cqw}
+.stage .tsr svg{width:11cqw;height:11cqw;color:var(--y);filter:drop-shadow(0 0 1.4cqw rgba(247,226,59,.45))}
+/* chrono circulaire */
+.stage .rng{display:flex;flex-direction:column;align-items:center}
+.stage .rgw{position:relative;width:60cqw;height:60cqw}
+.stage .rgw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.stage .rgw circle{fill:none;stroke-width:5}
+.stage .rgw .rt{stroke:rgba(255,255,255,.12)}
+.stage .sc.w .rgw .rt{stroke:#e3ecf5}
+.stage .rgw .rp{stroke:#4aa3f5;stroke-linecap:round;stroke-dasharray:100;filter:drop-shadow(0 0 1.5cqw rgba(74,163,245,.8))}
+.stage .rgn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage .rgn b{font:900 14cqw/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage .rgn small{font:700 4cqw/1 Montserrat,sans-serif;color:var(--mut);margin-top:2cqw}
+/* terminal Claude et pistes de montage */
+.stage .tmw,.stage .tkw,.stage .crv{width:100%;display:flex;flex-direction:column;align-items:center}
+.stage .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+.stage .trm{width:100%;background:rgba(5,16,30,.88);border:.3cqw solid rgba(140,190,255,.2);border-radius:4cqw;overflow:hidden;text-align:left;box-shadow:0 4cqw 10cqw rgba(0,0,0,.45)}
+.stage .tmb{display:flex;align-items:center;gap:2cqw;padding:2.6cqw 3.4cqw;border-bottom:.3cqw solid rgba(140,190,255,.12);font:800 3.6cqw/1 Montserrat,sans-serif}
+.stage .tmb svg{width:4.6cqw;height:4.6cqw;color:#d97757}
+.stage .tmb span{margin-left:auto;font-weight:500;font-size:3cqw;opacity:.5}
+.stage .tmi{padding:3.2cqw 3.4cqw 1.6cqw;font-size:3.7cqw;line-height:1.45;color:#fff}
+.stage .tmi .gt{color:#d97757;font-weight:700}
+.stage .tml{padding:0 3.4cqw 3.2cqw;font-size:3.3cqw;line-height:1.75}
+.stage .tml div{display:flex;gap:2cqw;align-items:center}
+.stage .tml svg{width:4cqw;height:4cqw;fill:none;stroke:#45d16a;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.stage .tml em{font-style:normal;color:rgba(255,255,255,.5)}
+.stage .tks{position:relative;width:100%;margin-top:4cqw;background:rgba(5,16,30,.88);border:.3cqw solid rgba(140,190,255,.2);border-radius:3cqw;padding:1.6cqw 2.4cqw;text-align:left}
+.stage .tkr{display:flex;align-items:center;height:6cqw;border-bottom:.2cqw solid rgba(140,190,255,.08)}
+.stage .tkr:last-of-type{border-bottom:0}
+.stage .tkl{flex:none;width:18cqw;font-size:2.5cqw;color:rgba(255,255,255,.55)}
+.stage .tkc{position:relative;flex:1;height:4cqw}
+.stage .tkc i{position:absolute;top:0;bottom:0;border-radius:.7cqw;font:700 2.3cqw/4cqw Montserrat,sans-serif;font-style:normal;color:#0c3f6b;padding-left:1cqw;overflow:hidden;white-space:nowrap}
+.stage .tkc .cl{background:linear-gradient(90deg,#2a8be0,#1c6fc0)}
+.stage .tkc .wd{background:var(--y)}
+.stage .tkc .ss{background:#45b52a;top:.7cqw;bottom:.7cqw}
+.stage .tkc .cv{background:rgba(69,209,106,.12);border:.2cqw solid rgba(69,209,106,.35);padding:0}
+.stage .tkc .cv svg{position:absolute;inset:12% 4%;width:92%;height:76%}
+.stage .tkc .cv path{fill:none;stroke:#45d16a;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1}
+.stage .tkc .wv{width:.55cqw;background:rgba(140,200,255,.6);border-radius:.3cqw;padding:0}
+.stage .tkc .bk{width:1.7cqw;height:1.7cqw;top:50%;margin:-.85cqw 0 0 -.85cqw;background:#fff;border-radius:.2cqw;padding:0}
+.stage .tka{position:absolute;top:0;bottom:0;left:calc(2.4cqw + 18cqw);right:2.4cqw;pointer-events:none}
+.stage .tph{position:absolute;top:0;bottom:0;width:.4cqw;margin-left:-.2cqw;background:#45d16a;box-shadow:0 0 1.6cqw rgba(69,209,106,.8)}
+.stage .tph::before{content:'';position:absolute;left:-1cqw;top:-.4cqw;width:2.4cqw;height:2.4cqw;border-radius:50%;background:#45d16a}
+.stage .tpv{width:100%;height:34cqw;margin-top:4cqw;border-radius:3cqw;background:#05101c;border:.3cqw solid rgba(140,190,255,.2);display:flex;flex-direction:column;justify-content:center;gap:.8cqw;overflow:hidden;padding:0 7cqw}
+.stage .tpl{background:var(--y);color:#0c3f6b;font:900 8.4cqw/1.1 Montserrat,sans-serif;transform-origin:top;overflow:hidden;padding:.2cqw 0}
+.stage .tpl span{display:inline-block}
+.stage .tkw .sub{font-size:7.4cqw;margin-top:4.4cqw}
+/* courbe d'animation */
+.stage .cgr{position:relative;width:80cqw;height:56cqw;background:rgba(5,16,30,.75);border:.3cqw solid rgba(140,190,255,.18);border-radius:3.4cqw;margin-top:3cqw}
+.stage .cgr svg{position:absolute;inset:0;width:100%;height:100%}
+.stage .cgr path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.stage .cgr .ax{stroke:rgba(255,255,255,.4);stroke-width:.6}
+.stage .cgr .gd{stroke:rgba(140,190,255,.12);stroke-width:.4}
+.stage .cgr .ln{stroke:#e3342f;stroke-width:1.5;stroke-dasharray:1}
+.stage .cgr .ez{stroke:#45d16a;stroke-width:1.8;stroke-dasharray:1;filter:drop-shadow(0 0 1.2px rgba(69,209,106,.9))}
+.stage .cgr text{font:700 4.4px Montserrat,sans-serif}
+.stage .cgr .tl1{fill:#ff6b66}.stage .cgr .tl2{fill:#6fe08c}
+.stage .crl{display:flex;align-items:center;gap:3cqw;width:80cqw;margin-top:4cqw}
+.stage .crl span{width:17cqw;font:800 3.6cqw/1 Montserrat,sans-serif;text-align:left}
+.stage .crt{position:relative;flex:1;height:7cqw;border-radius:4cqw;background:rgba(255,255,255,.07);border:.2cqw solid rgba(255,255,255,.1)}
+.stage .crb{position:absolute;left:.8cqw;top:.6cqw;width:5.4cqw;height:5.4cqw;border-radius:1.4cqw}
+.stage .crb.r{background:#e3342f}
+.stage .crb.g{background:#45d16a;box-shadow:0 0 2.4cqw rgba(69,209,106,.75)}
+/* signature : horizon lumineux et recherche */
+.stage .hrz{position:absolute;left:50%;top:77%;width:240cqw;height:240cqw;margin-left:-120cqw;border-radius:50%;background:#040e1a;box-shadow:0 -1.2cqw 5cqw rgba(110,185,255,.85),0 -.25cqw .8cqw #cfe9ff,inset 0 2cqw 6cqw rgba(74,163,245,.35)}
+.stage .hgl{position:absolute;left:0;right:0;top:50%;height:40%;background:radial-gradient(60% 45% at 50% 75%,rgba(40,130,230,.5),transparent 70%)}
+.stage .srch{display:flex;align-items:center;gap:2.4cqw;margin-top:6cqw;width:68cqw;padding:1.8cqw 1.8cqw 1.8cqw 3.4cqw;border-radius:7cqw;background:rgba(255,255,255,.1);border:.3cqw solid rgba(255,255,255,.32);text-align:left;color:#fff}
+.stage .srt{flex:1;font:700 4.2cqw/1 Montserrat,sans-serif;white-space:nowrap}
+.stage .srt span{display:inline-block;white-space:pre}
 </style>
 </head>
 <body>
@@ -444,13 +563,13 @@ footer{font-size:14px;color:var(--mut)}
     <div>
       <div class="brand"><b>WEALTHY</b><small>STUDIO</small></div>
       <h1>12 vidéos pour remplir la formation du 20 décembre</h1>
-      <p class="lede">Version 2, dans le style de tes vidéos d’inspiration et aux couleurs de Wealthy Studio. Chaque vidéo parle d’abord d’un vrai problème pour un profil précis (commerçants, étudiants, entrepreneurs, salariés, créateurs, organisations), l’explique, puis présente la formation comme la solution. Le lecteur ci-contre enchaîne les 12 accroches.</p>
+      <p class="lede">Version 3, dans le style de tes quatre vidéos d’inspiration et aux couleurs de Wealthy Studio. Chaque vidéo parle d’abord d’un vrai problème pour un profil précis (commerçants, étudiants, entrepreneurs, salariés, créateurs, organisations), l’explique, puis présente la formation comme la solution. Le lecteur ci-contre enchaîne les 12 accroches.</p>
       <div class="facts">
         <div><b>12</b><span>vidéos verticales 9:16</span></div>
         <div><b id="fdur">≤ 56 s</b><span>par vidéo, jamais plus d’une minute</span></div>
         <div><b>4 voix</b><span>Google AI Studio, une par rôle</span></div>
       </div>
-      <p class="small">Aperçus animés : le rythme, les scènes et les textes sont prêts à valider. Le rendu final se fera en 1080×1920, calé sur les vraies voix.</p>
+      <p class="small">Aperçus animés : le rythme, les scènes et les textes sont prêts à valider. Le rendu final se fera en 1080×1920, calé sur les vraies voix.</p>
     </div>
     <div class="ply" id="reel"></div>
   </div>
@@ -471,16 +590,30 @@ footer{font-size:14px;color:var(--mut)}
 <section class="band" id="style">
   <div class="wrap">
     <h2>Ce que j’ai repris de tes vidéos d’inspiration</h2>
-    <p class="intro">Les deux vidéos que tu m’as envoyées ont un style motion design « corporate » très propre. J’en ai gardé la grammaire, et j’ai remplacé leur indigo par les couleurs de l’affiche Wealthy.</p>
+    <p class="intro">Tes deux premières vidéos (Gir Vision Créative) ont un style motion design « corporate » très propre : j’en ai gardé la grammaire, avec les couleurs de l’affiche Wealthy à la place de leur indigo. Les deux suivantes (Trois Coups et sous.radar) apportent un côté premium et « tech » : je les ai ajoutées par-dessus, sans changer le récit.</p>
+    <h4>Nouveau : ce que j’ai pris dans Trois Coups et sous.radar</h4>
+    <ul class="insp">
+      <li><b>Fond nuit lumineux</b><span>Un bleu Wealthy très profond, une grille discrète et un halo de lumière bleue, pour les scènes « tech » et la signature. Il s’ajoute au blanc et au bleu de l’affiche.</span></li>
+      <li><b>La barre de recherche qui tape l’accroche</b><span>La question que tout le monde se pose (« L’IA va-t-elle me remplacer ? ») se tape dans une barre en verre, avec un flou de mouvement sur chaque lettre. Le bouton lumineux pulse et une ligne de lumière s’étire. V3 et V8.</span></li>
+      <li><b>Mot encadré, pilule de verre</b><span>Le mot clé est entouré d’un cadre de sélection avec poignées, comme dans un logiciel de montage, ou posé dans une pilule de verre. V1, V6, V8, V10.</span></li>
+      <li><b>Sous-titres karaoké</b><span>Sur les scènes nuit, le mot prononcé s’allume et les autres restent en retrait : on lit au rythme de la voix.</span></li>
+      <li><b>Interface à onglets</b><span>Produit, Promo, Avis : la pastille glisse et chaque carte arrive avec sa propre animation. Ce qu’une vidéo montre à un client, en une seule scène. V1.</span></li>
+      <li><b>Chrono circulaire</b><span>L’anneau se remplit de 0 à 3 secondes puis passe au rouge : l’accroche de V10 se voit, en plus de s’entendre.</span></li>
+      <li><b>Terminal Claude et pistes de montage</b><span>La demande se tape, les étapes se cochent, puis les pistes (texte, courbes, beats, sous-titres) se remplissent sous la tête de lecture. On voit ce que veut dire « avec Claude ». V8 et V10.</span></li>
+      <li><b>Courbe d’animation</b><span>La ligne droite rouge (mécanique) contre la courbe verte (fluide), avec deux carrés qui bougent : on comprend en deux secondes ce que fait un motion designer. V6.</span></li>
+      <li><b>Transitions « whip »</b><span>Entre deux scènes de même fond, l’image file sur le côté avec un flou de mouvement, plus nerveux qu’un fondu.</span></li>
+      <li><b>Signature avec horizon</b><span>Le logo sort d’un horizon lumineux (Trois Coups), puis « Wealthy Studio » se tape dans une barre de recherche (sous.radar) : le spectateur sait quoi chercher.</span></li>
+    </ul>
+    <h4>Gardé des deux premières vidéos</h4>
     <ul class="insp">
       <li><b>Fonds blancs et scènes de marque</b><span>Des scènes blanches épurées pour expliquer, des scènes bleu Wealthy texturé pour les moments forts. Le passage de l’un à l’autre se fait par un cercle qui s’ouvre.</span></li>
-      <li><b>Le texte suit la voix</b><span>Chaque mot apparaît quand il est prononcé, d’abord pâle puis net ; les mots clés passent en gras, et un surligneur jaune se trace sous les mots qui comptent. Ce texte remplace les sous-titres.</span></li>
-      <li><b>Pilules empilées</b><span>Les listes (« Une ONG / une association / une église… ») s’empilent en pilules bleu nuit, le texte s’écrit lettre par lettre.</span></li>
+      <li><b>Le texte suit la voix</b><span>Chaque mot apparaît quand il est prononcé, d’abord pâle puis net ; les mots clés passent en gras, et un surligneur jaune se trace sous les mots qui comptent. Ce texte remplace les sous-titres.</span></li>
+      <li><b>Pilules empilées</b><span>Les listes (« Une ONG / une association / une église… ») s’empilent en pilules bleu nuit, le texte s’écrit lettre par lettre.</span></li>
       <li><b>Cartes pictogrammes</b><span>Une carte blanche, un grand pictogramme, un bandeau bleu nuit avec le libellé. La carte suivante pousse la précédente.</span></li>
-      <li><b>Carrousels</b><span>Produits sur cartes pastel qui défilent ; exemples de vidéos en carrousel 3D sur fond bleu ; mur de réalisations incliné qui défile.</span></li>
-      <li><b>Profils, globe et avatars</b><span>Cartes de profils reliées par une ligne à points, globe en points pour « en ligne, où que vous soyez », avatars ronds autour du texte.</span></li>
+      <li><b>Carrousels</b><span>Produits sur cartes pastel qui défilent ; exemples de vidéos en carrousel 3D sur fond bleu ; mur de réalisations incliné qui défile.</span></li>
+      <li><b>Profils, globe et avatars</b><span>Cartes de profils reliées par une ligne à points, globe en points pour « en ligne, où que vous soyez », avatars ronds autour du texte.</span></li>
       <li><b>Contact et signature</b><span>Pilule avec icône téléphone et numéro qui s’écrit, pastilles date, format et prix, puis le logo Wealthy qui se construit lettre par lettre.</span></li>
-      <li><b>Le récit problème → solution</b><span>Comme « Vous avez un produit… mais personne ne le voit » : on pose un problème réel, on l’explique, puis la formation arrive comme la réponse.</span></li>
+      <li><b>Le récit problème → solution</b><span>Comme « Vous avez un produit… mais personne ne le voit » : on pose un problème réel, on l’explique, puis la formation arrive comme la réponse.</span></li>
     </ul>
     <h4>Le code couleur Wealthy appliqué aux scènes</h4>
     <ul class="pal">
@@ -488,16 +621,17 @@ footer{font-size:14px;color:var(--mut)}
       <li><i style="background:#0c3f6b"></i><div><b>Bleu nuit · #0c3f6b</b><span>Texte et pilules sur fond blanc</span></div></li>
       <li><i style="background:#fff"></i><div><b>Blanc</b><span>Fonds d’explication, cartes</span></div></li>
       <li><i style="background:#f7e23b"></i><div><b>Jaune · #f7e23b</b><span>Surligneur, mots clés sur bleu</span></div></li>
-      <li><i style="background:#45b52a"></i><div><b>Vert · #45b52a</b><span>Action : numéros, prix, profil visé</span></div></li>
-      <li><i style="background:#e3342f"></i><div><b>Rouge · #e3342f</b><span>Le problème : ce qu’on barre</span></div></li>
+      <li><i style="background:#45b52a"></i><div><b>Vert · #45b52a</b><span>Action : numéros, prix, profil visé</span></div></li>
+      <li><i style="background:#e3342f"></i><div><b>Rouge · #e3342f</b><span>Le problème : ce qu’on barre</span></div></li>
+      <li><i style="background:#071a2f"></i><div><b>Nuit · #071a2f</b><span>Scènes « tech » et signature, avec halo bleu</span></div></li>
     </ul>
     <h4>La structure de chaque vidéo</h4>
     <ol class="arc">
-      <li>Accroche : le problème du profil</li><li class="a">→</li><li>Explication</li><li class="a">→</li><li>Bascule</li><li class="a">→</li><li class="s">La formation, la solution</li><li class="a">→</li><li>Contact</li><li class="a">→</li><li>Signature Wealthy</li>
+      <li>Accroche : le problème du profil</li><li class="a">→</li><li>Explication</li><li class="a">→</li><li>Bascule</li><li class="a">→</li><li class="s">La formation, la solution</li><li class="a">→</li><li>Contact</li><li class="a">→</li><li>Signature Wealthy</li>
     </ol>
     <div class="notes">
-      <p><b>Format.</b> Tes inspirations sont en 16:9 (paysage). Je garde le 9:16 vertical : c’est le format plein écran de TikTok, des Reels et des Statuts WhatsApp. Une version 16:9 pour Facebook et YouTube se décline facilement si tu en veux une.</p>
-      <p><b>La page TikTok.</b> Je n’ai pas pu ouvrir la page TikTok de Gir Vision Créative depuis mon environnement (accès bloqué). Je me suis donc appuyé sur tes deux vidéos et sur les codes qui marchent en motion design publicitaire : accroche en moins de deux secondes, une idée par scène, texte calé sur la voix, appel à l’action unique.</p>
+      <p><b>Format.</b> Trois de tes inspirations sont en 16:9 (paysage), celle de sous.radar est en 9:16 vertical, comme les nôtres. Je garde le 9:16 : c’est le format plein écran de TikTok, des Reels et des Statuts WhatsApp. Une version 16:9 pour Facebook et YouTube se décline facilement si tu en veux une.</p>
+      <p><b>La page TikTok.</b> Je n’ai pas pu ouvrir la page TikTok de Gir Vision Créative depuis mon environnement (accès bloqué). Je me suis donc appuyé sur tes vidéos envoyées en fichiers et sur les codes qui marchent en motion design publicitaire : accroche en moins de deux secondes, une idée par scène, texte calé sur la voix, appel à l’action unique.</p>
       <p><b>Le logo.</b> En attendant le fichier officiel, le logo est recréé en texte à partir de l’affiche (WEALTHY / STUDIO). Il passe en bleu nuit sur les fonds blancs, en blanc sur les fonds bleus.</p>
       <p><b>Les visuels d’exemple.</b> Les produits, le carrousel et le mur montrent des exemples génériques de ce qu’on saura créer. Avec tes vraies réalisations, ces scènes deviennent des preuves.</p>
     </div>
@@ -507,7 +641,7 @@ footer{font-size:14px;color:var(--mut)}
 <section class="band" id="calendrier">
   <div class="wrap">
     <h2>Un profil par vidéo, une marche par jour</h2>
-    <p class="intro">Chaque vidéo vise un profil précis pour que la personne se reconnaisse dès la première seconde. Chaque jour fait avancer d’une marche : le constat, les opportunités, la méthode, puis le jour J. Les horaires suivent les pics d’usage des réseaux (matin, pause de midi, soirée), en heure locale.</p>
+    <p class="intro">Chaque vidéo vise un profil précis pour que la personne se reconnaisse dès la première seconde. Chaque jour fait avancer d’une marche : le constat, les opportunités, la méthode, puis le jour J. Les horaires suivent les pics d’usage des réseaux (matin, pause de midi, soirée), en heure locale.</p>
     <div class="days" id="days"></div>
   </div>
 </section>
@@ -515,7 +649,7 @@ footer{font-size:14px;color:var(--mut)}
 <section class="band" id="videos">
   <div class="wrap">
     <h2>Les 12 vidéos, scène par scène</h2>
-    <p class="intro">Pour chaque vidéo : l’aperçu animé (clique une ligne du storyboard pour y sauter), la cible, le problème abordé, pourquoi la formation en est la solution, le script de voix off à copier dans Google AI Studio et le réglage de la voix. Le carré devant chaque scène indique son fond : blanc ou bleu.</p>
+    <p class="intro">Pour chaque vidéo : l’aperçu animé (clique une ligne du storyboard pour y sauter), la cible, le problème abordé, pourquoi la formation en est la solution, le script de voix off à copier dans Google AI Studio et le réglage de la voix. Le carré devant chaque scène indique son fond : blanc ou bleu.</p>
     <div id="list"></div>
   </div>
 </section>
@@ -523,7 +657,7 @@ footer{font-size:14px;color:var(--mut)}
 <section class="band" id="voix">
   <div class="wrap">
     <h2>Une voix signature, trois voix de rôle</h2>
-    <p class="intro">Ma recommandation : Puck porte la marque et les opportunités (commerçants, saison des vidéos, étudiants, IA). Charon prend les vidéos qui font réfléchir (bilan, motion designers, storytelling, organisations). Kore parle aux entrepreneurs et porte l’urgence de la veille et du jour J. Un duo joue le dialogue. Changer de voix relance l’attention sur 12 vidéos en 4 jours ; si tu préfères une seule voix, garde Puck partout et change seulement les instructions de style.</p>
+    <p class="intro">Ma recommandation : Puck porte la marque et les opportunités (commerçants, saison des vidéos, étudiants, IA). Charon prend les vidéos qui font réfléchir (bilan, motion designers, storytelling, organisations). Kore parle aux entrepreneurs et porte l’urgence de la veille et du jour J. Un duo joue le dialogue. Changer de voix relance l’attention sur 12 vidéos en 4 jours ; si tu préfères une seule voix, garde Puck partout et change seulement les instructions de style.</p>
     <div class="vgrid">
       <div class="vc">
         <h3>Puck</h3>
@@ -544,7 +678,7 @@ footer{font-size:14px;color:var(--mut)}
       <div class="vc">
         <h3>Kore</h3>
         <p class="gd">Voix féminine, ferme · affaires et urgence</p>
-        <p>Les entrepreneurs, la veille et le jour J : une voix nette qui signale que c’est maintenant.</p>
+        <p>Les entrepreneurs, la veille et le jour J : une voix nette qui signale que c’est maintenant.</p>
         <div class="chips" data-voice="kore"></div>
         <p class="style" id="st-kore"></p>
         <button class="cp" type="button" data-el="st-kore">Copier le réglage</button>
@@ -552,7 +686,7 @@ footer{font-size:14px;color:var(--mut)}
       <div class="vc">
         <h3>Leda + Puck</h3>
         <p class="gd">Deux intervenants · dialogue</p>
-        <p>Mode multi-intervenants d’AI Studio : Awa (Leda) et Salif (Puck). Le script est déjà au format « Nom: réplique ».</p>
+        <p>Mode multi-intervenants d’AI Studio : Awa (Leda) et Salif (Puck). Le script est déjà au format « Nom: réplique ».</p>
         <div class="chips" data-voice="duo"></div>
         <p class="style" id="st-duo"></p>
         <button class="cp" type="button" data-el="st-duo">Copier le réglage</button>
@@ -560,11 +694,11 @@ footer{font-size:14px;color:var(--mut)}
     </div>
     <ul class="tips">
       <li>Les scripts vouvoient le public. Seul le dialogue de V11 tutoie, entre les deux personnages.</li>
-      <li>Les nombres sont écrits en lettres (« vingt décembre », « cinquante-cinq mille francs CFA ») : la voix les lit sans hésiter.</li>
-      <li>Les numéros de téléphone ne sont jamais lus : ils s’écrivent à l’écran, la voix dit « les numéros sont à l’écran ».</li>
-      <li>Teste la prononciation de « Grisoun Bachirou Nombre ». Si elle accroche, écris-le en phonétique dans le script (par exemple « Gri-soune »).</li>
-      <li>Accent local en option : ajoute « avec un léger accent d’Afrique de l’Ouest » au réglage. À tester, le rendu varie selon les voix.</li>
-      <li>Génère chaque script en une seule prise, exporte en WAV et nomme les fichiers V1 à V12 : je cale ensuite chaque mot affiché sur la voix.</li>
+      <li>Les nombres sont écrits en lettres (« vingt décembre », « cinquante-cinq mille francs CFA ») : la voix les lit sans hésiter.</li>
+      <li>Les numéros de téléphone ne sont jamais lus : ils s’écrivent à l’écran, la voix dit « les numéros sont à l’écran ».</li>
+      <li>Teste la prononciation de « Grisoun Bachirou Nombre ». Si elle accroche, écris-le en phonétique dans le script (par exemple « Gri-soune »).</li>
+      <li>Accent local en option : ajoute « avec un léger accent d’Afrique de l’Ouest » au réglage. À tester, le rendu varie selon les voix.</li>
+      <li>Génère chaque script en une seule prise, exporte en WAV et nomme les fichiers V1 à V12 : je cale ensuite chaque mot affiché sur la voix.</li>
     </ul>
   </div>
 </section>
@@ -573,20 +707,20 @@ footer{font-size:14px;color:var(--mut)}
   <div class="wrap">
     <h2>De l’aperçu à la vidéo finale</h2>
     <ol class="flow">
-      <li class="ok"><b>Inspiration</b><span>Tes vidéos de référence : style, rythme et transitions repris dans cette version.</span></li>
-      <li><b>Validation</b><span>Tu valides les thèmes, les scripts et les points « à valider » de chaque vidéo.</span></li>
+      <li class="ok"><b>Inspiration</b><span>Tes vidéos de référence : style, rythme et transitions repris dans cette version.</span></li>
+      <li><b>Validation</b><span>Tu valides les thèmes, les scripts et les points « à valider » de chaque vidéo.</span></li>
       <li><b>Voix</b><span>Tu génères les voix dans Google AI Studio avec les scripts et réglages de cette page.</span></li>
       <li><b>Animation</b><span>Je rends chaque vidéo en 1080×1920 à 30 images par seconde, mots calés sur la voix, musique et bruitages.</span></li>
       <li><b>Publication</b><span>Export MP4, publication aux heures du calendrier sur TikTok, Reels, Facebook et Statuts WhatsApp.</span></li>
     </ol>
     <h4>Règles communes aux 12 vidéos</h4>
     <ul class="tips">
-      <li>L’accroche est écrite et dite dans la première seconde et demie, et nomme le profil visé quand c’est possible (« Commerçants », « Étudiants »…).</li>
-      <li>Toujours la même structure : un problème réel, l’explication, puis la formation comme solution, le contact et la signature Wealthy.</li>
-      <li>Le texte suit la voix mot à mot : la vidéo se comprend sans le son.</li>
-      <li>Fonds blancs pour expliquer, fonds bleus pour les moments forts ; le cercle qui s’ouvre marque chaque bascule.</li>
-      <li>Rien d’important dans les 20 % du bas ni sur le bord droit : ce sont les zones des boutons TikTok et Reels.</li>
-      <li>Sons : « pop » sur les cartes et pilules, « whoosh » sur les cercles, clavier sur les textes tapés. Musique choisie selon la voix.</li>
+      <li>L’accroche est écrite et dite dans la première seconde et demie, et nomme le profil visé quand c’est possible (« Commerçants », « Étudiants »…).</li>
+      <li>Toujours la même structure : un problème réel, l’explication, puis la formation comme solution, le contact et la signature Wealthy.</li>
+      <li>Le texte suit la voix mot à mot : la vidéo se comprend sans le son.</li>
+      <li>Fonds blancs pour expliquer, fonds bleus pour les moments forts, fond nuit pour les scènes « tech » et la signature. Le cercle qui s’ouvre marque chaque changement de fond ; entre deux scènes de même fond, l’image file sur le côté (« whip »).</li>
+      <li>Rien d’important dans les 20 % du bas ni sur le bord droit : ce sont les zones des boutons TikTok et Reels.</li>
+      <li>Sons : « pop » sur les cartes et pilules, « whoosh » sur les cercles, « swish » sur les whips, clavier sur les textes tapés. Musique choisie selon la voix.</li>
     </ul>
   </div>
 </section>
@@ -594,51 +728,51 @@ footer{font-size:14px;color:var(--mut)}
 <section class="band" id="infos">
   <div class="wrap">
     <h2>Ce qu’il me faut pour finaliser</h2>
-    <p class="intro">Tout ce qui est listé ici améliore les vidéos ; rien ne bloque l’animation. Sans réponse, je garde les textes actuels, qui restent prudents.</p>
+    <p class="intro">Tout ce qui est listé ici améliore les vidéos ; rien ne bloque l’animation. Sans réponse, je garde les textes actuels, qui restent prudents.</p>
     <h3 class="needh">Identité Wealthy Studio</h3>
     <ul class="need">
       <li><span><b>Le logo officiel</b> en PNG transparent ou SVG, avec sa version blanche. Pour l’instant, il est recréé en texte.</span><em>Signature · filigrane</em></li>
-      <li><span><b>La charte</b> : codes couleur exacts et police, si elle n’est pas Montserrat.</span><em>Les 12 vidéos</em></li>
+      <li><span><b>La charte</b> : codes couleur exacts et police, si elle n’est pas Montserrat.</span><em>Les 12 vidéos</em></li>
       <li><span><b>Le slogan</b> de Wealthy Studio, s’il existe, pour la signature de fin.</span><em>Signature</em></li>
-      <li><span><b>Les noms des comptes</b> TikTok, Instagram et Facebook, pour un « Retrouvez-nous » en fin de vidéo.</span><em>Signature</em></li>
+      <li><span><b>Ton @ TikTok exact</b> (et Instagram, Facebook si tu veux) : la fin de chaque vidéo tape « Wealthy Studio » dans une barre de recherche, j’y mettrai le vrai nom du compte.</span><em>Signature</em></li>
       <li><span><b>Lequel des deux numéros est sur WhatsApp</b>, pour afficher la bonne icône.</span><em>Contact</em></li>
     </ul>
     <h3 class="needh">Visuels</h3>
     <ul class="need">
       <li><span><b>10 à 20 vraies réalisations</b> de Wealthy Studio (vidéos, motion, affiches), même des captures d’écran.</span><em>V4 carrousel · V6 mur</em></li>
       <li><span><b>Une photo HD détourée du formateur</b> (fond transparent).</span><em>V6</em></li>
-      <li><span><b>Des photos et vidéos du jour 1</b>, avec l’accord des participants, pour une vidéo bonus « Jour 1 ».</span><em>Bonus</em></li>
-      <li><span><b>D’autres vidéos d’inspiration en fichiers</b> : je ne peux pas lire TikTok depuis mon environnement.</span><em>Style</em></li>
+      <li><span><b>Des photos et vidéos du jour 1</b>, avec l’accord des participants, pour une vidéo bonus « Jour 1 ».</span><em>Bonus</em></li>
+      <li><span><b>D’autres vidéos d’inspiration, toujours en fichiers</b> si tu en trouves : je ne peux pas ouvrir TikTok depuis mon environnement. Les quatre reçues sont intégrées.</span><em>Style</em></li>
     </ul>
     <h3 class="needh">La formation</h3>
     <ul class="need">
       <li><span><b>Le programme des 3 jours</b> et les logiciels utilisés (CapCut, Premiere Pro, After Effects…).</span><em>V4 · V10</em></li>
-      <li><span><b>Le matériel demandé</b> : un ordinateur portable est-il obligatoire, ou un smartphone suffit-il ?</span><em>V1 · V9</em></li>
-      <li><span><b>Les débutants complets sont-ils acceptés</b> (« on part des bases ») ?</span><em>V11</em></li>
-      <li><span><b>Une ou deux réalisations réelles du formateur</b> : un client, un projet, un chiffre. Je n’invente rien à sa place.</span><em>V6</em></li>
+      <li><span><b>Le matériel demandé</b> : un ordinateur portable est-il obligatoire, ou un smartphone suffit-il ?</span><em>V1 · V9</em></li>
+      <li><span><b>Les débutants complets sont-ils acceptés</b> (« on part des bases ») ?</span><em>V11</em></li>
+      <li><span><b>Une ou deux réalisations réelles du formateur</b> : un client, un projet, un chiffre. Je n’invente rien à sa place.</span><em>V6</em></li>
       <li><span><b>L’heure de début le 20</b> et le lieu exact de Wealthy Universe (ville, quartier).</span><em>V5 · V9 · contact</em></li>
-      <li><span><b>Les places en présentiel sont-elles limitées ?</b> Si oui, combien : c’est l’urgence la plus forte.</span><em>V9 · V10</em></li>
-      <li><span><b>Peut-on s’inscrire le matin du 20, et rejoindre la suite en ligne après le jour 1 ?</b></span><em>V10 · V11 · V12</em></li>
+      <li><span><b>Les places en présentiel sont-elles limitées ?</b> Si oui, combien : c’est l’urgence la plus forte.</span><em>V9 · V10</em></li>
+      <li><span><b>Peut-on s’inscrire le matin du 20, et rejoindre la suite en ligne après le jour 1 ?</b></span><em>V10 · V11 · V12</em></li>
       <li><span><b>Les moyens de paiement</b> (Orange Money, Moov Money, espèces…), pour une pastille sur la scène contact.</span><em>Contact</em></li>
     </ul>
     <h3 class="needh">Production</h3>
     <ul class="need">
-      <li><span><b>Le format</b> : 9:16 confirmé ? Veux-tu aussi une version 16:9 pour Facebook ou YouTube ?</span><em>Export</em></li>
-      <li><span><b>La musique</b> : un style ou des titres préférés ? Sinon je choisis des pistes libres de droits, ou tu ajoutes un son tendance dans TikTok.</span><em>Les 12 vidéos</em></li>
-      <li><span><b>Les voix</b> : les WAV exportés d’AI Studio, nommés V1 à V12.</span><em>Calage</em></li>
-      <li><span><b>Jeudi 17</b> : la journée est entamée, les trois vidéos sont prévues à 18h00, 20h00 et 21h30. Si c’est trop juste, V3 passe vendredi matin et tout glisse d’un créneau.</span><em>Calendrier</em></li>
+      <li><span><b>Le format</b> : 9:16 confirmé ? Veux-tu aussi une version 16:9 pour Facebook ou YouTube ?</span><em>Export</em></li>
+      <li><span><b>La musique</b> : un style ou des titres préférés ? Sinon je choisis des pistes libres de droits, ou tu ajoutes un son tendance dans TikTok.</span><em>Les 12 vidéos</em></li>
+      <li><span><b>Les voix</b> : les WAV exportés d’AI Studio, nommés V1 à V12.</span><em>Calage</em></li>
+      <li><span><b>Jeudi 17</b> : la journée est entamée, les trois vidéos sont prévues à 18h00, 20h00 et 21h30. Si c’est trop juste, V3 passe vendredi matin et tout glisse d’un créneau.</span><em>Calendrier</em></li>
     </ul>
   </div>
 </section>
 
-<footer class="band"><div class="wrap">Les aperçus sont animés en direct dans la page. Les durées sont estimées d’après la longueur des scripts et la vitesse de chaque voix ; elles seront ajustées sur les vraies voix.</div></footer>
+<footer class="band"><div class="wrap">Les aperçus sont animés en direct dans la page. Les durées sont estimées d’après la longueur des scripts et la vitesse de chaque voix ; elles seront ajustées sur les vraies voix.</div></footer>
 
 <script>
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/ ([?!:»])/g,'&nbsp;$1').replace(/« /g,'«&nbsp;');
-const fmt=s=>esc(s).replace(/\*(.+?)\*/g,'<b class="k">$1</b>').replace(/=(.+?)=/g,'<b class="mkr">$1</b>').replace(/_(.+?)_/g,'<b class="gn">$1</b>');
-const plain=s=>String(s).replace(/[*_=~]/g,'');
+const fmt=s=>esc(s).replace(/\*(.+?)\*/g,'<b class="k">$1</b>').replace(/=(.+?)=/g,'<b class="mkr">$1</b>').replace(/_(.+?)_/g,'<b class="gn">$1</b>').replace(/[\[\]{}]/g,'');
+const plain=s=>String(s).replace(/[*_=~\[\]{}]/g,'');
 const wc=s=>s.split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
 const h=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 const ft=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
@@ -670,7 +804,7 @@ const NOTE={
  avatars:"Avatars ronds des profils qui apparaissent autour du texte et flottent doucement.",
  audience:"Ligne verticale qui se trace ; chaque carte arrive sur son point avec son pictogramme.",
  contact:"Contact : pilules avec icône téléphone, les numéros s’écrivent chiffre par chiffre, puis les pastilles date, format et prix.",
- logo:"Signature : WEALTHY monte lettre par lettre, STUDIO se resserre, ligne jaune, nom de la formation et date.",
+ logo:"Signature sur fond nuit : un horizon lumineux se lève, WEALTHY monte lettre par lettre, STUDIO se resserre, ligne jaune, nom de la formation et date, puis « Wealthy Studio » se tape dans une barre de recherche.",
  title:"Titre de l’affiche recomposé ligne par ligne, « CLAUDE » pulse en jaune, « 3 jours » s’écrit à la main, puis les pastilles du format.",
  ticket:"Tickets de l’affiche (jaune « PASS », vert « 3 MOIS ») qui entrent en glissant.",
  portrait:"Photo du formateur révélée par un cercle, nom en bandeau vert, « Formateur » écrit à la main.",
@@ -688,6 +822,12 @@ const NOTE={
  bar:"Barre de l’année qui se remplit jusqu’à 96 %, puis le dernier segment s’allume en jaune et pulse.",
  drain:"Le salaire en jauge verte qui se vide à chaque dépense qui s’envole, jusqu’au rouge.",
  steps:"Étapes empilées, reliées par des flèches qui se dessinent ; chacune apparaît sur le mot prononcé.",
+ prompt:"Barre de recherche en verre sur fond nuit : la question se tape lettre par lettre avec un flou de mouvement, le bouton lumineux pulse, une ligne de lumière s’étire, puis la réponse arrive mot à mot.",
+ tabs:"Interface à onglets sur fond nuit : la pastille glisse d’un onglet à l’autre et chaque carte (produit, promo, avis) entre en douceur avec sa propre animation. Sous-titre karaoké en haut.",
+ ring:"Chrono circulaire : l’anneau lumineux se remplit pendant que les secondes défilent, passe au rouge à 3 s et l’image tremble.",
+ term:"Terminal Claude sur fond nuit : la demande se tape, trois étapes se cochent en vert, puis les pistes de montage (texte, courbes, musique, voix) se remplissent sous la tête de lecture. Sous-titre karaoké en haut.",
+ tracks:"Aperçu jaune « dans votre style » qui s’écrit ligne par ligne, puis pistes de montage (vidéo, texte, courbes, beats, sous-titres) et tête de lecture verte. Sous-titre karaoké en haut.",
+ curve:"Graphique d’animation : la ligne droite rouge (linéaire) est remplacée par la courbe verte (fluide) ; en dessous, le carré « Amateur » avance de façon mécanique, le carré « Pro » glisse en douceur. Sous-titre karaoké en haut.",
  frame_before:"Cadre « vidéo » terne : image plate, texte basique, puis la vidéo est balayée vers le haut : « Zappée en 2 s ».",
  frame_after:"Même cadre en couleur : zooms rythmés, titre qui claque, sticker « −20 % », sous-titres, volet de transition ; les étiquettes des techniques apparaissent autour."
 };
@@ -705,18 +845,18 @@ const V=[
  sol:"La formation leur apprend à faire eux-mêmes des vidéos qui arrêtent le pouce et font venir les clients, sans attendre ni payer un monteur à chaque promo.",
  obj:"Ouvrir la campagne avec le public le plus large, les vendeurs, sur un problème qu’ils vivent tous les jours, surtout pendant les fêtes.",
  why:"Le commerçant se reconnaît dès la première phrase. La formation devient un outil pour vendre plus, pas une dépense.",
- music:"Afro-pop entraînant, « pop » sur chaque carte produit, « whoosh » sur le cercle bleu.",
- check:"Matériel : je dis « la faire vous-même » sans préciser l’outil. Dis-moi si un ordinateur est nécessaire.",
+ music:"Afro-pop entraînant, « pop » sur chaque carte produit, « clic » à chaque onglet, « whoosh » sur le cercle bleu.",
+ check:"Matériel : je dis « la faire vous-même » sans préciser l’outil. Dis-moi si un ordinateur est nécessaire. Les onglets montrent un exemple (pagne, promo −20 %, avis) : si un commerçant te prête un vrai produit, on le met à la place.",
  scenes:[
  {t:'say',bg:'w',kick:"Commerçants",txt:"Vos produits sont *bons*.\nAlors pourquoi ils ne *partent* pas ?",vo:"Vos produits sont bons. Alors pourquoi est-ce qu’ils ne partent pas ?"},
  {t:'products',bg:'w',head:"Vous avez de *bons produits*.",items:PROD,vo:"Des pagnes, des jus, du karité, des sacs… De la qualité, à bon prix."},
- {t:'feed',bg:'w',head:"Mais vos clients, eux, *scrollent*.",vo:"Mais vos clients, eux, passent leurs soirées à faire défiler des vidéos."},
+ {t:'feed',bg:'w',tr:'whip',head:"Mais vos clients, eux, *scrollent*.",vo:"Mais vos clients, eux, passent leurs soirées à faire défiler des vidéos."},
  {t:'say',bg:'b',txt:"Un produit qu’on ne *voit* pas…\n=ne se vend pas.=",vo:"Et un produit qu’on ne voit pas… ne se vend pas."},
- {t:'icards',bg:'w',head:"Une vidéo bien faite…",items:[{i:'eye',l:"Arrête",b:"le pouce"},{i:'chat',l:"Fait parler de",b:"votre boutique"},{i:'cart',l:"Fait venir",b:"les clients"}],vo:"Une vidéo bien montée arrête le pouce, fait parler de votre boutique et fait venir les clients."},
+ {t:'tabs',bg:'d',head:"Une vidéo montre {tout}.",items:[{l:'Produit',k:'prod'},{l:'Promo',k:'promo'},{l:'Avis',k:'avis'}],vo:"Une vidéo bien montée montre votre produit, votre promo et l’avis de vos clients. Elle arrête le pouce et fait venir les clients."},
  {t:'strike',bg:'w',items:["Attendre un monteur","Payer à chaque promo"],final:"La faire *vous-même*",vo:"Pas besoin d’attendre un monteur, ni de payer à chaque promo : cette vidéo, vous pouvez la faire vous-même."},
  {t:'title',bg:'b',vo:"C’est ce que vous apprendrez en trois jours à la School of Video Editing et Motion Design avec Claude."},
  {t:'contact',bg:'w',head:"Réservez votre *place*",vo:"Le vingt décembre, en ligne ou en présentiel. Réservez votre place : les numéros sont à l’écran."},
- {t:'logo',bg:'b',nowm:true}]},
+ {t:'logo',bg:'d',nowm:true}]},
 
 {voice:'puck',title:"Décembre, la saison des vidéos",cible:"Jeunes, freelances, toute personne qui cherche un revenu en fin d’année",
  hook:"« En décembre, tout le monde a besoin d’une vidéo. »",
@@ -730,11 +870,11 @@ const V=[
  {t:'pills',bg:'w',head:"La saison des *vidéos*",items:["Les mariages","Les baptêmes","Les promos de Noël","Les vœux 2027","Les bilans d’entreprise"],vo:"Les mariages. Les baptêmes. Les promos de Noël. Les vœux de bonne année. Les bilans des entreprises."},
  {t:'say',bg:'b',txt:"Alors… *qui* va faire\ntoutes ces vidéos ?",vo:"Alors… qui va faire toutes ces vidéos ?"},
  {t:'phone',bg:'w',head:"Pendant ce temps…",notes:[{f:"Boutique Awa",m:"Vous pouvez me faire une vidéo promo pour Noël ?"},{f:"Mariage S. & M.",m:"Le montage du mariage, c’est combien ?"},{f:"Resto Le Baobab",m:"On veut une pub pour le 31 !"}],vo:"En ce moment, ceux qui savent monter une vidéo reçoivent ce genre de messages."},
- {t:'split',bg:'w',l:{h:"Ceux qui *cherchent*",i:["un revenu","une idée"]},r:{h:"Ceux qu’on *cherche*",i:["monteurs","motion designers"]},vo:"Il y a ceux qui cherchent une opportunité… et ceux qu’on cherche."},
+ {t:'split',bg:'w',tr:'whip',l:{h:"Ceux qui *cherchent*",i:["un revenu","une idée"]},r:{h:"Ceux qu’on *cherche*",i:["monteurs","motion designers"]},vo:"Il y a ceux qui cherchent une opportunité… et ceux qu’on cherche."},
  {t:'say',bg:'w',txt:"Et si, cette fois,\nc’était =vous= ?",vo:"Et si, cette fois, la personne qu’on cherche… c’était vous ?"},
  {t:'title',bg:'b',vo:"En trois jours, la School of Video Editing et Motion Design avec Claude vous donne la compétence que tout le monde cherche en ce moment."},
  {t:'contact',bg:'w',head:"Début le *20 décembre*",vo:"Début le vingt décembre, en ligne ou en présentiel. Appelez maintenant."},
- {t:'logo',bg:'b',nowm:true}]},
+ {t:'logo',bg:'d',nowm:true}]},
 
 {voice:'charon',title:"Votre bilan 2026",cible:"Tout le monde, le soir, au moment de faire le point sur l’année",
  hook:"« Dans 14 jours, 2026 sera terminée. »",
@@ -746,14 +886,14 @@ const V=[
  check:"« 14 jours » est juste pour le 17 décembre ; si la vidéo sort plus tard, on ajuste le chiffre.",
  scenes:[
  {t:'big',bg:'w',pre:"Il reste",from:365,to:14,sub:"jours en *2026*",vo:"Dans quatorze jours, 2026 sera terminée.",n:"Compteur qui défile de 365 à 14 et s’arrête net, avec un impact sourd."},
- {t:'say',bg:'w',txt:"Qu’est-ce que vous avez *vraiment* appris cette année ?",vo:"Question honnête : qu’est-ce que vous avez vraiment appris, cette année ?"},
+ {t:'prompt',bg:'d',kick:"Question honnête",q:"Qu’est-ce que j’ai vraiment appris en 2026 ?",vo:"Question honnête : qu’est-ce que vous avez vraiment appris, cette année ?"},
  {t:'strike',bg:'w',items:["Regardé","Liké","Partagé"],final:"*Appris* ?",vo:"Pas regardé. Pas liké. Appris. Une compétence que vous pouvez utiliser demain matin."},
  {t:'bar',bg:'b',yr:"2026",pct:96,left:"351 jours déjà passés",right:"Les derniers, *c’est vous qui décidez*",vo:"Vous ne pouvez pas changer les mois passés. Mais vous pouvez décider de la façon dont l’année se termine."},
  {t:'audience',bg:'w',head:"La vidéo, c’est…",items:[{i:'phone',l:"Ce que tout le monde",b:"regarde"},{i:'brief',l:"Ce que les entreprises",b:"demandent"},{i:'money',l:"Une compétence qui",b:"se vend"}],vo:"Et s’il y a une compétence à apprendre maintenant, c’est la vidéo : tout le monde en regarde, les entreprises en demandent."},
  {t:'title',bg:'b',vo:"Le vingt décembre, offrez-vous trois jours pour apprendre le montage vidéo et le motion design, avec Claude."},
  {t:'say',bg:'w',txt:"Commencez *2027* avec une compétence\n=entre les mains.=",vo:"Et commencez 2027 avec quelque chose entre les mains."},
  {t:'contact',bg:'w',head:"Terminez 2026 en *beauté*",vo:"Les numéros sont à l’écran."},
- {t:'logo',bg:'b',nowm:true}]},
+ {t:'logo',bg:'d',nowm:true}]},
 
 /* ---------- Vendredi 18 ---------- */
 {voice:'puck',title:"Votre diplôme ne dit pas ce que vous savez faire",cible:"Étudiants, jeunes diplômés, jeunes en recherche d’emploi",
@@ -766,14 +906,14 @@ const V=[
  check:"« Vos premières réalisations » : confirmer que les participants produisent leurs propres vidéos pendant les 3 jours. Le carrousel montre des exemples génériques.",
  scenes:[
  {t:'say',bg:'w',kick:"Étudiants",txt:"Votre diplôme dit ce que vous avez *étudié*.\nPas ce que vous savez =faire.=",vo:"Votre diplôme dit ce que vous avez étudié. Pas ce que vous savez faire."},
- {t:'pills',bg:'w',head:"Sur le marché du travail…",items:["Des centaines de CV","Les mêmes diplômes","Les mêmes phrases"],vo:"Sur le marché, des centaines de CV se ressemblent : mêmes diplômes, mêmes phrases."},
+ {t:'pills',bg:'w',tr:'whip',head:"Sur le marché du travail…",items:["Des centaines de CV","Les mêmes diplômes","Les mêmes phrases"],vo:"Sur le marché, des centaines de CV se ressemblent : mêmes diplômes, mêmes phrases."},
  {t:'say',bg:'b',txt:"Ce qui fait la différence ?\nCe que vous pouvez =montrer.=",vo:"Ce qui fait la différence, c’est ce que vous pouvez montrer."},
  {t:'avatars',bg:'w',txt:"Tout le monde a besoin de *vidéos*.",items:[['Entreprises','#f39c34'],['ONG','#45b52a'],['Boutiques','#e3342f'],['Artistes','#7a4fe0'],['Églises','#1c7fd1'],['Écoles','#e5508a']],vo:"Et aujourd’hui, les entreprises, les ONG, les boutiques, les artistes… tous ont besoin de vidéos."},
  {t:'coverflow',bg:'b',head:"Ce que vous saurez *créer*",items:CF,vo:"Savoir monter une vidéo et animer un texte, c’est une compétence que vous pouvez montrer, proposer et vendre, même pendant vos études."},
  {t:'title',bg:'b',vo:"À la School of Video Editing et Motion Design avec Claude, en trois jours, vous repartez avec vos premières réalisations."},
  {t:'ticket',bg:'w',head:"Le pass",vo:"Cinquante-cinq mille francs CFA, avec trois mois d’accompagnement."},
  {t:'contact',bg:'w',head:"Montrez ce que vous savez *faire*",vo:"Le vingt décembre, en ligne ou en présentiel. Les numéros sont à l’écran."},
- {t:'logo',bg:'b',nowm:true}]},
+ {t:'logo',bg:'d',nowm:true}]},
 
 {voice:'kore',title:"Vous attendez quelqu’un pour chaque vidéo ?",cible:"Entrepreneurs, PME, porteurs de projet",
  hook:"« Chaque fois que votre entreprise a besoin d’une vidéo, vous attendez quelqu’un ? »",
@@ -785,14 +925,14 @@ const V=[
  check:"Le lieu exact de Wealthy Universe (ville, quartier) pour la scène présentiel.",
  scenes:[
  {t:'say',bg:'w',kick:"Entrepreneurs",txt:"Chaque fois qu’il vous faut une vidéo…\nvous *attendez* quelqu’un ?",vo:"Chaque fois que votre entreprise a besoin d’une vidéo, vous attendez quelqu’un ?"},
- {t:'icards',bg:'w',head:"Le vrai *coût*",items:[{i:'clock',l:"Des jours",b:"d’attente"},{i:'money',l:"Un budget",b:"à chaque fois"},{i:'chat',l:"Un message qui",b:"n’est pas le vôtre"}],vo:"Des jours d’attente. Un budget à chaque fois. Et au final, une vidéo qui ne dit pas vraiment ce que vous vouliez."},
+ {t:'icards',bg:'w',tr:'whip',head:"Le vrai *coût*",items:[{i:'clock',l:"Des jours",b:"d’attente"},{i:'money',l:"Un budget",b:"à chaque fois"},{i:'chat',l:"Un message qui",b:"n’est pas le vôtre"}],vo:"Des jours d’attente. Un budget à chaque fois. Et au final, une vidéo qui ne dit pas vraiment ce que vous vouliez."},
  {t:'say',bg:'b',txt:"Pendant ce temps,\nvos concurrents =publient.=",vo:"Pendant ce temps, vos concurrents publient."},
  {t:'say',bg:'w',txt:"Personne ne connaît votre entreprise\n*mieux que vous*.",vo:"Pourtant, personne ne connaît votre entreprise mieux que vous et votre équipe."},
  {t:'pills',bg:'w',head:"Avec la vidéo, vous pouvez…",items:["Présenter vos services","Lancer un produit","Rassurer vos clients","Convaincre des partenaires"],vo:"Présenter vos services, lancer un produit, rassurer vos clients, convaincre des partenaires : avec la vidéo, vous avancez à votre rythme."},
  {t:'title',bg:'b',vo:"La School of Video Editing et Motion Design avec Claude vous forme, vous ou un membre de votre équipe, en trois jours."},
  {t:'split',bg:'w',l:{h:"En *présentiel*",i:["Wealthy Universe"]},r:{h:"En *ligne*",i:["Depuis votre bureau"]},vo:"En présentiel à Wealthy Universe, ou en ligne depuis votre bureau."},
  {t:'contact',bg:'w',head:"Arrêtez d’*attendre*",vo:"Le vingt décembre. Appelez maintenant : les numéros sont à l’écran."},
- {t:'logo',bg:'b',nowm:true}]},
+ {t:'logo',bg:'d',nowm:true}]},
 
 {voice:'charon',title:"Pourquoi les marques paient des motion designers",cible:"Curieux, créatifs, freelances, communicants",
  hook:"« Pourquoi les grandes marques paient-elles des motion designers ? »",
@@ -800,18 +940,18 @@ const V=[
  sol:"Ce métier très demandé s’apprend : la formation l’enseigne en trois jours, avec un formateur dont c’est le quotidien et Claude pour aller plus vite.",
  obj:"Faire comprendre la valeur du motion design et de la communication vidéo, puis donner un visage à la formation.",
  why:"Le spectateur découvre un métier valorisé, comprend pourquoi il paie, et voit qui va le lui apprendre.",
- music:"Électro cinématique, montée sur le mur de vidéos, respiration sur le portrait.",
+ music:"Électro cinématique, montée sur le mur de vidéos, « swoosh » doux quand la courbe verte se trace, respiration sur le portrait.",
  check:"Le mur montre des exemples génériques ; avec tes vraies réalisations, la scène devient une preuve. Une réalisation réelle du formateur renforcerait la scène portrait.",
  scenes:[
- {t:'say',bg:'w',txt:"Pourquoi les grandes marques *paient*\ndes motion designers ?",vo:"Pourquoi les grandes marques paient-elles des motion designers ?"},
+ {t:'say',bg:'w',txt:"Pourquoi les grandes marques *paient*\ndes [motion designers] ?",vo:"Pourquoi les grandes marques paient-elles des motion designers ?"},
  {t:'say',bg:'w',txt:"Parce qu’on a quelques =secondes=\npour capter l’attention.",vo:"Parce qu’aujourd’hui, on n’a que quelques secondes pour capter l’attention."},
  {t:'icards',bg:'w',head:"Le mouvement…",items:[{i:'eye',l:"Attire",b:"le regard"},{i:'bulb',l:"Explique en",b:"quelques secondes"},{i:'heart',l:"Rend une marque",b:"mémorable"}],vo:"Le mouvement attire le regard. Il explique en quelques secondes ce qu’un long texte n’explique pas. Et il rend une marque mémorable."},
  {t:'wall',bg:'b',head:"Le motion design\nest *partout*.",vo:"Publicités, logos animés, réseaux sociaux, présentations : le motion design est partout."},
- {t:'say',bg:'b',txt:"Derrière chaque vidéo qui vous arrête,\nquelqu’un qui sait =animer.=",vo:"Derrière chaque vidéo qui vous arrête, il y a quelqu’un qui sait animer."},
+ {t:'curve',bg:'d',hfs:5.8,head:"Derrière chaque vidéo\nqui vous arrête, quelqu’un\na ajusté la [courbe]\nde chaque *mouvement*.",vo:"Derrière chaque vidéo qui vous arrête, quelqu’un a ajusté la courbe de chaque mouvement."},
  {t:'title',bg:'b',vo:"Ce métier s’apprend. En trois jours, à la School of Video Editing et Motion Design avec Claude."},
  {t:'portrait',bg:'b',name:"Grisoun Bachirou Nombre",role:"Wealthy Studio",vo:"Avec votre formateur, Grisoun Bachirou Nombre, de Wealthy Studio."},
  {t:'contact',bg:'w',head:"Apprenez à *animer*",vo:"Le vingt décembre, en ligne ou en présentiel. Les numéros sont à l’écran."},
- {t:'logo',bg:'b',nowm:true}]},
+ {t:'logo',bg:'d',nowm:true}]},
 
 /* ---------- Samedi 19 ---------- */
 {voice:'charon',title:"On n’achète pas un produit, on achète une histoire",cible:"Tous ceux qui vendent ou communiquent : commerçants, marques, associations",
@@ -823,30 +963,30 @@ const V=[
  music:"Piano et cordes, son plat sur « Avant », le drop arrive sur « Après ».",
  scenes:[
  {t:'say',bg:'w',txt:"Les gens n’achètent pas un *produit*.\nIls achètent une =histoire.=",vo:"Les gens n’achètent pas un produit. Ils achètent une histoire."},
- {t:'steps',bg:'w',items:["Un *problème*","Une *solution*","Une *transformation*"],vo:"Une bonne histoire, c’est simple : un problème, une solution, une transformation."},
+ {t:'steps',bg:'w',tr:'whip',items:["Un *problème*","Une *solution*","Une *transformation*"],vo:"Une bonne histoire, c’est simple : un problème, une solution, une transformation."},
  {t:'frame',bg:'w',mode:'before',vo:"Une photo avec un prix, on la regarde une seconde."},
  {t:'frame',bg:'w',mode:'after',vo:"Une vidéo qui raconte, avec le bon rythme, les bons mots et la bonne musique, on la regarde jusqu’au bout."},
  {t:'say',bg:'b',txt:"Le montage, c’est l’art de *raconter*.\nEt ça s’=apprend.=",vo:"Le montage, c’est l’art de raconter. Et ça s’apprend."},
  {t:'title',bg:'b',vo:"En trois jours, la School of Video Editing et Motion Design avec Claude vous apprend à raconter vos histoires en vidéo."},
  {t:'contact',bg:'w',head:"Racontez votre *histoire*",vo:"Le vingt décembre, en ligne ou en présentiel. Les numéros sont à l’écran."},
- {t:'logo',bg:'b',nowm:true}]},
+ {t:'logo',bg:'d',nowm:true}]},
 
 {voice:'puck',title:"L’IA ne va pas vous remplacer",cible:"Travailleurs, créatifs et curieux inquiets de l’intelligence artificielle",
- hook:"« L’IA ne va pas vous remplacer. Quelqu’un qui sait l’utiliser, oui. »",
+ hook:"« L’IA va-t-elle me remplacer ? » Non… mais quelqu’un qui sait l’utiliser, oui.",
  pb:"Beaucoup ont peur que l’IA prenne leur place. En réalité, ceux qui savent l’utiliser vont plus vite que les autres.",
  sol:"La formation est la seule de la campagne « avec Claude » : on y apprend à faire de l’IA un assistant pour les idées, les scripts et les animations, en gardant la créativité.",
  obj:"Transformer la peur de l’IA en urgence d’apprendre, et mettre en avant ce qui rend la formation unique.",
  why:"Un sujet qui fait réagir (commentaires, partages) et qui place la formation sur un terrain où peu d’autres sont présents.",
- music:"Électro sombre et glitchs sonores au début, puis montée positive sur la fenêtre Claude.",
+ music:"Électro sombre et glitchs sonores au début, bruit de clavier sur la question, puis montée positive sur le terminal Claude.",
  scenes:[
- {t:'say',bg:'w',kick:"Intelligence artificielle",txt:"L’IA ne va pas vous *remplacer*.",vo:"L’intelligence artificielle ne va pas vous remplacer."},
+ {t:'prompt',bg:'d',kick:"Intelligence artificielle",q:"L’IA va-t-elle me remplacer ?",txt:"Non. Elle ne va pas\nvous *remplacer*.",vo:"L’IA va-t-elle me remplacer ? Non. Elle ne va pas vous remplacer.",min:5},
  {t:'glitch',bg:'b',lines:["Quelqu’un qui","sait l’utiliser,","*oui*."],vo:"Mais quelqu’un qui sait l’utiliser… oui."},
  {t:'split',bg:'w',vs:"VS",l:{h:"Avec l’IA",i:["Idées","Scripts","Animations"]},r:{h:"Sans l’IA",i:["En attente…"]},vo:"Aujourd’hui, un monteur qui maîtrise l’IA trouve ses idées, écrit ses scripts et anime ses titres beaucoup plus vite."},
- {t:'claude',bg:'w',prompt:"Anime le titre MOTION DESIGN : rebond, jaune et blanc, style affiche.",out:[["MOTION",""],["DESIGN","k"]],vo:"Vous décrivez ce que vous voulez. Claude propose. Vous choisissez, et vous réalisez."},
+ {t:'term',bg:'d',head:"Vous [décrivez]. Claude *propose*.\nVous choisissez, et vous =réalisez.=",prompt:"Anime le titre MOTION DESIGN, style affiche",lines:[['Idées','3 accroches'],['Script','45 secondes'],['Animation','rebond + flou']],rows:[{l:'texte',k:'wd',c:[[2,24,'Accroche'],[30,32,'MOTION DESIGN'],[66,15,'Titre'],[84,15,'CTA']]},{l:'courbes',k:'cv',c:[[2,24],[30,32],[66,15],[84,15]]},{l:'musique',k:'wave',beats:[12,32,52,72,92]},{l:'voix',k:'ss',c:[[0,28],[32,30],[66,32]]}],vo:"Vous décrivez ce que vous voulez. Claude propose. Vous choisissez, et vous réalisez.",min:6.4},
  {t:'say',bg:'w',txt:"La différence ? Pas le talent.\nLa =décision= d’apprendre.",vo:"La différence entre les deux ? Ce n’est pas le talent. C’est la décision d’apprendre."},
  {t:'title',bg:'b',vo:"À la School of Video Editing et Motion Design avec Claude, l’IA devient votre assistant. Et vous gardez la créativité."},
  {t:'contact',bg:'w',head:"Prenez de l’*avance*",vo:"Trois jours, à partir du vingt décembre. En ligne ou en présentiel. Les numéros sont à l’écran."},
- {t:'logo',bg:'b',nowm:true}]},
+ {t:'logo',bg:'d',nowm:true}]},
 
 {voice:'kore',title:"Votre salaire tombe une fois par mois",cible:"Salariés, fonctionnaires, toute personne qui veut un revenu en plus",
  hook:"« Votre salaire tombe une fois par mois. Vos dépenses, tous les jours. »",
@@ -858,14 +998,14 @@ const V=[
  check:"Si les places en présentiel sont limitées, on l’ajoute au récapitulatif : c’est l’argument le plus fort de la veille.",
  scenes:[
  {t:'say',bg:'w',kick:"Salariés",txt:"Votre salaire tombe *une fois* par mois.\nVos dépenses, =tous les jours.=",vo:"Votre salaire tombe une fois par mois. Vos dépenses, elles, tombent tous les jours."},
- {t:'drain',bg:'w',lab:"Salaire",items:["Loyer","Transport","Fêtes"],end:"Et janvier arrive *toujours trop vite*.",vo:"Le loyer, le transport, les fêtes… et janvier arrive toujours trop vite."},
+ {t:'drain',bg:'w',tr:'whip',lab:"Salaire",items:["Loyer","Transport","Fêtes"],end:"Et janvier arrive *toujours trop vite*.",vo:"Le loyer, le transport, les fêtes… et janvier arrive toujours trop vite."},
  {t:'say',bg:'b',txt:"Et si vous aviez une *deuxième* compétence ?",vo:"Et si vous aviez une deuxième compétence, à exercer le soir ou le week-end ?"},
  {t:'icards',bg:'w',head:"Le montage vidéo, ça se fait…",items:[{i:'laptop',l:"Depuis",b:"chez vous"},{i:'clock',l:"Le soir ou",b:"le week-end"},{i:'people',l:"Pour des clients",b:"toute l’année"}],vo:"Le montage se fait depuis chez vous, le soir ou le week-end, pour des clients toute l’année."},
  {t:'title',bg:'b',vo:"C’est ce que vous apprendrez à la School of Video Editing et Motion Design avec Claude."},
  {t:'clock',bg:'b',head:"Demain, à cette heure-ci…",time:"20:00",sub:"Dimanche 20 décembre",vo:"Demain, à cette heure-ci, d’autres auront terminé leur premier jour de formation."},
  {t:'check',bg:'w',items:["3 jours de montage et motion design avec Claude","En ligne ou en présentiel","3 mois d’accompagnement","Pass : 55 000 FCFA","Début : demain, 20 décembre"],vo:"Trois jours de montage vidéo et de motion design avec Claude. En ligne ou en présentiel. Trois mois d’accompagnement. Cinquante-cinq mille francs CFA."},
  {t:'contact',bg:'w',head:"Dernière *soirée*",vo:"C’est votre dernière soirée pour décider. Appelez maintenant."},
- {t:'logo',bg:'b',nowm:true}]},
+ {t:'logo',bg:'d',nowm:true}]},
 
 /* ---------- Dimanche 20 ---------- */
 {voice:'kore',title:"Vous avez 3 secondes. Après, on scrolle.",cible:"Créateurs de contenu, influenceurs, community managers",
@@ -874,18 +1014,18 @@ const V=[
  sol:"Tout ça ne s’improvise pas, ça s’apprend : montage, motion design, et Claude pour trouver idées et accroches plus vite. Et ça commence aujourd’hui.",
  obj:"Parler aux créateurs dans leur langage (rétention, accroche), et lancer le dernier appel du matin.",
  why:"Les créateurs sentent déjà le problème dans leurs statistiques. La formation leur donne les outils, le jour même.",
- music:"Trap rapide, coupure de son nette sur « 3 secondes », reprise sur « Ça s’apprend ».",
+ music:"Trap rapide, tic-tac sur le chrono, coupure de son nette à « 3 secondes », reprise sur « Ça s’apprend ».",
  check:"Confirmer qu’on peut encore s’inscrire le matin du 20.",
  scenes:[
- {t:'big',bg:'w',kick:"Créateurs de contenu",pre:"Vous avez",txt:"3 s",sub:"Après, on *scrolle*.",vo:"Vous avez trois secondes. Après, on scrolle."},
+ {t:'ring',bg:'d',kick:"Créateurs de contenu",pre:"Vous avez",sub:"Après, on *scrolle*.",vo:"Vous avez trois secondes. Après, on scrolle.",min:3.6},
  {t:'feed',bg:'w',head:"Une bonne idée, mal montée…",fx:"Zappée",vo:"Une bonne idée, mal montée, se fait zapper avant même d’être comprise."},
- {t:'pills',bg:'w',head:"Ce qui retient les gens :",items:["Une accroche qui frappe","Un rythme qui ne lâche pas","Des textes qui bougent","Des sous-titres"],vo:"Ce qui retient les gens : une accroche qui frappe, un rythme qui ne lâche pas, des textes qui bougent, des sous-titres."},
+ {t:'pills',bg:'w',tr:'whip',head:"Ce qui retient les gens :",items:["Une accroche qui frappe","Un rythme qui ne lâche pas","Des textes qui bougent","Des sous-titres"],vo:"Ce qui retient les gens : une accroche qui frappe, un rythme qui ne lâche pas, des textes qui bougent, des sous-titres."},
  {t:'say',bg:'b',txt:"Ça ne s’improvise *pas*.\nÇa s’=apprend.=",fs:9,vo:"Tout ça ne s’improvise pas. Ça s’apprend."},
- {t:'editor',bg:'w',sub:"Vous *maîtrisez*.",vo:"Le montage, le motion design, et Claude pour trouver vos idées et vos accroches plus vite."},
+ {t:'tracks',bg:'d',hfs:5.4,head:"Le montage, le motion design,\net [Claude] pour trouver\nvos idées plus *vite*.",lines:["dans","votre","style"],sub:"Vous *maîtrisez*.",rows:[{l:'vidéo',k:'cl',c:[[0,30],[32,22],[56,44]]},{l:'texte',k:'wd',c:[[2,22,'Accroche'],[30,22,'Titre'],[60,26,'Promo']]},{l:'courbes',k:'cv',c:[[2,22],[30,22],[60,26]]},{l:'beats',k:'wave',beats:[8,24,40,56,72,88]},{l:'sous-titres',k:'ss',c:[[0,14],[16,12],[30,16],[48,12],[62,18],[82,16]]}],vo:"Le montage, le motion design, et Claude pour trouver vos idées plus vite."},
  {t:'title',bg:'b',vo:"La School of Video Editing et Motion Design avec Claude, c’est trois jours d’immersion."},
  {t:'say',bg:'w',txt:"Et ça commence =aujourd’hui.=",sub:"Dimanche 20 décembre",vo:"Et ça commence aujourd’hui."},
  {t:'contact',bg:'w',head:"Un appel *suffit*",vo:"En ligne ou en présentiel. Un appel suffit : les numéros sont à l’écran."},
- {t:'logo',bg:'b',nowm:true}]},
+ {t:'logo',bg:'d',nowm:true}]},
 
 {voice:'duo',title:"Les 3 excuses",cible:"Les hésitants, tous profils",
  hook:"« Je ne suis pas créative. » Vraiment ?",
@@ -897,12 +1037,12 @@ const V=[
  check:"Confirmer que les débutants complets sont acceptés (« on part des bases ») et qu’on peut encore s’inscrire le jour même.",
  scenes:[
  {t:'chat',bg:'w',head:"Excuse n° 1",q:"C’est pas pour moi… je ne suis pas créative.",a:"La créativité, ça se travaille. Avec Claude : tu demandes, Claude propose, tu choisis.",vo:"Awa: Le montage, le motion design… c’est pas pour moi. Je ne suis pas créative.\nSalif: La créativité, ça se travaille. Et avec Claude, tu n’es jamais à court d’idées : tu demandes, Claude propose, toi, tu choisis."},
- {t:'chat',bg:'w',head:"Excuse n° 2",q:"Je n’ai pas le temps.",a:"C’est trois jours. En ligne ou en présentiel : tu peux suivre depuis chez toi.",vo:"Awa: D’accord… mais je n’ai pas le temps.\nSalif: C’est trois jours. En ligne ou en présentiel : tu peux suivre depuis chez toi."},
- {t:'chat',bg:'w',head:"Excuse n° 3",q:"Je ne connais rien en informatique…",a:"On part des bases. Et pendant 3 mois, on t’accompagne.",vo:"Awa: Mais je ne connais rien en informatique…\nSalif: On part des bases. Et pendant trois mois, on t’accompagne. Tu ne restes jamais bloquée."},
- {t:'chat',bg:'w',head:"Plus d’excuses",q:"Bon… ça commence quand ?",a:"Aujourd’hui ! Il est encore temps d’appeler.",stamp:false,vo:"Awa: Bon… ça commence quand ?\nSalif: Aujourd’hui ! Il est encore temps : les numéros sont à l’écran."},
+ {t:'chat',bg:'w',tr:'whip',head:"Excuse n° 2",q:"Je n’ai pas le temps.",a:"C’est trois jours. En ligne ou en présentiel : tu peux suivre depuis chez toi.",vo:"Awa: D’accord… mais je n’ai pas le temps.\nSalif: C’est trois jours. En ligne ou en présentiel : tu peux suivre depuis chez toi."},
+ {t:'chat',bg:'w',tr:'whip',head:"Excuse n° 3",q:"Je ne connais rien en informatique…",a:"On part des bases. Et pendant 3 mois, on t’accompagne.",vo:"Awa: Mais je ne connais rien en informatique…\nSalif: On part des bases. Et pendant trois mois, on t’accompagne. Tu ne restes jamais bloquée."},
+ {t:'chat',bg:'w',tr:'whip',head:"Plus d’excuses",q:"Bon… ça commence quand ?",a:"Aujourd’hui ! Il est encore temps d’appeler.",stamp:false,vo:"Awa: Bon… ça commence quand ?\nSalif: Aujourd’hui ! Il est encore temps : les numéros sont à l’écran."},
  {t:'title',bg:'b',vo:"",n:"Titre de l’affiche, musique seule."},
  {t:'contact',bg:'w',head:"Plus d’*excuses*",vo:"",min:4.4},
- {t:'logo',bg:'b',nowm:true}]},
+ {t:'logo',bg:'d',nowm:true}]},
 
 {voice:'charon',title:"Vous faites un travail immense. Qui le voit ?",cible:"ONG, associations, églises, projets communautaires, institutions",
  hook:"« Vous faites un travail immense sur le terrain. Mais qui le voit ? »",
@@ -914,18 +1054,18 @@ const V=[
  check:"Publiée le 20 au soir : confirmer qu’on peut rejoindre la suite en ligne après le jour 1. Sinon, la fin devient « Réservez la prochaine session ».",
  scenes:[
  {t:'pills',bg:'w',head:"Vous êtes…",items:["Une ONG","Une association","Une église","Un projet communautaire"],vo:"Vous êtes une ONG, une association, une église, ou un projet communautaire ?"},
- {t:'say',bg:'w',txt:"Vous faites un travail *immense*.\nMais qui le =voit= ?",vo:"Vous faites un travail immense sur le terrain. Mais qui le voit vraiment ?"},
- {t:'icards',bg:'w',head:"Une vidéo, pour…",items:[{i:'chat',l:"Convaincre des",b:"partenaires"},{i:'people',l:"Mobiliser",b:"vos membres"},{i:'chart',l:"Montrer",b:"vos résultats"}],vo:"Pour convaincre des partenaires, mobiliser vos membres et montrer vos résultats, une vidéo vaut mieux qu’un long rapport."},
+ {t:'say',bg:'w',tr:'whip',txt:"Vous faites un travail *immense*.\nMais qui le =voit= ?",vo:"Vous faites un travail immense sur le terrain. Mais qui le voit vraiment ?"},
+ {t:'icards',bg:'w',tr:'whip',head:"Une vidéo, pour…",items:[{i:'chat',l:"Convaincre des",b:"partenaires"},{i:'people',l:"Mobiliser",b:"vos membres"},{i:'chart',l:"Montrer",b:"vos résultats"}],vo:"Pour convaincre des partenaires, mobiliser vos membres et montrer vos résultats, une vidéo vaut mieux qu’un long rapport."},
  {t:'globe',bg:'b',head:"En ligne, *où que vous soyez*",pins:[['Ouagadougou',56,36],['Bobo-Dioulasso',30,50],['Koudougou',62,60],['Abidjan',40,74]],vo:"Et un membre de votre équipe peut l’apprendre en ligne, où qu’il soit."},
  {t:'title',bg:'b',vo:"La School of Video Editing et Motion Design avec Claude : trois jours pour raconter vos actions en vidéo, puis trois mois d’accompagnement."},
  {t:'contact',bg:'w',head:"Faites *voir* vos actions",vo:"La formation a commencé aujourd’hui. Appelez pour rejoindre la suite en ligne."},
- {t:'logo',bg:'b',nowm:true}]}
+ {t:'logo',bg:'d',nowm:true}]}
 ];
 
 const TAG=['Commerçants','Jeunes et freelances','Tout le monde','Étudiants','Entrepreneurs','Créatifs','Vendeurs et marques','Travailleurs','Salariés','Créateurs de contenu','Les hésitants','Organisations'];
 /* ---- timing ---- */
 const PAD={contact:2.4,logo:0,title:.7};
-const MIN={logo:3.2,contact:4.2,title:3.2};
+const MIN={logo:3.9,contact:4.2,title:3.2};
 V.forEach((v,i)=>{
  v.n=i+1;v.tag=TAG[i];v.day=Math.floor(i/3);v.time=DAYS[v.day].t[i%3];
  const r=VO[v.voice].rate;let t=0;
@@ -980,25 +1120,65 @@ const K={
 };
 const io3=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 
-/* texte cinétique : *gras*  =surligné=  _vert_  ~barré~ */
-function parseK(txt){const map={'*':'k','=':'m','_':'g','~':'x'};
- return String(txt).split('\n').map(line=>{const out=[],st={k:0,m:0,g:0,x:0};
-  line.split(/\s+/).filter(Boolean).forEach(tok=>{let w='';const cls=new Set();
-   for(const ch of tok){const q=map[ch];if(q){st[q]^=1;continue}w+=ch;for(const z in st)if(st[z])cls.add(z)}
+/* texte cinétique : *gras*  =surligné=  _vert_  ~barré~  [encadré]  {pilule de verre} */
+function parseK(txt){const map={'*':'k','=':'m','_':'g','~':'x'},br={'[':['q',1],']':['q',0],'{':['p',1],'}':['p',0]};
+ return String(txt).split('\n').map(line=>{const out=[],st={k:0,m:0,g:0,x:0,q:0,p:0};
+  line.split(/\s+/).filter(Boolean).forEach(tok=>{let w='',tl='',cl=0;const cls=new Set(),cq=st.q,cp=st.p;
+   for(const ch of tok){const q=map[ch];if(q){st[q]^=1;continue}const b=br[ch];if(b){st[b[0]]=b[1];if(!b[1]&&w)cl=1;continue}if(cl&&!st.q&&!st.p){tl+=ch;continue}w+=ch;for(const z in st)if(st[z])cls.add(z)}
    if(!w)return;
-   if(!/[\p{L}\p{N}]/u.test(w)&&out.length){out[out.length-1].w+='\u00a0'+w;return}
-   out.push({w,cls:[...cls]})});return out})}
-function kin(el,L,t0,span,A){const ws=[];
+   if(out.length&&((cq&&cls.has('q'))||(cp&&cls.has('p')))){out[out.length-1].w+='\u00a0'+w;return}
+   if(!/[\p{L}\p{N}]/u.test(w)&&out.length){const o=out[out.length-1];if(o.cls.some(c=>c==='q'||c==='p'))o.tail=(o.tail||'')+'\u00a0'+w;else o.w+='\u00a0'+w;return}
+   out.push(tl?{w,cls:[...cls],tail:tl}:{w,cls:[...cls]})});return out})}
+function kin(el,L,t0,span,A,kar){const ws=[];
  L.forEach(line=>{const d=h('div','kl');el.append(d);line.forEach((x,j)=>{const e=h('span','kw '+x.cls.join(' '));e.textContent=x.w;
-  if(x.cls.some(c=>c==='m'||c==='g'||c==='x'))e.prepend(h('i',''));d.append(e);if(j<line.length-1)d.append(' ');ws.push([e,x.cls])})});
- const n=ws.length;
- ws.forEach(([e,cl],i)=>{const t=t0+(n>1?i/(n-1):0)*span,bar=e.querySelector('i');
+  if(x.cls.some(c=>'mgxqp'.includes(c)))e.prepend(h('i',''));d.append(e);let tl=null;if(x.tail){tl=h('span','kw');tl.textContent=x.tail;d.append(tl)}if(j<line.length-1)d.append(' ');ws.push([e,x.cls,tl])})});
+ const n=ws.length,gap=n>1?span/(n-1):span;
+ ws.forEach(([e,cl,tl],i)=>{const t=t0+(n>1?i/(n-1):0)*span,bar=e.querySelector('i');if(tl)A(tl,K.fade,t+.25,.3,E.lin);
   if(cl.includes('k'))A(e,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1.14)',offset:.6},{opacity:1,transform:'none'}],t,.5,E.out);
   else A(e,[{opacity:0,transform:'translateY(.4em)',filter:'blur(.12em)'},{opacity:.4,offset:.35},{opacity:1,transform:'none',filter:'blur(0)'}],t,.45,E.out);
   if(cl.includes('x')){A(bar,K.grow,t+.45,.28,E.io);A(e,[{opacity:1},{opacity:.5}],t+.5,.3,E.lin,'forwards')}
-  else if(bar)A(bar,K.grow,t+.15,.35,E.io)});
+  else if(cl.includes('q')||cl.includes('p'))A(bar,[{transform:'scale(1.35)',opacity:0},{transform:'none',opacity:1}],t+.12,.4,E.back);
+  else if(bar)A(bar,K.grow,t+.15,.35,E.io);
+  if(kar&&i<n-1&&!cl.some(c=>'kmgqp'.includes(c)))A(e,[{opacity:1},{opacity:.42}],t+gap+.15,.3,E.lin,'forwards')});
  return t0+span+.45}
 const head=(par,txt,A,fs,t0=.1,span=.65)=>{const hd=h('div','say hd');par.append(hd);hd.style.fontSize=fs+'cqw';return kin(hd,parseK(txt),t0,span,A)};
+/* sous-titre karaoké : le mot prononcé s'allume, les autres restent en retrait */
+const cap=(par,txt,A,fs,t0=.1,span=.65)=>{const hd=h('div','say hd cap');par.append(hd);hd.style.fontSize=fs+'cqw';return kin(hd,parseK(txt),t0,span,A,true)};
+const SVGI={
+ plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+ up:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>',
+ search:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg>',
+ spark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>'
+};
+/* lettres tapées une à une (flou de mouvement), mots insécables */
+function typeIn(el,txt,A,t0,per){let k=0;
+ txt.replace(/ ([?!:;»])/g,'\u00a0$1').split(' ').forEach((wd,wi)=>{if(wi)el.append(' ');const sp=h('span','pw');el.append(sp);
+  [...wd].forEach(ch=>{const c1=h('span','',esc(ch));sp.append(c1);A(c1,[{opacity:0,filter:'blur(.22em)',transform:'translateX(.35em)'},{opacity:1,filter:'blur(0)',transform:'none'}],t0+k*per,.22,E.out);k++});k++});
+ return t0+k*per}
+/* pistes de montage : vidéo, texte, courbes, beats, sous-titres */
+function mkTracks(par,A,t0,dur,rows){const tk=h('div','tks mono');par.append(tk);
+ rows.forEach((r,ri)=>{const row=h('div','tkr',`<span class="tkl">${esc(r.l)}</span>`),cc=h('div','tkc');row.append(cc);tk.append(row);const tr=t0+.15+ri*.12;
+  if(r.k==='wave'){for(let j=0;j<46;j++){const hg=16+Math.abs(Math.sin(j*1.7)*Math.cos(j*.63))*80,b=h('i','wv');b.style.left=(j/46*100)+'%';b.style.top=b.style.bottom=((100-hg)/2)+'%';cc.append(b);A(b,K.growY,tr+j*.012,.3,E.out)}
+   (r.beats||[]).forEach(x=>{const d=h('i','bk');d.style.left=x+'%';cc.append(d);A(d,[{transform:'rotate(45deg) scale(0)'},{transform:'rotate(45deg) scale(1.5)',offset:.6},{transform:'rotate(45deg) scale(1)'}],t0+.3+x/100*dur,.3,E.out)})}
+  else if(r.k==='cv')r.c.forEach(([x,wd])=>{const e=h('i','cv','<svg viewBox="0 0 40 10" preserveAspectRatio="none"><path pathLength="1" d="M1 9C14 9 17 1 39 1"/></svg>');e.style.left=x+'%';e.style.width=wd+'%';cc.append(e);
+   A(e,K.fade,tr+x/250,.25,E.lin);A(e.querySelector('path'),[{strokeDashoffset:1},{strokeDashoffset:0}],tr+x/250+.1,.6,E.io)});
+  else r.c.forEach(([x,wd,lab],j)=>{const e=h('i',r.k,lab?esc(lab):'');e.style.left=x+'%';e.style.width=wd+'%';cc.append(e);A(e,[{transform:'translateX(30cqw)',opacity:0},{transform:'none',opacity:1}],tr+j*.08,.4,E.out)})});
+ const ar=h('div','tka'),ph=h('i','tph');ar.append(ph);tk.append(ar);
+ A(ph,[{left:'0%'},{left:'100%'}],t0+.3,dur,E.lin);
+ A(tk,[{transform:'translateY(5cqw)',opacity:0},{transform:'none',opacity:1}],t0,.45,E.out);
+ return tk}
+const TABC={
+ prod:`<small>Votre produit</small><div class="tpi">${ICO('fabric')}</div><b>Pagne wax</b><em>Nouvelle collection</em>`,
+ promo:`<small>Votre promo</small><div class="tpr">−20 %</div><b>Promo de Noël</b><em>Jusqu’au 31 décembre</em>`,
+ avis:`<small>Vos avis</small><div class="tsr">${SVGI.star.repeat(5)}</div><b>« Je recommande ! »</b><em>Ce que vos clients en disent</em>`
+};
+const TABF={
+ prod:(cd,A,t)=>A(cd.querySelector('.tpi svg'),[{transform:'rotate(-7deg) scale(.94)'},{transform:'rotate(7deg) scale(1.05)'},{transform:'rotate(-7deg) scale(.94)'}],t,1.8,E.io,'both',Infinity),
+ promo:(cd,A,t)=>A(cd.querySelector('.tpr'),[{transform:'scale(2.2) rotate(-25deg)',opacity:0},{transform:'rotate(-6deg)',opacity:1}],t+.1,.35,E.snap),
+ avis:(cd,A,t)=>cd.querySelectorAll('.tsr svg').forEach((e,j)=>A(e,K.pop,t+j*.12,.35,E.back))
+};
 
 const B={
  say(s,c,A){
@@ -1080,11 +1260,16 @@ const B={
   [...ch.children].forEach((e,i)=>A(e,K.pop,t+i*.15,.4,E.back));
   const nt=h('div','cnt','Infos et inscriptions · 3 mois d’accompagnement inclus');w.append(nt);A(nt,K.fade,t+.6,.4,E.lin)},
  logo(s,c,A){const w=h('div','lgo');c.box.append(w);
+  const hz=h('i','hrz'),hg=h('i','hgl');c.cam.prepend(hz);c.cam.prepend(hg);
+  A(hz,[{transform:'translateY(28cqw)',opacity:0},{transform:'none',opacity:1}],0,1.1,E.out);A(hg,K.fade,.2,1,E.lin);
   const wd=h('div','lgw');w.append(wd);[...'WEALTHY'].forEach((ch,i)=>{const m=h('span','lm'),t=h('span','',ch);m.append(t);wd.append(m);A(t,K.mask,.15+i*.055,.55,E.out)});
   const st=h('div','lgs','STUDIO');w.append(st);A(st,[{letterSpacing:'1.4em',opacity:0},{letterSpacing:'.62em',opacity:1}],.55,.9,E.out);
   const ln=h('i','lgl');w.append(ln);A(ln,K.grow,1,.6,E.io);
   const tg=h('div','lgt','School of Video Editing<br>Motion Design avec <b>Claude</b>');w.append(tg);A(tg,K.up,1.25,.5,E.out);
   const pl=h('div','lgp','20 décembre · En ligne &amp; en présentiel');w.append(pl);A(pl,K.pop,1.6,.45,E.back);
+  const sr=h('div','srch',`${SVGI.search}<span class="srt"></span><i class="porb sm">${SVGI.up}</i>`);w.append(sr);
+  A(sr,[{transform:'scale(.6)',opacity:0,boxShadow:'-1.2cqw 0 0 #25f4ee,1.2cqw 0 0 #fe2c55'},{transform:'scale(1.04)',opacity:1,offset:.6,boxShadow:'-.6cqw 0 0 #25f4ee,.6cqw 0 0 #fe2c55'},{transform:'none',opacity:1,boxShadow:'0 0 0 transparent,0 0 0 transparent'}],2.05,.5,E.out);
+  [...(s.handle||'Wealthy Studio')].forEach((ch,j)=>{const sp=h('span','',esc(ch));sr.querySelector('.srt').append(sp);A(sp,[{opacity:0},{opacity:1}],2.35+j*.045,.06,E.lin)});
   A(c.box,[{transform:'scale(1)'},{transform:'scale(1.05)'}],0,s.d,E.lin)},
  title(s,c,A){const w=h('div','ttl rd');c.box.append(w);
   ["SCHOOL OF","VIDEO EDITING","MOTION DESIGN","AVEC *CLAUDE*"].forEach((l,i)=>{const d=h('div','tl'+(i?'':' s'),fmt(l));w.append(d);A(d,i%2?K.right:K.left,.08+i*.2,.5,E.out)});
@@ -1215,7 +1400,75 @@ const B={
   mk(s.l,'a',.1,K.left);const vs=h('div','vs',esc(s.vs||'OU'));w.append(vs);A(vs,K.pop,.45,.4,E.back);
   mk(s.r,'b',Math.min(1.2,Math.max(.6,s.vd*.35)),K.right)},
  steps(s,c,A){const w=h('div','steps');c.box.append(w);const n=s.items.length,st=Math.max(.5,s.vd*.8/n);
-  s.items.forEach((it,i)=>{if(i){const ar=h('i','ar');w.append(ar);A(ar,K.growY,.1+i*st-.22,.22,E.out)}const b=h('div','st',fmt(it));w.append(b);A(b,K.pop,.1+i*st,.45,E.back)})}
+  s.items.forEach((it,i)=>{if(i){const ar=h('i','ar');w.append(ar);A(ar,K.growY,.1+i*st-.22,.22,E.out)}const b=h('div','st',fmt(it));w.append(b);A(b,K.pop,.1+i*st,.45,E.back)})},
+ /* --- inspirations Trois Coups et sous.radar --- */
+ prompt(s,c,A){const w=h('div','prm');c.box.append(w);
+  if(s.kick){const k=h('div','kick',esc(s.kick));w.append(k);A(k,K.pop,.05,.4,E.back)}
+  const bx=h('div','pbx'+(s.txt?'':' solo'),`${SVGI.plus}<div class="ptx"></div><i class="porb">${SVGI.up}</i>`);w.append(bx);const tb=s.kick?.25:.05;
+  A(bx,[{transform:'translateY(6cqw) scale(.9)',opacity:0,filter:'blur(1.2cqw)'},{transform:'none',opacity:1,filter:'blur(0)'}],tb,.55,E.out);
+  const tx=bx.querySelector('.ptx'),qs=s.words?wc(s.q)/s.words:1,tq=Math.max(.8,s.vd*(s.txt?qs:.85)-.3),t0=tb+.35;
+  const te=typeIn(tx,s.q,A,t0,tq/[...s.q].length);
+  const car=h('i','pcar');tx.append(car);A(car,[{opacity:0},{opacity:1,offset:.01},{opacity:1,offset:.5},{opacity:0,offset:.51},{opacity:0}],te,.9,E.lin,'both',Infinity);
+  const orb=bx.querySelector('.porb');A(orb,[{transform:'scale(1)'},{transform:'scale(.76)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],te+.05,.45,E.io);
+  A(orb,[{boxShadow:'0 0 4cqw rgba(74,163,245,.75)'},{boxShadow:'0 0 9cqw rgba(140,200,255,1)'},{boxShadow:'0 0 4cqw rgba(74,163,245,.75)'}],0,1.6,E.io,'both',Infinity);
+  const ln=h('i','pln');w.append(ln);A(ln,[{transform:'scaleX(0)',opacity:0},{transform:'scaleX(1)',opacity:1}],te+.15,.6,E.out);
+  if(s.txt){const a=h('div','say');w.append(a);const L=parseK(s.txt),lw=Math.max(...L.flat().map(x=>x.w.length));
+   a.style.fontSize=Math.min(s.fs||8.6,80/(lw*.64))+'cqw';kin(a,L,te+.35,Math.max(.3,s.vd-te-.5),A)}
+  if(s.sub){const p=h('div','ssub',fmt(s.sub));w.append(p);A(p,K.up,te+.45,.5,E.out)}
+  A(c.box,[{transform:'scale(1)'},{transform:'scale(1.04)'}],0,s.d,E.lin)},
+ tabs(s,c,A){const w=h('div','tbw');c.box.append(w);let t0=.1;
+  if(s.head)t0=cap(w,s.head,A,s.hfs||7,.1,Math.max(.5,s.vd*.2))-.3;
+  const n=s.items.length,dk=s.bg!=='w',bar=h('div','tbar'),sl=h('i','tsl');bar.append(sl);w.append(bar);sl.style.width=`calc((100% - 2.8cqw) / ${n})`;
+  const on=dk?'#071a2f':'#ffffff',off=dk?'rgba(255,255,255,.6)':'rgba(12,63,107,.55)';
+  const sp=s.items.map(it=>{const e=h('span','',esc(it.l));e.style.color=off;bar.append(e);return e});
+  A(bar,[{transform:'translateY(4cqw)',opacity:0},{transform:'none',opacity:1}],t0,.5,E.out);
+  const cv=h('div','tcv');w.append(cv);const seg=Math.max(1.2,(s.vd*.97-t0)/n);
+  s.items.forEach((it,i)=>{const t=t0+.25+i*seg,cd=h('div','tcd',TABC[it.k]||'');cv.append(cd);
+   A(cd,i?[{transform:'translateX(18cqw) scale(.94)',opacity:0,filter:'blur(1cqw)'},{transform:'none',opacity:1,filter:'blur(0)'}]:[{transform:'translateY(8cqw) scale(.92)',opacity:0,filter:'blur(1cqw)'},{transform:'none',opacity:1,filter:'blur(0)'}],t+(i?.2:.1),.5,E.out);
+   if(i<n-1)A(cd,[{transform:'none',opacity:1},{transform:'translateX(-18cqw) scale(.94)',opacity:0}],t+seg,.28,E.out,'forwards');
+   if(i)A(sl,[{transform:`translateX(${(i-1)*100}%)`},{transform:`translateX(${i*100}%)`}],t,.45,E.io,'forwards');
+   A(sp[i],[{color:off},{color:on}],t+.08,.3,E.lin,'forwards');
+   if(i<n-1)A(sp[i],[{color:on},{color:off}],t+seg,.3,E.lin,'forwards');
+   if(TABF[it.k])TABF[it.k](cd,A,t+.35)})},
+ ring(s,c,A,T){const w=h('div','rng');c.box.append(w);
+  if(s.kick){const k=h('div','kick',esc(s.kick));w.append(k);A(k,K.pop,.05,.4,E.back)}
+  if(s.pre){const p=h('div','pre',fmt(s.pre));w.append(p);A(p,K.up,.15,.45,E.out)}
+  const g=h('div','rgw',`<svg viewBox="0 0 100 100"><circle class="rt" cx="50" cy="50" r="44"/><circle class="rp" cx="50" cy="50" r="44" pathLength="100"/></svg><div class="rgn"><b>0,0 s</b><small>/ ${esc(s.max||'3,0 s')}</small></div>`);w.append(g);
+  A(g,[{transform:'scale(.6)',opacity:0},{transform:'none',opacity:1}],.2,.5,E.back);
+  const rp=g.querySelector('.rp'),nb=g.querySelector('b'),t1=.45,du=s.cnt||Math.max(1.4,s.vd*.62),mx=s.to||3;
+  A(rp,[{strokeDashoffset:100},{strokeDashoffset:0}],t1,du,E.lin);
+  A(rp,[{stroke:'#4aa3f5'},{stroke:'#e3342f'}],t1+du,.2,E.lin);
+  T(l=>{const p=Math.min(1,Math.max(0,(l-t1)/du));nb.textContent=(p*mx).toFixed(1).replace('.',',')+' s'});
+  A(nb,[{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],t1+du,.35,E.out);A(c.cam,K.shake,t1+du+.05,.26,E.lin,'forwards');
+  if(s.sub){const b=h('div','sub',fmt(s.sub));w.append(b);A(b,K.up,t1+du+.15,.5,E.out)}},
+ term(s,c,A){const w=h('div','tmw');c.box.append(w);
+  if(s.head)cap(w,s.head,A,s.hfs||6.4,.1,Math.max(.5,s.vd*.85));
+  const tm=h('div','trm',`<div class="tmb">${SVGI.spark}<b>Claude</b><span class="mono">~/motion</span></div><div class="tmi mono"><span class="gt">&gt;</span> <span class="tq"></span></div><div class="tml mono"></div>`);w.append(tm);
+  A(tm,[{transform:'translateY(6cqw) scale(.94)',opacity:0},{transform:'none',opacity:1}],.25,.5,E.out);
+  const ch=[...s.prompt],per=Math.min(.04,s.vd*.28/ch.length),tq=tm.querySelector('.tq');
+  ch.forEach((x,i)=>{const sp=h('span','',esc(x));tq.append(sp);A(sp,[{opacity:0},{opacity:1}],.6+i*per,.01,E.lin)});
+  const te=.6+ch.length*per,car=h('i','pcar');tq.append(car);A(car,[{opacity:1},{opacity:0},{opacity:1}],0,.8,E.lin,'both',Infinity);
+  const tl=tm.querySelector('.tml');
+  (s.lines||[]).forEach(([a,b],i)=>{const d=h('div','',`${SVGI.ok}<span>${esc(a)}</span><em>${esc(b)}</em>`);tl.append(d);const t=te+.3+i*.4;
+   A(d,[{opacity:0,transform:'translateX(-3cqw)'},{opacity:1,transform:'none'}],t,.3,E.out);A(d.firstChild,K.pop,t+.15,.3,E.back)});
+  const t2=te+.4+(s.lines||[]).length*.4;mkTracks(w,A,t2,Math.max(1.5,s.d-t2-.4),s.rows)},
+ tracks(s,c,A){const w=h('div','tkw');c.box.append(w);
+  if(s.head)cap(w,s.head,A,s.hfs||6.4,.1,Math.max(.5,s.vd*.85));
+  const pv=h('div','tpv');w.append(pv);A(pv,[{transform:'scale(.9)',opacity:0},{transform:'none',opacity:1}],.3,.5,E.out);
+  (s.lines||[]).forEach((l,i)=>{const d=h('div','tpl',`<span>${esc(l)}</span>`);pv.append(d);A(d,[{transform:'scaleY(0)'},{transform:'none'}],.75+i*.4,.35,E.out);A(d.firstChild,K.mask,.85+i*.4,.4,E.out)});
+  mkTracks(w,A,.5,Math.max(2,s.vd),s.rows);
+  if(s.sub){const sb=h('div','sub hv',fmt(s.sub));w.append(sb);A(sb,K.pop,Math.max(1.8,s.vd*.85),.45,E.back)}},
+ curve(s,c,A){const w=h('div','crv');c.box.append(w);
+  if(s.head)cap(w,s.head,A,s.hfs||6.2,.1,Math.max(.5,s.vd*.85));
+  const g=h('div','cgr','<svg viewBox="0 0 100 70" aria-hidden="true"><path class="gd" d="M10 36H92M50 8V60"/><path class="ax" d="M10 8V60H92"/><path class="ln" pathLength="1" d="M10 60L90 12"/><path class="ez" pathLength="1" d="M10 60C24 16 44 12 90 12"/><text class="tl1" x="60" y="46">linéaire</text><text class="tl2" x="26" y="11">fluide</text></svg>');w.append(g);
+  A(g,[{transform:'translateY(5cqw)',opacity:0},{transform:'none',opacity:1}],.3,.5,E.out);
+  const q=x=>g.querySelector(x),t1=.75,t2=Math.max(1.9,s.vd*.42);
+  A(q('.ln'),[{strokeDashoffset:1},{strokeDashoffset:0}],t1,.6,E.io);A(q('.tl1'),K.fade,t1+.45,.3,E.lin);
+  A(q('.ez'),[{strokeDashoffset:1},{strokeDashoffset:0}],t2,.9,E.io);A(q('.tl2'),K.fade,t2+.6,.3,E.lin);
+  A(q('.ln'),[{opacity:1},{opacity:.3}],t2,.5,E.lin,'forwards');A(q('.tl1'),[{opacity:1},{opacity:.35}],t2+.6,.5,E.lin,'forwards');
+  [['Amateur','r','linear'],['Pro','g',E.out]].forEach(([lab,cl,ez],i)=>{const r=h('div','crl',`<span>${lab}</span><div class="crt"><i class="crb ${cl}"></i></div>`);w.append(r);const tr=Math.min(t1+.9,t2)+i*.15;
+   A(r,[{opacity:0,transform:'translateY(3cqw)'},{opacity:1,transform:'none'}],tr,.4,E.out);
+   A(r.querySelector('.crb'),[{transform:'translateX(0)',easing:ez},{transform:'translateX(50cqw)',offset:.62},{transform:'translateX(50cqw)'}],tr+.4,1.5,E.lin,'both',Infinity)})}
 };
 
 /* ---- lecteur ---- */
@@ -1242,16 +1495,17 @@ class Player{
   root._p=this;players.push(this);
  }
  build(){if(this.built)return;this.built=true;
-  this.B=this.S.map((s,i)=>{const bg=s.bg||'w',wipe=i>0&&(this.S[i-1].bg||'w')!==bg;
-   const sc=h('div','sc '+bg),o=h('div','o'),cam=h('div','cam'),box=h('div','box');
-   sc.append(h('div','sbg'));if(!s.nowm)sc.append(h('div','wm','<b>WEALTHY</b><small>STUDIO</small>'));cam.append(box);o.append(cam);sc.append(o);
+  this.B=this.S.map((s,i)=>{const bg=s.bg||'w',wipe=i>0&&(this.S[i-1].bg||'w')!==bg,whip=i>0&&!wipe&&s.tr==='whip';
+   const sc=h('div','sc '+bg),o=h('div','o'),cam=h('div','cam'),box=h('div','box'),sbg=h('div','sbg');
+   sc.append(sbg);if(!s.nowm)sc.append(h('div','wm','<b>WEALTHY</b><small>STUDIO</small>'));cam.append(box);o.append(cam);sc.append(o);
    sc.style.display='none';this.scs.append(sc);
    const an=[],tk=[];
    const A=(el,kf,dl=0,du=.5,e=E.out,f='both',it=1)=>{const a=el.animate(kf,{duration:du*1000,delay:dl*1000,fill:f,easing:e,iterations:it});a.pause();an.push(a);return a};
    if(wipe)A(sc,[{clipPath:'circle(0% at 50% 52%)'},{clipPath:'circle(75% at 50% 52%)'}],0,.6,E.io);
+   else if(whip){A(sbg,K.fade,0,.42,E.lin);A(o,[{transform:'translateX(85%)',filter:'blur(1.4cqw)',opacity:0},{transform:'none',filter:'blur(0)',opacity:1}],0,.42,E.out,'backwards')}
    else if(i>0)A(sc,[{opacity:0},{opacity:1}],0,.32,E.lin);
    (B[s.t]||B.say)(s,{sc,cam,box},A,f=>tk.push(f));
-   return {sc,o,an,tk,wipe,tr:wipe?.6:.32}});
+   return {sc,o,an,tk,wipe,whip,tr:wipe?.6:whip?.42:.32}});
  }
  seek(t){this.build();this.t=Math.min(Math.max(0,t),this.T-.01);this.render()}
  play(){this.build();players.forEach(p=>{if(p!==this&&p.on)p.pause()});this.on=true;live.add(this);this.pp.innerHTML=ICON.pause;this.pp.setAttribute('aria-label','Pause');if(!running){running=true;last=0;requestAnimationFrame(loop)}}
@@ -1259,13 +1513,15 @@ class Player{
  step(dt){this.t+=dt;if(this.t>=this.T)this.t=0;this.render()}
  render(){const t=this.t,S=this.S;let i=this.st.length-1;while(i>0&&this.st[i]>t)i--;
   const b=this.B[i],l=t-this.st[i];
-  if(i!==this.cur){b.o.style.opacity='';b.o.style.transform='';this.cur=i;this.lbl.textContent=S[i].label||'';
+  if(i!==this.cur){b.o.style.opacity='';b.o.style.transform='';b.o.style.filter='';this.cur=i;this.lbl.textContent=S[i].label||'';
    if(this.story)this.story.forEach((li,k)=>li.classList.toggle('on',k===i))}
   const u=i>0&&l<b.tr?this.B[i-1]:null,vis=u?[u.sc,b.sc]:[b.sc];
   for(const e of this.shown)if(!vis.includes(e))e.style.display='none';
   for(const e of vis)e.style.display='';this.shown=vis;
   if(u){const pd=S[i-1].d;for(const a of u.an)a.currentTime=pd*1000-1;for(const f of u.tk)f(pd);
-   if(b.wipe){u.o.style.opacity='';u.o.style.transform=''}else{const k=Math.min(1,l/b.tr);u.o.style.opacity=String(1-k);u.o.style.transform=`translateY(${(-k*4).toFixed(2)}%)`}}
+   if(b.wipe){u.o.style.opacity='';u.o.style.transform='';u.o.style.filter=''}
+   else if(b.whip){const k=Math.min(1,l/b.tr),e=k*k;u.o.style.opacity=String(1-e);u.o.style.transform=`translateX(${(-e*85).toFixed(2)}%)`;u.o.style.filter=`blur(${(e*1.4).toFixed(2)}cqw)`}
+   else{const k=Math.min(1,l/b.tr);u.o.style.opacity=String(1-k);u.o.style.transform=`translateY(${(-k*4).toFixed(2)}%)`}}
   for(const a of b.an)a.currentTime=l*1000;
   for(const f of b.tk)f(l);
   this.fill.style.width=(t/this.T*100)+'%';this.tm.textContent=ft(t)+' / '+ft(this.T);this.bar.setAttribute('aria-valuenow',Math.round(t))}
@@ -1294,7 +1550,7 @@ document.getElementById('list').innerHTML=DAYS.map((d,k)=>`<h3 class="dayh" id="
   <div class="blk"><div class="bh"><h4>Voix off · ${VO[v.voice].n}${v.voice==='duo'?' (Awa = Leda, Salif = Puck)':''}</h4><button class="cp" type="button" data-c="s${v.n}">Copier le script</button></div><div class="script">${scriptHTML(v)}</div></div>
   <div class="blk"><div class="bh"><h4>Réglage de la voix dans AI Studio</h4><button class="cp" type="button" data-el="y${v.n}">Copier</button></div><p class="style" id="y${v.n}">${esc(VO[v.voice].style)}</p></div>
   <h4 class="sbh">Storyboard</h4>
-  <ol class="story" data-v="${v.n-1}">${v.scenes.map((s,i)=>`<li><button type="button" data-i="${i}"><time>${ft(s.st)}</time><span><i class="sw ${s.bg||'w'}" title="Fond ${s.bg==='b'?'bleu':'blanc'}"></i>${esc(s.n||NOTE[s.t==='frame'?'frame_'+s.mode:s.t])}</span>${s.vo?`<q>${esc(s.vo.replace(/\n/g,' '))}</q>`:''}</button></li>`).join('')}</ol>
+  <ol class="story" data-v="${v.n-1}">${v.scenes.map((s,i)=>`<li><button type="button" data-i="${i}"><time>${ft(s.st)}</time><span><i class="sw ${s.bg||'w'}" title="Fond ${s.bg==='b'?'bleu':s.bg==='d'?'nuit':'blanc'}"></i>${esc(s.n||NOTE[s.t==='frame'?'frame_'+s.mode:s.t])}</span>${s.vo?`<q>${esc(s.vo.replace(/\n/g,' '))}</q>`:''}</button></li>`).join('')}</ol>
  </div>
 </article>`).join('')).join('');
 
