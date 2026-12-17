@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campagne vidéo 20 décembre</title>
+<meta name="claude:search" content="Plan de campagne de 12 vidéos courtes au format vertical pour promouvoir une formation de montage vidéo et motion design avec Claude, trois vidéos par jour jusqu'au 20 décembre. Chaque vidéo a un aperçu animé scène par scène, son accroche, son objectif, son script de voix off et le réglage de voix pour Google AI Studio. Ressemble à un storyboard animé ou à une bible de campagne réseaux sociaux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Rubik+Dirt&family=Yellowtail&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f5087;--bg2:#0b3d68;--ink:#fff;--mut:rgba(255,255,255,.8);--y:#f7e23b;--g:#45b52a;--r:#e3342f}
+:root[data-theme=dark]{--bg:#0a3b64;--bg2:#072c4c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a3b64;--bg2:#072c4c}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);background-image:radial-gradient(rgba(0,0,0,.16) 1.1px,transparent 1.7px);background-size:9px 9px;color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.y{color:var(--y)}.g{color:var(--g)}
+h2{font:400 clamp(30px,4vw,46px)/1.05 'Rubik Dirt',Impact,sans-serif;margin:0 0 .4em}
+h4{font:800 17px/1.3 Montserrat,sans-serif;margin:0}
+.intro{max-width:68ch;color:var(--mut);margin:0 0 28px;font-size:17px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,5vw,80px);align-items:center}
+.brand{display:flex;flex-direction:column;line-height:1;margin-bottom:22px}
+.brand b{font:900 26px/1 Montserrat,sans-serif;letter-spacing:.01em}
+.brand small{font:700 11px Montserrat,sans-serif;letter-spacing:.5em;padding-left:3px;margin-top:4px}
+h1{font:400 clamp(34px,5vw,52px)/1.05 'Rubik Dirt',Impact,sans-serif;margin:0 0 .45em}
+.lede{font-size:17px;max-width:58ch;color:var(--mut);margin:0 0 26px}
+.facts{display:flex;flex-wrap:wrap;gap:14px 34px;margin:0 0 26px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font:400 44px/1 'Rubik Dirt',Impact,sans-serif;color:var(--y)}
+.facts span{font-size:14px;color:var(--mut);margin-top:4px}
+.small{font-size:14px;color:var(--mut);margin:0}
+.hero .ply{max-width:340px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .ply{max-width:300px}}
+
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg2);z-index:20}
+nav.scroll a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:11px 15px;border-radius:999px;background:rgba(255,255,255,.08)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--y);color:#111;outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+
+/* calendrier */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.day{background:var(--bg2);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.dh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dh h3{font:400 30px/1 'Rubik Dirt',Impact,sans-serif;margin:0}
+.dk{font:400 30px/1 Yellowtail,cursive;color:var(--y)}
+.day>p{margin:0 0 4px;font-size:15px;color:var(--mut)}
+.slot{display:grid;grid-template-columns:58px minmax(0,1fr);gap:3px 12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.07);text-decoration:none}
+.slot:hover,.slot:focus-visible{background:rgba(255,255,255,.14);outline:none}
+.slot time{font-weight:900;color:var(--y)}
+.slot b{font-weight:800;line-height:1.3}
+.slot span{grid-column:2;font-size:13px;color:var(--mut)}
+.day small{font-size:13px;color:var(--mut)}
+
+/* vidéos */
+.dayh{font:400 clamp(28px,3.6vw,40px)/1.05 'Rubik Dirt',Impact,sans-serif;margin:56px 0 0;padding-top:8px}
+.dayh span{font:400 1em/1 Yellowtail,cursive;color:var(--y)}
+.vid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(22px,4vw,60px);padding-block:40px;border-bottom:1px solid rgba(255,255,255,.16)}
+.side{position:sticky;top:76px;align-self:start}
+@media(max-width:760px){.vid{grid-template-columns:minmax(0,1fr)}.side{position:static}.side .ply{max-width:300px}}
+.meta{font-weight:700;color:var(--y);font-size:14px;margin:0}
+.vid h3{font:400 clamp(28px,3.4vw,42px)/1.05 'Rubik Dirt',Impact,sans-serif;margin:.25em 0 .4em}
+.hook{display:inline-block;font:800 19px/1.35 Montserrat,sans-serif;background:var(--y);color:#111;padding:12px 16px;border-radius:12px;margin:0 0 22px;max-width:60ch}
+.why{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px 20px;margin:0 0 20px}
+.why dt{font-weight:800;color:var(--y)}
+.why dd{margin:0;max-width:66ch}
+@media(max-width:560px){.why{grid-template-columns:minmax(0,1fr);gap:2px}.why dd{margin-bottom:10px}}
+.val{border:2px dashed var(--y);border-radius:12px;padding:10px 14px;margin:0 0 20px;font-size:15px;max-width:70ch}
+.blk{background:var(--bg2);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.script p{margin:0 0 .55em;font-size:17px;max-width:68ch}
+.script .fill{background:rgba(247,226,59,.18);border:1px dashed var(--y);border-radius:6px;padding:0 4px}
+.script b{color:var(--y)}
+.style{margin:0;color:var(--mut);max-width:70ch}
+button.cp{font:700 14px Montserrat,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--y);background:transparent;color:var(--y);cursor:pointer}
+button.cp:hover,button.cp:focus-visible{background:var(--y);color:#111;outline:none}
+.sbh{margin:22px 0 8px}
+.story{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.story button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:50px minmax(0,1fr);gap:2px 12px;padding:10px 12px;border-radius:10px;cursor:pointer;width:100%;font-size:15px;line-height:1.45}
+.story button:hover{background:rgba(255,255,255,.07)}
+.story button:focus-visible{outline:2px solid var(--y)}
+.story li.on button{background:rgba(247,226,59,.16)}
+.story time{font-weight:800;color:var(--y);font-variant-numeric:tabular-nums}
+.story q{grid-column:2;font-style:italic;color:var(--mut);font-size:14px}
+
+/* voix */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.vc{background:var(--bg2);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.vc h3{font:400 38px/1 'Rubik Dirt',Impact,sans-serif;margin:0}
+.vc .gd{font-weight:700;color:var(--y);margin:0}
+.vc p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font:800 13px Montserrat,sans-serif;background:#fff;color:#0b3e69;padding:6px 10px;border-radius:999px;text-decoration:none}
+.vc .style{font-size:15px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px;margin:26px 0 0;padding:0;list-style:none}
+.tips li{padding-left:18px;position:relative}
+.tips li::before{content:'';position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--y)}
+
+/* production */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:0 0 30px;padding:0;list-style:none;counter-reset:f}
+.flow li{background:var(--bg2);border-radius:16px;padding:18px}
+.flow b{display:block;font:400 24px/1.05 'Rubik Dirt',Impact,sans-serif;color:var(--y);margin-bottom:6px}
+.flow span{font-size:15px;color:var(--mut)}
+.need{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.need li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--bg2);border-radius:14px;padding:14px 18px}
+.need em{font-style:normal;font:800 13px Montserrat,sans-serif;background:var(--y);color:#111;padding:5px 10px;border-radius:999px;white-space:nowrap}
+@media(max-width:560px){.need li{grid-template-columns:minmax(0,1fr)}.need em{justify-self:start}}
+footer{font-size:14px;color:var(--mut)}
+
+/* lecteur */
+.ply{width:100%;margin-inline:auto}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--y);color:#111;cursor:pointer;display:grid;place-items:center;flex:none}
+.pp:focus-visible,.pbar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pp svg{width:18px;height:18px;fill:currentColor}
+.pbar{position:relative;flex:1;height:44px;cursor:pointer;touch-action:none;border-radius:6px}
+.pbar::before{content:'';position:absolute;left:0;right:0;top:20px;height:4px;background:rgba(255,255,255,.25);border-radius:2px}
+.pbar .fill{position:absolute;left:0;top:20px;height:4px;background:var(--y);border-radius:2px;width:0}
+.pbar .mk2{position:absolute;top:16px;width:2px;height:12px;background:rgba(255,255,255,.55)}
+.tm{font:700 13px Montserrat,sans-serif;font-variant-numeric:tabular-nums;color:var(--mut);flex:none}
+
+.stage{position:relative;aspect-ratio:9/16;container-type:inline-size;overflow:hidden;border-radius:18px;background:#0e4f82;box-shadow:0 22px 50px rgba(0,0,0,.4);font-family:Montserrat,sans-serif;color:#fff;isolation:isolate;text-align:center;line-height:1.1}
+.stage::after{content:'';position:absolute;inset:0;background:radial-gradient(130% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.42));pointer-events:none;z-index:5}
+.stage .bg{position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.24) .32cqw,transparent .5cqw) 0 0/2.2cqw 2.2cqw,radial-gradient(120% 80% at 50% 30%,#1a68a3,#0c4372 70%,#08325a)}
+.stage .logo{position:absolute;left:0;right:0;top:3.2%;z-index:4;display:flex;flex-direction:column;align-items:center;line-height:1}
+.stage .logo b{font:900 5.2cqw/1 Montserrat,sans-serif}
+.stage .logo small{font:700 1.7cqw/1 Montserrat,sans-serif;letter-spacing:.6em;margin-top:.6cqw;padding-left:.6em}
+.stage .scs{position:absolute;inset:0;z-index:2}
+.stage .sc,.stage .cam{position:absolute;inset:0}
+.stage .box{position:absolute;left:6cqw;right:6cqw;top:11%;bottom:24%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage .cap{position:absolute;left:5cqw;right:5cqw;bottom:8.5%;z-index:4;font:800 5cqw/1.3 Montserrat,sans-serif;text-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.6)}
+.stage .cap span{display:inline-block;color:rgba(255,255,255,.6);padding:0 .08em;border-radius:.15em}
+.stage .cap .k{color:#fff}
+.stage .cap .now{color:#111;background:var(--y);text-shadow:none}
+.stage .cap em{display:block;font:800 3.2cqw/1.4 Montserrat,sans-serif;font-style:normal;color:var(--y)}
+.stage .lbl{position:absolute;left:4cqw;top:10.5%;z-index:4;background:var(--y);color:#111;font:800 3.3cqw/1 Montserrat,sans-serif;padding:1.4cqw 2.6cqw;border-radius:5cqw}
+.stage .lbl:empty{display:none}
+.stage .fl{position:absolute;inset:0;background:#fff;opacity:0;z-index:6;pointer-events:none}
+.stage b{font-weight:inherit}
+.stage .y{color:var(--y)}.stage .g{color:var(--g)}
+.stage .rd{font-family:'Rubik Dirt',Impact,sans-serif;font-weight:400;text-transform:uppercase}
+.stage .slam{line-height:1}
+.stage .slam .ln{white-space:nowrap}
+.stage .slam .w{display:inline-block}
+.stage .sub{font:700 5cqw/1.3 Montserrat,sans-serif;margin-top:4cqw}
+.stage .pre{font:800 6cqw/1.2 Montserrat,sans-serif;margin-bottom:3cqw}
+.stage .lines .mk{overflow:hidden;padding:.05em .12em .12em}
+.stage .lines .lt{font-weight:900;line-height:1.05}
+.stage .strk{display:flex;flex-direction:column;gap:3.4cqw;align-items:center}
+.stage .si{position:relative;font-weight:800;line-height:1.15;white-space:nowrap}
+.stage .sl{position:absolute;left:-4%;right:-4%;top:50%;height:1.5cqw;margin-top:-.75cqw;background:var(--r);transform-origin:left;border-radius:1cqw}
+.stage .sf{display:flex;align-items:center;gap:3cqw;font-size:10cqw;margin-top:3cqw;line-height:1}
+.stage .ck{width:9cqw;height:9cqw;border-radius:50%;background:var(--g);position:relative;flex:none;display:inline-block}
+.stage .ck::after{content:'';position:absolute;left:35%;top:20%;width:24%;height:44%;border:solid #fff;border-width:0 1.3cqw 1.3cqw 0;transform:rotate(45deg)}
+.stage .steps{display:flex;flex-direction:column;align-items:center}
+.stage .st{background:rgba(4,30,56,.6);border:.5cqw solid rgba(255,255,255,.3);padding:3.4cqw 5.5cqw;border-radius:4cqw;font:800 7cqw/1.15 Montserrat,sans-serif}
+.stage .ar{display:block;width:.8cqw;height:7cqw;background:#fff;transform-origin:top;position:relative;margin:1cqw 0 2.4cqw}
+.stage .ar::after{content:'';position:absolute;left:50%;bottom:-.6cqw;width:3.4cqw;height:3.4cqw;border:solid #fff;border-width:0 .8cqw .8cqw 0;transform:translateX(-50%) rotate(45deg)}
+.stage .ttl{line-height:.95}
+.stage .tl{font-size:10.4cqw;white-space:nowrap}
+.stage .tl.s{font-size:12.4cqw}
+.stage .tl .y{display:inline-block}
+.stage .scr{font:400 13cqw/1.1 Yellowtail,cursive;transform:rotate(-6deg);margin-top:3cqw;text-transform:none;padding:0 2cqw}
+.stage .scr small{font:800 4cqw Montserrat,sans-serif;color:var(--y);margin-left:2cqw}
+.stage .und{display:block;width:68cqw;height:.7cqw;background:var(--y);transform-origin:left;margin-top:1cqw;border-radius:1cqw}
+.stage .tags .hd{font:400 11.5cqw/1.15 Yellowtail,cursive;color:var(--y);transform:rotate(-4deg);margin-bottom:5cqw;padding:0 3cqw}
+.stage .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:2.6cqw}
+.stage .pill{display:inline-block;background:#fff;color:#0b3e69;font:800 5.2cqw/1 Montserrat,sans-serif;padding:2.6cqw 4.2cqw;border-radius:10cqw;box-shadow:0 1cqw 0 rgba(0,0,0,.25)}
+.stage .pill:nth-child(3n+2){background:var(--y);color:#111}
+.stage .pill:nth-child(3n){background:var(--g);color:#fff}
+.stage .ft{font:800 6.4cqw/1.2 Montserrat,sans-serif;margin-top:5cqw}
+.stage .cta{display:flex;flex-direction:column;align-items:center;gap:3.4cqw}
+.stage .cl{font-size:8.6cqw;line-height:1;color:var(--y);white-space:nowrap}
+.stage .pw{position:relative;width:46cqw}
+.stage .pw img{display:block;width:100%;border-radius:2cqw;border:.8cqw solid #fff;box-shadow:0 3cqw 6cqw rgba(0,0,0,.45)}
+.stage .stamp{position:absolute;right:-9cqw;top:5cqw;background:var(--g);font:900 6cqw/1 Montserrat,sans-serif;padding:2cqw 3cqw;border-radius:2cqw;border:.7cqw solid #fff;white-space:nowrap}
+.stage .nums{background:var(--g);border-radius:3cqw;padding:2.2cqw 4.4cqw;display:flex;flex-direction:column;align-items:center;font:900 5.4cqw/1.25 Montserrat,sans-serif}
+.stage .nums small{font:700 3cqw/1.4 Montserrat,sans-serif}
+.stage .big .num{line-height:.9;color:var(--y)}
+.stage .big .num.w{color:#fff}
+.stage .yb{width:100%;text-align:left}
+.stage .bl{font-size:22cqw;line-height:1;text-align:center}
+.stage .tr{position:relative;height:8cqw;background:rgba(255,255,255,.15);border-radius:4cqw;margin:5cqw 0}
+.stage .fi{position:absolute;left:0;top:0;bottom:0;background:#fff;border-radius:4cqw 0 0 4cqw;transform-origin:left}
+.stage .rs{position:absolute;top:0;bottom:0;background:var(--y);border-radius:0 4cqw 4cqw 0}
+.stage .bt{font:800 5.6cqw/1.25 Montserrat,sans-serif}
+.stage .bt.r{text-align:right;margin-top:3cqw}
+.stage .gl{position:relative;line-height:1}
+.stage .gr,.stage .gc{position:absolute;inset:0;opacity:.85}
+.stage .gr{color:#ff2b4f}.stage .gc{color:#18e0ff}
+.stage .gr .y,.stage .gc .y{color:inherit}
+.stage .gb{position:relative}
+.stage .gl div div{white-space:nowrap}
+.stage .frm{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage .ftag{font-size:9cqw;line-height:1;margin-bottom:2.4cqw}
+.stage .frm.af .ftag{color:var(--y)}
+.stage .fv{position:relative;width:60cqw;height:86cqw;border-radius:3cqw;overflow:hidden;background:linear-gradient(160deg,#a3aab0,#6d757c);border:.6cqw solid rgba(255,255,255,.85)}
+.stage .frm.af .fv{background:linear-gradient(160deg,#ffb340,#e8434a 58%,#0b3e69)}
+.stage .bag{position:absolute;left:19cqw;top:32cqw;width:22cqw;height:24cqw;background:#c9ccd0;border-radius:1.5cqw}
+.stage .bag i{position:absolute;left:25%;right:25%;top:-6cqw;height:9cqw;border:1.5cqw solid #c9ccd0;border-bottom:0;border-radius:6cqw 6cqw 0 0}
+.stage .frm.af .bag{background:#fff8ec}.stage .frm.af .bag i{border-color:#fff8ec}
+.stage .plain{position:absolute;left:3cqw;bottom:4cqw;font:500 3.4cqw Arial,sans-serif;color:#f1f1f1}
+.stage .zapw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.stage .zap{background:var(--r);font:900 6cqw/1 Montserrat,sans-serif;padding:2.6cqw 4cqw;border-radius:2cqw;transform:rotate(-6deg)}
+.stage .pt{position:absolute;left:0;right:0;top:6cqw;font-size:6cqw;line-height:1.05}
+.stage .pt b{display:block}
+.stage .stk{position:absolute;right:3cqw;top:26cqw;width:15cqw;height:15cqw;border-radius:50%;background:var(--y);color:#111;font:900 4.2cqw/15cqw Montserrat,sans-serif}
+.stage .fsub{position:absolute;left:3cqw;right:3cqw;bottom:4cqw;font:800 4.2cqw/1.2 Montserrat,sans-serif;background:rgba(0,0,0,.6);padding:1.2cqw 2cqw;border-radius:1.5cqw}
+.stage .wipe{position:absolute;inset:0;background:var(--y)}
+.stage .lab{position:absolute;background:#fff;color:#0b3e69;font:800 3.8cqw/1 Montserrat,sans-serif;padding:1.8cqw 3cqw;border-radius:6cqw;white-space:nowrap;box-shadow:0 1cqw 0 rgba(0,0,0,.25)}
+.stage .tix{display:flex;flex-direction:column;align-items:center;gap:5cqw}
+.stage .tg{display:flex;flex-direction:column;align-items:center}
+.stage .tg small{font:800 4.4cqw/1 Montserrat,sans-serif;margin-bottom:1.6cqw}
+.stage .tk{font:900 8.4cqw/1 Montserrat,sans-serif;padding:3.4cqw 9cqw;border:.8cqw solid #111;border-radius:2cqw;color:#111;white-space:nowrap;-webkit-mask:radial-gradient(circle at 0 50%,#0000 2.6cqw,#000 2.7cqw) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 2.6cqw,#000 2.7cqw) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 2.6cqw,#000 2.7cqw) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 2.6cqw,#000 2.7cqw) right/51% 100% no-repeat}
+.stage .tk.ty{background:var(--y)}.stage .tk.tgn{background:var(--g);color:#fff}
+.stage .por{display:flex;flex-direction:column;align-items:center}
+.stage .pf{width:58cqw;height:72cqw;border-radius:4cqw;overflow:hidden;border:1cqw solid var(--y);background:#0b3e69}
+.stage .pf img{width:100%;height:100%;object-fit:cover;display:block}
+.stage .por .scr{font-size:11cqw;margin-top:-5cqw;color:var(--y)}
+.stage .nm{font:900 5.6cqw/1.1 Montserrat,sans-serif;background:var(--g);padding:1.6cqw 3.4cqw;border-radius:1.5cqw;margin-top:1cqw;text-transform:uppercase;white-space:nowrap}
+.stage .rl{font:700 4.4cqw Montserrat,sans-serif;margin-top:1.6cqw}
+.stage .prf{border:.8cqw dashed rgba(255,255,255,.85);border-radius:4cqw;padding:7cqw 6cqw;display:flex;flex-direction:column;gap:3cqw;width:82cqw}
+.stage .prf b{font-size:9cqw;color:var(--y)}
+.stage .prf span{font:700 5cqw/1.3 Montserrat,sans-serif}
+.stage .chat{width:100%;display:flex;flex-direction:column;gap:4.4cqw}
+.stage .ch{font-size:10cqw;line-height:1;color:var(--y);align-self:center;margin-bottom:2cqw;white-space:nowrap}
+.stage .bub{position:relative;max-width:80%;padding:3.2cqw 4.2cqw;border-radius:4cqw;font:700 5cqw/1.3 Montserrat,sans-serif;text-align:left}
+.stage .bub small{display:block;font:800 3.3cqw/1.2 Montserrat,sans-serif;opacity:.75;margin-bottom:1cqw}
+.stage .bub.q{align-self:flex-start;background:#fff;color:#14263a;border-bottom-left-radius:1cqw}
+.stage .bub.a{align-self:flex-end;background:var(--g);border-bottom-right-radius:1cqw}
+.stage .stp{position:absolute;right:-7cqw;top:-5cqw;border:.8cqw solid var(--r);color:var(--r);font:900 3.6cqw/1 Montserrat,sans-serif;padding:1.4cqw 2cqw;border-radius:1.5cqw;background:#fff;text-transform:uppercase;white-space:nowrap}
+.stage .drn{position:relative;display:flex;flex-direction:column;align-items:center;width:100%}
+.stage .drn .num,.stage .calc .num{font-size:22cqw;line-height:1;color:var(--y);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage .cur{font:900 6cqw/1 Montserrat,sans-serif;margin-top:1.4cqw}
+.stage .minus{position:absolute;left:50%;top:6cqw;margin-left:-15cqw;width:30cqw;background:var(--r);font:800 5cqw/1 Montserrat,sans-serif;padding:1.8cqw 0;border-radius:6cqw}
+.stage .jan{font:900 6.6cqw/1 Montserrat,sans-serif;margin-top:9cqw}
+.stage .jan b{color:var(--r);background:#fff;padding:.6cqw 2cqw;border-radius:1.5cqw;display:inline-block}
+.stage .calc{display:flex;flex-direction:column;align-items:center;gap:1.8cqw}
+.stage .pill2{background:#fff;color:#0b3e69;font:800 5.2cqw/1 Montserrat,sans-serif;padding:2.6cqw 4.4cqw;border-radius:8cqw}
+.stage .op{font:900 8cqw/1 Montserrat,sans-serif;color:var(--y)}
+.stage .note{font:600 3.5cqw/1.3 Montserrat,sans-serif;opacity:.85}
+.stage .badge{background:var(--g);font:900 5cqw/1 Montserrat,sans-serif;padding:2cqw 4cqw;border-radius:2cqw;transform:rotate(-3deg)}
+.stage .gift{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:4cqw}
+.stage .rays{position:absolute;left:50%;top:50%;width:150cqw;height:150cqw;margin:-75cqw 0 0 -75cqw;border-radius:50%;background:repeating-conic-gradient(rgba(247,226,59,.2) 0 8deg,transparent 8deg 22deg)}
+.stage .gt{position:relative;font-size:10.5cqw;line-height:1.02;margin-bottom:14cqw}
+.stage .gbx{position:relative;width:44cqw;height:32cqw;background:var(--y);border-radius:1.5cqw}
+.stage .gbx .rb,.stage .lid::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:8cqw;margin-left:-4cqw;background:var(--g)}
+.stage .lid{position:absolute;left:50%;bottom:calc(4cqw + 31cqw);width:50cqw;height:10cqw;margin-left:-25cqw;background:#ffeb5c;border-radius:1.5cqw}
+.stage .lid .bw{position:absolute;left:50%;top:-7cqw;width:16cqw;height:8cqw;margin-left:-8cqw;border:2.2cqw solid var(--g);border-bottom:0;border-radius:50% 50% 0 0}
+.stage .cp2{display:flex;background:rgba(3,25,48,.65);border-radius:4cqw;padding:3cqw 5cqw;font-size:25cqw;line-height:1}
+.stage .mkd{overflow:hidden;display:inline-block}
+.stage .dg,.stage .col{display:inline-block}
+.stage .col{color:var(--y)}
+.stage .feed,.stage .phw{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage .phn{position:relative;width:54cqw;height:96cqw;border-radius:7cqw;background:#0a0f16;padding:2.2cqw;box-shadow:0 3cqw 8cqw rgba(0,0,0,.5)}
+.stage .phw .phn{height:84cqw;width:58cqw}
+.stage .scrn{position:relative;width:100%;height:100%;border-radius:5cqw;overflow:hidden;background:#eef2f6}
+.stage .fcol{display:flex;flex-direction:column;gap:2cqw;padding:2cqw}
+.stage .card{height:30cqw;border-radius:2.5cqw;background:#fff;padding:2cqw;display:flex;flex-direction:column;gap:1.4cqw;flex:none}
+.stage .card i{flex:1;border-radius:1.5cqw;background:linear-gradient(135deg,#9ec5e8,#3a7bbf)}
+.stage .card:nth-child(3n+2) i{background:linear-gradient(135deg,#ffd36b,#f08a3c)}
+.stage .card:nth-child(3n) i{background:linear-gradient(135deg,#a6e3a1,#3ea55a)}
+.stage .card b{height:2cqw;border-radius:1cqw;background:#d5dbe2;flex:none}
+.stage .card b:last-child{width:60%}
+.stage .thumb{position:absolute;right:16%;bottom:14%;width:9cqw;height:9cqw;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 1.6cqw rgba(255,255,255,.35)}
+.stage .fx{position:absolute;left:0;right:0;top:50%;margin-top:-15cqw;display:flex;flex-direction:column;align-items:center}
+.stage .fx b{font-size:16cqw;line-height:1;color:var(--y);text-shadow:0 1cqw 0 #000}
+.stage .fx span{background:#111;font:800 5.2cqw/1.2 Montserrat,sans-serif;padding:1.6cqw 3cqw;border-radius:2cqw;margin-top:2cqw}
+.stage .scrn.nt{background:linear-gradient(170deg,#1b2b44,#0b1220);padding:10cqw 2.4cqw 2cqw;display:flex;flex-direction:column;gap:2.4cqw}
+.stage .ptime{position:absolute;top:3cqw;left:0;right:0;font:800 3.4cqw Montserrat,sans-serif}
+.stage .note2{display:flex;gap:2cqw;background:rgba(255,255,255,.94);color:#111;border-radius:3cqw;padding:2.4cqw;text-align:left}
+.stage .ic{flex:none;width:7cqw;height:7cqw;border-radius:1.8cqw;background:var(--g);position:relative}
+.stage .ic::after{content:'';position:absolute;inset:1.8cqw 1.5cqw 2.2cqw;background:#fff;border-radius:1cqw}
+.stage .note2 b{display:block;font:800 3.3cqw/1.2 Montserrat,sans-serif}
+.stage .note2 span{display:block;font:600 3.3cqw/1.3 Montserrat,sans-serif}
+.stage .phw .pre{margin-bottom:4cqw}
+.stage .spl{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:2cqw}
+.stage .sb{border-radius:4cqw;padding:5.5cqw 4cqw;display:flex;flex-wrap:wrap;justify-content:center;gap:2.4cqw}
+.stage .sb.a{background:rgba(3,25,48,.6)}
+.stage .sb.b{background:rgba(247,226,59,.14);border:.6cqw solid var(--y)}
+.stage .sh{width:100%;font-size:8cqw;line-height:1.05}
+.stage .si2{display:inline-block;background:#fff;color:#0b3e69;font:800 4.6cqw/1 Montserrat,sans-serif;padding:1.8cqw 3.6cqw;border-radius:6cqw}
+.stage .vs{align-self:center;width:13cqw;height:13cqw;border-radius:50%;background:var(--y);color:#111;font:900 4.6cqw/13cqw Montserrat,sans-serif;margin:-5cqw 0;z-index:1;position:relative}
+.stage .chk{display:flex;flex-direction:column;gap:2.6cqw;width:100%}
+.stage .cr{display:flex;align-items:center;gap:3cqw;text-align:left;font:800 4.6cqw/1.2 Montserrat,sans-serif;background:rgba(3,25,48,.55);padding:2.6cqw 3cqw;border-radius:3cqw}
+.stage .cr .ck{width:7cqw;height:7cqw}
+.stage .edt{display:flex;flex-direction:column;align-items:center;width:100%}
+.stage .lap{width:86cqw;background:#111821;border-radius:3cqw 3cqw 0 0;padding:2.2cqw;border:.5cqw solid #2a3644;border-bottom:0}
+.stage .lsc{background:#0d141d;border-radius:1.2cqw;overflow:hidden;display:flex;flex-direction:column;gap:1.5cqw;padding:1.5cqw}
+.stage .pv{height:30cqw;border-radius:1cqw;background:linear-gradient(140deg,#155c93,#0a3a63);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8cqw;line-height:1}
+.stage .pv b{display:block}
+.stage .tlw{position:relative;display:flex;flex-direction:column;gap:1.2cqw;padding:1cqw 0}
+.stage .trk{position:relative;height:5cqw;background:#1a2532;border-radius:.8cqw}
+.stage .clip{position:absolute;top:0;bottom:0;border-radius:.8cqw}
+.stage .kfr{position:absolute;top:50%;width:2.4cqw;height:2.4cqw;margin:-1.2cqw 0 0 -1.2cqw;background:var(--y)}
+.stage .phd{position:absolute;top:0;bottom:0;width:.5cqw;background:#ff4757}
+.stage .lb{display:block;width:96cqw;height:3.4cqw;background:#2a3644;border-radius:0 0 3cqw 3cqw}
+.stage .edt .sub{font-size:8cqw;font-family:'Rubik Dirt',Impact,sans-serif;text-transform:uppercase;margin-top:5cqw}
+.stage .pho{position:relative;width:100%;height:100%}
+.stage .pol{position:absolute;left:50%;top:42%;width:42cqw;background:#fff;padding:2cqw 2cqw 6.5cqw;box-shadow:0 2cqw 4cqw rgba(0,0,0,.4)}
+.stage .pol i{display:block;height:38cqw;background:linear-gradient(140deg,#5b8fbf,#1d4f7d)}
+.stage .pol span{position:absolute;left:0;right:0;bottom:1.8cqw;font:700 2.8cqw/1 Montserrat,sans-serif;color:#333}
+.stage .pho .pre{position:absolute;left:0;right:0;bottom:0;margin:0;font-size:8cqw;font-weight:900}
+.stage .cw{width:100%;background:#f6f3ee;color:#1f1d1a;border-radius:4cqw;overflow:hidden;box-shadow:0 3cqw 8cqw rgba(0,0,0,.45);text-align:left}
+.stage .cbar{display:flex;align-items:center;gap:1.4cqw;padding:2.4cqw 3cqw;background:#ebe6de}
+.stage .cbar i{width:2.4cqw;height:2.4cqw;border-radius:50%;background:#d0c8bc}
+.stage .cbar span{margin-left:auto;font:800 3.6cqw/1 Montserrat,sans-serif;color:#c15f3c}
+.stage .cin{margin:3cqw;padding:3cqw 3cqw 10cqw;background:#fff;border:.4cqw solid #ddd5c9;border-radius:3cqw;font:600 4.3cqw/1.4 Montserrat,sans-serif;min-height:24cqw;position:relative}
+.stage .caret{display:inline-block;width:.5cqw;height:4.4cqw;background:#c15f3c;vertical-align:middle}
+.stage .send{position:absolute;right:2.4cqw;bottom:2.4cqw;width:6.4cqw;height:6.4cqw;border-radius:1.8cqw;background:#c15f3c}
+.stage .send::after{content:'';position:absolute;left:50%;top:55%;width:2cqw;height:2cqw;margin:-1cqw 0 0 -1cqw;border:solid #fff;border-width:.7cqw 0 0 .7cqw;transform:rotate(45deg)}
+.stage .cpv{margin:0 3cqw 3cqw;height:34cqw;border-radius:3cqw;background:radial-gradient(120% 90% at 50% 30%,#1a68a3,#0c4372);display:flex;align-items:center;justify-content:center;position:relative;font-size:9.4cqw;line-height:1;color:#fff}
+.stage .cout span{display:inline-block}
+.stage .plab{position:absolute;left:2.6cqw;top:2.2cqw;font:700 3cqw/1 Montserrat,sans-serif;color:rgba(255,255,255,.75);text-transform:none}
+.stage .cal{display:flex;flex-direction:column;align-items:center}
+.stage .pgs{position:relative;width:58cqw;height:58cqw;perspective:200cqw}
+.stage .pg{position:absolute;inset:0;background:#fff;border-radius:4cqw;overflow:hidden;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;box-shadow:0 2cqw 0 rgba(0,0,0,.22);backface-visibility:hidden}
+.stage .pg b{display:block;width:100%;background:var(--r);font:900 8cqw/1 Montserrat,sans-serif;padding:4cqw 0}
+.stage .pg span{flex:1;display:flex;align-items:center;font-size:19cqw;line-height:1;color:#0b3e69}
+.stage .cal .pre{margin:6cqw 0 0}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><b>WEALTHY</b><small>STUDIO</small></div>
+      <h1>12 vidéos pour remplir la formation du 20 décembre</h1>
+      <p class="lede">Trois vidéos par jour, du jeudi 17 au dimanche 20 décembre. Chaque journée a une mission : réveiller, faire désirer, faire décider, déclencher. Le lecteur ci-contre enchaîne les 12 accroches : c’est ce que les gens verront dans la première seconde.</p>
+      <div class="facts">
+        <div><b>12</b><span>vidéos verticales 9:16</span></div>
+        <div><b>35–55 s</b><span>par vidéo, jamais plus d’une minute</span></div>
+        <div><b>4 voix</b><span>Google AI Studio, une par rôle</span></div>
+      </div>
+      <p class="small">Aperçus animés (animatics) : le rythme, les scènes et le texte sont définitifs ; le style d’animation sera calé sur ta vidéo d’inspiration.</p>
+    </div>
+    <div class="ply" id="reel"></div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#calendrier">Calendrier</a>
+  <a href="#j1">Jeudi 17</a>
+  <a href="#j2">Vendredi 18</a>
+  <a href="#j3">Samedi 19</a>
+  <a href="#j4">Dimanche 20</a>
+  <a href="#voix">Voix</a>
+  <a href="#production">Production</a>
+  <a href="#infos">Ce qu’il me faut</a>
+</nav>
+
+<section class="band" id="calendrier">
+  <div class="wrap">
+    <h2>Du « pourquoi » au « maintenant »</h2>
+    <p class="intro">Chaque jour fait avancer le spectateur d’une marche : il découvre l’opportunité, il imagine le résultat, il lève ses freins, il appelle. Les horaires suivent les pics d’usage des réseaux (matin, pause de midi, soirée), en heure locale.</p>
+    <div class="days" id="days"></div>
+  </div>
+</section>
+
+<section class="band" id="videos">
+  <div class="wrap">
+    <h2>Les 12 vidéos, scène par scène</h2>
+    <p class="intro">Pour chaque vidéo : l’aperçu animé (clique une ligne du storyboard pour y sauter), l’accroche, la raison du thème, le script de voix off à copier dans Google AI Studio et le réglage de la voix.</p>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="band" id="voix">
+  <div class="wrap">
+    <h2>Une voix signature, trois voix de rôle</h2>
+    <p class="intro">Ma recommandation : Puck porte la marque (énergie, opportunité), et chaque changement de voix annonce un format. Charon quand on fait réfléchir, Kore quand on presse, un duo pour le dialogue. Le public reconnaît la marque à Puck, et chaque nouvelle voix relance l’attention sur 12 vidéos en 4 jours. Si tu préfères une seule voix, garde Puck partout et change seulement les instructions de style.</p>
+    <div class="vgrid">
+      <div class="vc">
+        <h3>Puck</h3>
+        <p class="gd">Voix masculine, enjouée · voix signature</p>
+        <p>Énergie, opportunité, démonstration. Aussi Salif dans le dialogue de V7.</p>
+        <div class="chips" data-voice="puck"></div>
+        <p class="style" id="st-puck"></p>
+        <button class="cp" data-el="st-puck">Copier le réglage</button>
+      </div>
+      <div class="vc">
+        <h3>Charon</h3>
+        <p class="gd">Voix masculine, grave et posée · réflexion</p>
+        <p>Bilan de l’année, IA, formateur, projection à trois mois : les vidéos qui font réfléchir.</p>
+        <div class="chips" data-voice="charon"></div>
+        <p class="style" id="st-charon"></p>
+        <button class="cp" data-el="st-charon">Copier le réglage</button>
+      </div>
+      <div class="vc">
+        <h3>Kore</h3>
+        <p class="gd">Voix féminine, ferme · urgence</p>
+        <p>La veille et le jour J : une voix nouvelle qui casse l’habitude et signale que c’est maintenant.</p>
+        <div class="chips" data-voice="kore"></div>
+        <p class="style" id="st-kore"></p>
+        <button class="cp" data-el="st-kore">Copier le réglage</button>
+      </div>
+      <div class="vc">
+        <h3>Leda + Puck</h3>
+        <p class="gd">Deux intervenants · dialogue</p>
+        <p>Mode multi-intervenants d’AI Studio : Awa (Leda) et Salif (Puck). Le script est déjà au format « Nom: réplique ».</p>
+        <div class="chips" data-voice="duo"></div>
+        <p class="style" id="st-duo"></p>
+        <button class="cp" data-el="st-duo">Copier le réglage</button>
+      </div>
+    </div>
+    <ul class="tips">
+      <li>Les nombres sont écrits en lettres dans les scripts (« vingt décembre », « cinquante-cinq mille francs CFA ») : la voix les lit sans hésiter.</li>
+      <li>Les numéros de téléphone ne sont jamais lus : ils restent à l’écran, la voix dit « les numéros sont à l’écran ».</li>
+      <li>Teste la prononciation de « Grisoun Bachirou Nombre ». Si elle accroche, écris-le en phonétique dans le script (par exemple « Gri-soune »).</li>
+      <li>Accent local en option : ajoute « avec un léger accent d’Afrique de l’Ouest » au réglage. À tester, le rendu varie selon les voix.</li>
+      <li>Génère chaque script en une seule prise pour un ton naturel, puis découpe aux pauses au montage.</li>
+      <li>Exporte en WAV : c’est le fichier que je cale ensuite sur l’animation.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="production">
+  <div class="wrap">
+    <h2>De l’aperçu à la vidéo finale</h2>
+    <ol class="flow">
+      <li><b>Inspiration</b><span>Tu m’envoies la vidéo de référence : je cale le rythme, les transitions et la typographie.</span></li>
+      <li><b>Animation</b><span>J’anime chaque vidéo en 1080×1920 à 30 images par seconde, aux couleurs de l’affiche.</span></li>
+      <li><b>Voix</b><span>Tu génères les voix dans Google AI Studio avec les scripts et réglages de cette page.</span></li>
+      <li><b>Calage</b><span>Tu me renvoies les WAV : je cale chaque scène sur la voix, et j’ajoute musique et bruitages.</span></li>
+      <li><b>Publication</b><span>Export MP4, publication aux heures du calendrier sur TikTok, Reels, Facebook et Statuts WhatsApp.</span></li>
+    </ol>
+    <h4>Règles communes aux 12 vidéos</h4>
+    <ul class="tips">
+      <li>L’accroche est écrite et dite dans la première seconde et demie.</li>
+      <li>Sous-titres animés du début à la fin : beaucoup de gens regardent sans le son.</li>
+      <li>Une idée par vidéo, un seul appel à l’action : appeler ou écrire.</li>
+      <li>La même carte de fin partout (affiche, « 20 DÉC », numéros) pour ancrer la marque.</li>
+      <li>Couleurs de l’affiche uniquement : bleu texturé, blanc, jaune pour les mots clés, vert pour l’action.</li>
+      <li>Musique selon la voix : afro énergique sous Puck, piano et nappes sous Charon, pulsation tendue sous Kore.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="infos">
+  <div class="wrap">
+    <h2>Ce qu’il me faut pour finaliser</h2>
+    <ul class="need">
+      <li><span>La vidéo d’inspiration, pour caler le style d’animation.</span><em>Les 12 vidéos</em></li>
+      <li><span>Le programme des 3 jours, et la confirmation que les débutants complets sont acceptés (« on part des bases »).</span><em>V4 · V7 · V12</em></li>
+      <li><span>Une ou deux réalisations réelles du formateur : un client, un projet, un chiffre. Je n’invente rien à sa place.</span><em>V6</em></li>
+      <li><span>Les places en présentiel sont-elles limitées ? Si oui, on l’annonce : c’est l’urgence la plus forte.</span><em>V9 · V10</em></li>
+      <li><span>Peut-on encore s’inscrire le 20, et rejoindre la suite en ligne pendant la formation ?</span><em>V10 · V12</em></li>
+      <li><span>Le logo Wealthy Studio en PNG et une photo HD détourée du formateur.</span><em>V6 · cartes de fin</em></li>
+      <li><span>Des photos et vidéos du jour 1, avec l’accord des participants.</span><em>V12</em></li>
+      <li><span>Aujourd’hui, la journée est entamée : les trois vidéos du jeudi sont prévues à 18h00, 20h00 et 21h30. Si c’est trop juste, V3 passe vendredi matin et V4 glisse d’un créneau.</span><em>Jeudi 17</em></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Les aperçus sont animés en direct dans la page. Les durées sont estimées d’après la longueur des scripts et la vitesse de chaque voix ; elles seront ajustées sur les vraies voix.</div></footer>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/ ([?!:»])/g,'&nbsp;$1').replace(/« /g,'«&nbsp;');
+const fmt=s=>esc(s).replace(/\*(.+?)\*/g,'<b class="y">$1</b>').replace(/_(.+?)_/g,'<b class="g">$1</b>');
+const plain=s=>String(s).replace(/[*_]/g,'');
+const wc=s=>s.split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
+const h=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const ft=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+
+const VO={
+ puck:{n:'Puck',rate:2.75,style:"Parle en français avec une voix jeune, énergique et souriante, comme une publicité de réseaux sociaux qui donne envie d’agir. Rythme rapide mais très bien articulé. Marque une micro-pause avant les mots importants."},
+ charon:{n:'Charon',rate:2.35,style:"Parle en français d’une voix grave, calme et assurée, comme le narrateur d’un documentaire inspirant. Rythme modéré. Laisse une vraie pause après chaque question."},
+ kore:{n:'Kore',rate:2.6,style:"Parle en français d’une voix féminine ferme et confiante, avec une urgence maîtrisée. Phrases courtes et détachées, rythme soutenu, appuie chaque date."},
+ duo:{n:'Leda + Puck',rate:2.6,style:"Dialogue en français entre deux personnes. Awa (voix Leda) parle comme une jeune femme hésitante et un peu sceptique. Salif (voix Puck) répond avec énergie et bienveillance, comme un grand frère qui motive. Échanges vifs, sans temps mort."}
+};
+
+const DAYS=[
+ {s:'Jeu 17',l:'Jeudi 17 décembre',k:'Le réveil',m:'Arrêter le scroll et prouver que l’opportunité est réelle, maintenant : l’IA et la saison des fêtes.',t:['18h00','20h00','21h30'],note:'Aujourd’hui : créneaux du soir, la journée est déjà entamée.'},
+ {s:'Ven 18',l:'Vendredi 18 décembre',k:'Le désir',m:'Faire voir le résultat : l’avantage de l’IA, la différence avant/après, le visage du formateur.',t:['07h30','12h30','20h00']},
+ {s:'Sam 19',l:'Samedi 19 décembre',k:'La décision',m:'Faire tomber les freins (créativité, temps, niveau, prix) et lancer le compte à rebours.',t:['07h30','12h30','20h00']},
+ {s:'Dim 20',l:'Dimanche 20 décembre',k:'Jour J',m:'Dernier appel, projection à trois mois, puis la preuve du jour 1 pour ceux qui hésitent encore.',t:['07h30','12h30','20h00']}
+];
+
+const NOTE={
+ slam:"Les mots claquent un par un (zoom 260 % → 100 %), mots clés en jaune, secousse caméra à chaque impact.",
+ lines:"Les lignes montent une à une derrière un masque, mots clés en jaune.",
+ strike:"Chaque ligne arrive puis se fait barrer en rouge ; la réponse claque avec une coche verte.",
+ steps:"Étapes empilées, reliées par des flèches qui se dessinent ; chacune apparaît sur le mot prononcé.",
+ title:"Le titre de l’affiche se recompose ligne par ligne (glissements gauche/droite), « CLAUDE » pulse en jaune, « 3 jours » s’écrit à la main.",
+ tags:"Titre manuscrit jaune, puis pastilles blanches, jaunes et vertes qui rebondissent au rythme de la voix.",
+ cta:"Carte de fin commune : l’affiche monte en tournant, tampon « 20 DÉC », bandeau vert avec les deux numéros.",
+ big:"Grand chiffre au centre, impact et secousse, sous-titre qui monte.",
+ bar:"Barre de l’année qui se remplit jusqu’à 96 %, puis le dernier segment s’allume en jaune et pulse.",
+ glitch:"Texte en glitch (décalages rouge et cyan) qui se stabilise, secousse caméra.",
+ frame_before:"Cadre « vidéo » terne : image plate, texte basique, puis la vidéo est balayée vers le haut : « Zappée en 2 s ».",
+ frame_after:"Même cadre en couleur : zooms rythmés, titre qui claque, sticker « −20 % », sous-titres, volet de transition ; les étiquettes des techniques apparaissent autour.",
+ ticket:"Tickets de l’affiche (jaune « PASS », vert « 3 MOIS ») qui entrent en glissant avec un impact.",
+ portrait:"Photo du formateur révélée par un cercle qui s’ouvre, léger zoom arrière, nom en bandeau vert, « Formateur » écrit à la main.",
+ proof:"Carte preuve : capture d’un vrai projet du formateur (à fournir).",
+ chat:"Bulles de discussion : l’excuse d’Awa (blanche), puis la réponse de Salif (verte) ; un tampon « Excuse balayée » tombe sur l’excuse.",
+ drain:"Le montant fond pendant que « − Sorties », « − Habits », « − Cadeaux » s’envolent ; « Janvier : 0 FCFA » claque.",
+ calc:"Calcul animé : 3 jours + 3 mois, le compteur descend de 55 000 à 591 FCFA par jour, badge « moins de 600 ».",
+ gift:"Boîte cadeau jaune à ruban vert, le couvercle saute, rayons de lumière, le texte sort de la boîte.",
+ clock:"Horloge 20:00 dont les chiffres tombent un à un, deux-points qui clignotent (tic-tac en son).",
+ feed:"Téléphone avec un fil qui défile sans fin sous le pouce, « Et toi ? » claque par-dessus.",
+ check:"Récapitulatif : chaque ligne glisse et se coche en vert.",
+ editor:"Ordinateur : les clips glissent sur la timeline, la tête de lecture avance, les images clés apparaissent.",
+ photos:"Polaroïds des vraies photos du jour 1 qui tombent et s’empilent.",
+ claude:"Fenêtre Claude : le prompt se tape lettre par lettre, envoi, puis le titre généré rebondit lettre par lettre dans l’aperçu. Bruit de clavier.",
+ cal:"Pages de calendrier qui se tournent jusqu’au mois voulu.",
+ phone:"Téléphone au centre, notifications qui tombent et s’empilent, vibration à chaque message (son « ding »).",
+ split:"Écran coupé en deux blocs avec « OU » au centre ; les éléments de chaque bloc rebondissent."
+};
+
+const V=[
+{voice:'puck',title:"Cette vidéo a été animée avec Claude",hook:"« Tout ce que tu vois bouger ici… a été animé par une IA. »",
+ obj:"Arrêter le scroll avec une preuve, pas une promesse, et présenter la formation.",
+ msg:"Le motion design n’est plus réservé à ceux qui maîtrisent des logiciels compliqués : tu décris, Claude anime, tu réalises.",
+ why:"La vidéo est sa propre démonstration. Le spectateur se dit « si c’est possible, je veux savoir le faire » : c’est la curiosité qui fait appeler.",
+ music:"Beat afro-électro énergique, impacts sur chaque mot de l’accroche, cliquetis de clavier sur la scène Claude.",
+ check:"La phrase d’accroche n’est vraie que si la vidéo finale est animée avec Claude, ce qui est le plan.",
+ scenes:[
+ {t:'slam',lines:["Cette vidéo ?","Animée par","une *IA*."],vo:"Tout ce que tu vois bouger dans cette vidéo…"},
+ {t:'claude',prompt:"Anime le titre MOTION DESIGN : rebond, jaune et blanc, style affiche.",out:[["MOTION",""],["DESIGN","y"]],vo:"a été animé avec une intelligence artificielle. Les textes, les transitions, les effets."},
+ {t:'strike',items:["Un logiciel à 1 000 boutons","Des années d’études"],final:"Une idée + *Claude*",vo:"Pas de logiciel à mille boutons. Pas des années d’apprentissage. Juste une idée… et Claude."},
+ {t:'steps',items:["Tu *décris*","Claude *anime*","Tu *réalises*"],vo:"Tu décris ce que tu veux, Claude l’anime, et toi, tu deviens le réalisateur."},
+ {t:'title',vo:"C’est exactement ce que tu vas apprendre à la School of Video Editing et Motion Design avec Claude."},
+ {t:'tags',head:"3 jours d’immersion",items:["Montage vidéo","Motion design","IA avec Claude","En ligne","Présentiel"],vo:"Trois jours d’immersion, en ligne ou en présentiel, pour maîtriser le montage vidéo et le motion design, avec l’IA comme assistant."},
+ {t:'cta',line:"Réserve ta place",vo:"Le vingt décembre, ça commence. Réserve ta place : appelle ou écris aux numéros à l’écran."}]},
+
+{voice:'puck',title:"Décembre, la saison des vidéos",hook:"« En décembre, tout le monde a besoin d’une vidéo. »",
+ obj:"Montrer une opportunité d’argent immédiate, liée à la saison.",
+ msg:"Mariages, baptêmes, promos de Noël, vœux 2027 : la demande de vidéos explose en fin d’année, et ceux qui savent monter sont sollicités.",
+ why:"On ne vend plus une formation, on vend un revenu. Les 55 000 FCFA deviennent un outil de travail, pas une dépense.",
+ music:"Afrobeat festif, clochettes de Noël discrètes, « ding » à chaque notification.",
+ scenes:[
+ {t:'cal',pages:[{m:"DÉCEMBRE",n:"2026"}],head:"Tout le monde a besoin d’une *vidéo*.",vo:"En décembre, tout le monde a besoin d’une vidéo.",n:"Une page de calendrier « DÉCEMBRE » tombe et rebondit, la phrase monte en dessous."},
+ {t:'tags',head:"La saison des vidéos",items:["Mariages","Baptêmes","Fêtes de fin d’année","Promos de Noël","Vœux 2027","Bilans d’entreprise"],vo:"Les mariages. Les baptêmes. Les fêtes de fin d’année. Les boutiques et leurs promos de Noël. Les entreprises qui veulent souhaiter la bonne année à leurs clients."},
+ {t:'slam',lines:["Qui va faire","toutes ces","*vidéos* ?"],vo:"Alors… qui va faire toutes ces vidéos ?"},
+ {t:'phone',head:"Pendant ce temps…",notes:[{f:"Boutique Awa",m:"Tu peux me faire une vidéo promo pour Noël ?"},{f:"Mariage Salif & Mariam",m:"Le montage du mariage, c’est combien ?"},{f:"Resto Le Baobab",m:"On veut une pub pour le 31 !"}],vo:"Pendant que certains se demandent comment gagner de l’argent en cette fin d’année, d’autres reçoivent des messages : « Tu peux me faire une vidéo ? »",n:"Téléphone au centre, des messages d’exemple tombent et s’empilent, le téléphone vibre à chaque message (son « ding »)."},
+ {t:'split',l:{h:"Ceux qui *cherchent*",i:["un revenu","une idée"]},r:{h:"Ceux qu’on *cherche*",i:["monteurs","motion designers"]},vo:"Toi, tu veux être de quel côté ?"},
+ {t:'title',vo:"En trois jours, la School of Video Editing et Motion Design avec Claude te donne la compétence que tout le monde cherche en ce moment."},
+ {t:'cta',line:"Début le 20 décembre",vo:"Début le vingt décembre. Appelle maintenant."}]},
+
+{voice:'charon',title:"Ton bilan 2026",hook:"« Dans 14 jours, 2026 sera terminée. »",
+ obj:"Créer un déclic le soir, au moment où les gens font le point sur leur année.",
+ msg:"Tu ne peux pas changer les mois passés, mais tu peux décider de comment se termine l’année, et de comment commence 2027.",
+ why:"Le bilan de fin d’année touche tout le monde. La formation devient la façon de bien finir l’année au lieu de la regretter.",
+ music:"Piano lent et nappe, montée douce sur « 2027 ».",
+ check:"« 14 jours » est juste pour le 17 décembre ; si la vidéo sort plus tard, on ajuste le chiffre.",
+ scenes:[
+ {t:'big',pre:"Il reste",from:365,to:14,sub:"jours en *2026*",vo:"Dans quatorze jours, 2026 sera terminée.",n:"Compteur qui défile de 365 à 14 et s’arrête net, avec un impact sourd."},
+ {t:'lines',lines:["Qu’est-ce que tu as","*vraiment* appris","cette année ?"],vo:"Question honnête : qu’est-ce que tu as vraiment appris cette année ?"},
+ {t:'strike',items:["Regardé","Liké","Partagé"],final:"*Appris* ?",vo:"Pas regardé. Pas liké. Appris. Une compétence que tu peux utiliser demain matin pour créer, travailler, gagner ta vie."},
+ {t:'bar',yr:"2026",pct:96,left:"351 jours déjà passés",right:"Les derniers, *c’est toi qui décides*",vo:"Si la réponse te gêne un peu… c’est normal. Tu ne peux pas changer les mois qui sont passés. Mais tu peux décider de comment se terminent les derniers jours."},
+ {t:'big',pre:"Rendez-vous le",txt:"20 DÉC",sub:"3 jours pour apprendre",vo:"Le vingt décembre, offre-toi trois jours pour apprendre le montage vidéo et le motion design avec Claude."},
+ {t:'big',txt:"2027",tone:'w',sub:"Commence-la avec une *compétence*",vo:"Et commence 2027 avec quelque chose entre les mains."},
+ {t:'cta',line:"Termine 2026 en beauté",vo:"School of Video Editing et Motion Design avec Claude. Les infos sont à l’écran."}]},
+
+{voice:'charon',title:"L’IA ne va pas te remplacer",hook:"« L’IA ne va pas te remplacer. Quelqu’un qui sait l’utiliser, oui. »",
+ obj:"Transformer la peur de l’IA en urgence d’apprendre, et mettre en avant ce qui rend la formation unique : « avec Claude ».",
+ msg:"L’IA est un assistant pour les idées, les scripts et les animations. La créativité reste à toi ; ce qui fait la différence, c’est la décision d’apprendre.",
+ why:"Un sujet qui fait réagir (commentaires, partages) et qui place la formation sur un terrain où peu d’autres sont présents.",
+ music:"Pulsation électro sombre, glitchs sonores sur l’accroche.",
+ scenes:[
+ {t:'slam',lines:["L’IA ne va pas","te remplacer."],vo:"L’intelligence artificielle ne va pas te remplacer."},
+ {t:'glitch',lines:["Quelqu’un qui","sait l’utiliser,","*oui*."],vo:"Mais quelqu’un qui sait l’utiliser… oui."},
+ {t:'split',vs:"VS",l:{h:"Avec l’IA",i:["Idées","Scripts","Animations"]},r:{h:"Sans l’IA",i:["En attente…"]},vo:"Aujourd’hui, un monteur qui maîtrise l’IA trouve ses idées plus vite, écrit ses scripts plus vite, et anime ses titres sans y passer la nuit.",n:"Écran coupé en deux : en haut, les tâches se cochent vite ; en bas, « En attente… » reste figé."},
+ {t:'lines',lines:["Celui qui refuse","d’apprendre…","*attend*."],vo:"Pendant ce temps, celui qui refuse d’apprendre… attend."},
+ {t:'lines',lines:["La différence ?","Pas le talent.","La *décision*."],vo:"La différence entre les deux ? Ce n’est pas le talent. C’est la décision d’apprendre."},
+ {t:'tags',head:"Claude, ton assistant",items:["Idées","Scripts","Animations"],foot:"Toi, tu gardes la *créativité*.",vo:"À la School of Video Editing et Motion Design avec Claude, tu apprends à faire de l’IA ton assistant : pour les idées, les scripts, les animations. Toi, tu gardes la créativité."},
+ {t:'cta',line:"N’attends pas",vo:"Trois jours, à partir du vingt décembre. En ligne ou en présentiel. Ne sois pas celui qui attend."}]},
+
+{voice:'puck',title:"Avant / Après",hook:"« Même vidéo. Deux résultats. »",
+ obj:"Faire voir concrètement la valeur du montage et du motion design.",
+ msg:"Ce n’est pas la caméra qui fait une bonne vidéo, c’est le montage : rythme, textes animés, sous-titres, transitions, musique.",
+ why:"Le format avant/après se regarde jusqu’au bout. Le spectateur voit exactement ce qu’il saura faire après trois jours.",
+ music:"Avant : son plat, presque rien. Après : drop afro-trap au moment de la bascule.",
+ check:"Idéalement, tourner un vrai clip brut (un produit ou une personne) et montrer sa version montée à la place de l’illustration.",
+ scenes:[
+ {t:'slam',lines:["Même vidéo.","Deux *résultats*."],vo:"Même vidéo. Même téléphone. Mais l’une, on la zappe en deux secondes… et l’autre, on la regarde jusqu’au bout."},
+ {t:'frame',mode:'before',vo:"Regarde. Avant : une vidéo brute, plate, sans rythme."},
+ {t:'frame',mode:'after',vo:"Après : des coupes dynamiques, des textes qui bougent, des sous-titres, des transitions, et une musique calée sur le rythme."},
+ {t:'lines',lines:["Pas la caméra.","Le *montage*.","Et le *motion*."],vo:"La différence, ce n’est pas la caméra. C’est le montage. Et le motion design."},
+ {t:'title',vo:"C’est exactement ce que tu vas apprendre en trois jours à la School of Video Editing et Motion Design avec Claude."},
+ {t:'ticket',mode:'mois',head:"Et après ?",vo:"Et pendant trois mois, on t’accompagne pour que tu continues à progresser."},
+ {t:'cta',line:"Réserve ta place",vo:"Le vingt décembre, en ligne ou en présentiel. Réserve ta place."}]},
+
+{voice:'charon',title:"Qui va te former ?",hook:"« Avant de payer une formation, pose-toi une question : qui va me former ? »",
+ obj:"Construire la confiance et donner un visage à l’offre.",
+ msg:"Tu apprends avec Grisoun Bachirou Nombre et Wealthy Studio, dont le montage est le métier au quotidien, avec trois mois d’accompagnement ensuite.",
+ why:"La confiance est le premier frein à l’achat d’une formation, surtout en ligne. Un visage et une preuve concrète le lèvent.",
+ music:"Instrumental inspirant, calme puis montée sur le nom.",
+ check:"La scène 4 attend une réalisation réelle du formateur (client, projet, chiffre) : je n’invente rien à sa place.",
+ scenes:[
+ {t:'slam',lines:["Qui va","te *former* ?"],vo:"Avant de payer une formation, pose-toi une seule question : qui va me former ?"},
+ {t:'portrait',name:"Grisoun Bachirou Nombre",role:"Wealthy Studio",vo:"Ici, ton formateur, c’est Grisoun Bachirou Nombre, de Wealthy Studio."},
+ {t:'tags',head:"Son quotidien",items:["Montage vidéo","Motion design","Claude"],vo:"Le montage vidéo et le motion design, c’est son quotidien."},
+ {t:'proof',fill:true,text:"Une réalisation concrète : un client, un projet, un chiffre réel.",vo:"Phrase à compléter : une réalisation réelle du formateur, avec un client, un projet ou un chiffre."},
+ {t:'steps',items:["Sa méthode, *étape par étape*","Claude pour *gagner du temps*"],vo:"Pendant trois jours, Grisoun te montre sa méthode, étape par étape, et comment Claude lui fait gagner du temps."},
+ {t:'ticket',mode:'mois',head:"Et après les 3 jours",vo:"Et après les trois jours, l’aventure continue : trois mois d’accompagnement pour poser tes questions et avancer sur tes propres projets."},
+ {t:'cta',line:"Apprends avec Grisoun",vo:"Une formation, c’est d’abord un formateur. Le vingt décembre, viens apprendre avec Grisoun. En ligne ou en présentiel."}]},
+
+{voice:'duo',title:"Les 3 excuses",hook:"« Je ne suis pas créative. » Vraiment ?",
+ obj:"Lever les trois freins les plus fréquents en un seul dialogue.",
+ msg:"Pas créatif ? Claude t’aide à trouver les idées. Pas le temps ? Trois jours, en ligne ou en présentiel. Débutant ? On part des bases, avec trois mois d’accompagnement.",
+ why:"Chaque hésitant se reconnaît dans Awa. Le dialogue répond aux objections sans avoir l’air de vendre.",
+ music:"Beat léger et ludique, « swoosh » à chaque réponse, coup de tampon sur « Excuse balayée ».",
+ check:"Confirmer que les débutants complets sont acceptés (« on part des bases »).",
+ scenes:[
+ {t:'chat',head:"Excuse n° 1",q:"C’est pas pour moi… je ne suis pas créative.",a:"La créativité, ça se travaille. Avec Claude : tu demandes, Claude propose, tu choisis.",vo:"Awa: Le montage, le motion design… c’est pas pour moi. Je ne suis pas créative.\nSalif: La créativité, ça se travaille. Et avec Claude, tu n’es jamais à court d’idées : tu demandes, Claude propose, toi, tu choisis."},
+ {t:'chat',head:"Excuse n° 2",q:"Je n’ai pas le temps.",a:"C’est trois jours. En ligne ou en présentiel : tu peux suivre depuis chez toi.",vo:"Awa: D’accord… mais je n’ai pas le temps.\nSalif: C’est trois jours. En ligne ou en présentiel. Tu peux suivre depuis chez toi."},
+ {t:'chat',head:"Excuse n° 3",q:"Je ne connais rien en informatique…",a:"On part des bases. Et pendant 3 mois, on t’accompagne.",vo:"Awa: Mais je ne connais rien en informatique…\nSalif: On part des bases. Et pendant trois mois, on t’accompagne. Tu ne restes jamais bloquée."},
+ {t:'chat',head:"Plus d’excuses",q:"Bon… ça commence quand ?",a:"Le 20 décembre. Les numéros sont à l’écran !",stamp:false,vo:"Awa: Bon… ça commence quand ?\nSalif: Le vingt décembre. Les numéros sont à l’écran. Plus d’excuses !"},
+ {t:'cta',line:"Plus d’excuses",vo:"",n:"Carte de fin commune, musique seule pendant trois secondes."}]},
+
+{voice:'puck',title:"55 000 FCFA : dépense ou investissement ?",hook:"« Tes 55 000 FCFA de fin d’année : tu les dépenses ou tu les fais travailler ? »",
+ obj:"Traiter l’objection du prix en la recadrant, au moment où l’argent des fêtes part vite.",
+ msg:"Trois jours plus trois mois d’accompagnement, c’est moins de 600 FCFA par jour pour une compétence qui se vend toute l’année.",
+ why:"Le calcul rend le prix petit et concret ; l’angle « cadeau de Noël à soi-même » colle à la période.",
+ music:"Afro-house positif, bruit de caisse enregistreuse sur le calcul.",
+ check:"Calcul : 55 000 FCFA ÷ (3 jours + environ 90 jours d’accompagnement) ≈ 591 FCFA par jour.",
+ scenes:[
+ {t:'ticket',mode:'price',head:"Tes 55 000 FCFA de fin d’année…",vo:"Cinquante-cinq mille francs CFA."},
+ {t:'drain',items:["Sorties","Habits","Cadeaux"],vo:"Pendant les fêtes, ça part vite : les sorties, les habits, les cadeaux… et en janvier, il ne reste rien."},
+ {t:'calc',vo:"Maintenant, fais le calcul autrement. Trois jours de formation, plus trois mois d’accompagnement. Ça fait moins de six cents francs par jour."},
+ {t:'lines',lines:["Une compétence","que personne","ne peut te *reprendre*."],vo:"Pour une compétence que personne ne pourra jamais te reprendre."},
+ {t:'tags',head:"Une compétence qui se vend",items:["Boutiques","Artistes","Entreprises","Événements","Créateurs de contenu"],vo:"Une compétence que tu peux vendre : aux boutiques, aux artistes, aux entreprises, aux événements. Quelques contrats peuvent suffire à rentabiliser ta formation."},
+ {t:'gift',text:"Le cadeau qui *rapporte*",vo:"Cette année, offre-toi le cadeau qui rapporte."},
+ {t:'cta',line:"Offre-toi la compétence",vo:"School of Video Editing et Motion Design avec Claude. Le vingt décembre. Réserve ta place."}]},
+
+{voice:'kore',title:"J-1 : dernière soirée",hook:"« Demain, à cette heure-ci… »",
+ obj:"Créer l’urgence de la veille et récapituler toute l’offre en une fois.",
+ msg:"Demain, d’autres auront commencé. C’est la dernière soirée pour décider : voici tout ce qu’il faut savoir.",
+ why:"La peur de rater est au plus haut la veille. Le récapitulatif répond à la dernière question avant l’appel.",
+ music:"Tic-tac d’horloge, pulsation tendue qui accélère.",
+ check:"Si les places en présentiel sont limitées, on l’ajoute ici : c’est l’argument le plus fort de la veille.",
+ scenes:[
+ {t:'clock',head:"Demain, à cette heure-ci…",time:"20:00",sub:"Dimanche 20 décembre",vo:"Demain, à cette heure-ci, ils auront terminé leur premier jour de formation."},
+ {t:'lines',lines:["Ils auront *monté*.","Ils auront *animé*.","Ils auront *créé*."],vo:"Ils auront monté. Animé. Créé."},
+ {t:'feed',vo:"Et toi, tu seras où ? Encore en train de scroller ?"},
+ {t:'slam',lines:["Dernière","*soirée*","pour décider."],vo:"C’est ta dernière soirée pour te décider. Voici tout ce qu’il faut savoir."},
+ {t:'check',items:["3 jours de montage et motion design avec Claude","En ligne ou en présentiel à Wealthy Universe","3 mois d’accompagnement","Pass : 55 000 FCFA","Début : demain, 20 décembre"],vo:"Trois jours de montage vidéo et de motion design avec Claude. En ligne, ou en présentiel à Wealthy Universe. Trois mois d’accompagnement. Cinquante-cinq mille francs CFA. Et ça commence demain."},
+ {t:'lines',lines:["Ne laisse pas 2026","finir comme","elle a *commencé*."],vo:"Ne laisse pas 2026 se terminer comme elle a commencé."},
+ {t:'cta',line:"Dernière soirée",vo:"Appelle ou écris maintenant. Les numéros sont à l’écran."}]},
+
+{voice:'kore',title:"C’est aujourd’hui",hook:"« C’est aujourd’hui. »",
+ obj:"Un dernier appel clair et court, tôt le matin.",
+ msg:"Pas demain, pas en janvier : aujourd’hui. On peut encore rejoindre, en présentiel ou en ligne, et un appel suffit.",
+ why:"Une vidéo courte et directe pour ceux qui ont tout vu et attendent un dernier signal.",
+ music:"Percussions fortes, silence d’une demi-seconde avant « aujourd’hui ».",
+ check:"Confirmer qu’on peut encore s’inscrire le matin du 20.",
+ scenes:[
+ {t:'slam',lines:["C’est","*aujourd’hui*."],sub:"Dimanche 20 décembre",vo:"C’est aujourd’hui."},
+ {t:'strike',items:["Demain","En janvier","« Quand j’aurai le temps »"],final:"*Aujourd’hui*.",vo:"Pas demain. Pas en janvier. Pas « quand j’aurai le temps ». Aujourd’hui."},
+ {t:'title',vo:"La School of Video Editing et Motion Design avec Claude, c’est maintenant."},
+ {t:'tags',head:"3 jours pour maîtriser",items:["Le montage vidéo","Le motion design","L’IA pour créer plus vite"],vo:"Trois jours pour apprendre le montage vidéo, le motion design, et l’IA pour créer plus vite."},
+ {t:'split',l:{h:"Présentiel",i:["Wealthy Universe"]},r:{h:"En ligne",i:["Depuis chez toi"]},vo:"Tu peux encore nous rejoindre : en présentiel à Wealthy Universe, ou en ligne, depuis chez toi."},
+ {t:'cta',line:"Un appel suffit",vo:"Un appel suffit. Les numéros sont à l’écran. Dans un an, tu te remercieras d’avoir dit oui aujourd’hui."}]},
+
+{voice:'charon',title:"Rendez-vous en mars 2027",hook:"« Imagine-toi dans trois mois. »",
+ obj:"Faire visualiser le résultat et vendre les trois mois d’accompagnement.",
+ msg:"Les trois prochains mois vont passer de toute façon. Avec la formation et l’accompagnement, ils peuvent te mener à tes premiers clients.",
+ why:"La projection rend le résultat désirable et personnel ; l’accompagnement transforme trois jours en un vrai parcours.",
+ music:"Ambiance cinématique qui s’ouvre, vibration de téléphone en bruitage.",
+ scenes:[
+ {t:'lines',lines:["Imagine-toi","dans *3 mois*."],vo:"Ferme les yeux deux secondes. Imagine-toi dans trois mois."},
+ {t:'cal',min:3.4,pages:[{m:"DÉC",n:"2026"},{m:"JAN",n:"2027"},{m:"FÉV",n:"2027"},{m:"MARS",n:"2027"}],vo:"On est en mars 2027."},
+ {t:'phone',head:"Ton téléphone vibre…",notes:[{f:"Nouveau client",m:"J’ai vu ton travail. Tu peux faire la vidéo de lancement de mon business ?"}],vo:"Ton téléphone vibre. Un client a vu ton travail, et veut une vidéo pour son business."},
+ {t:'editor',sub:"Tu *maîtrises*.",vo:"Tu ouvres ton ordinateur, et tu sais exactement quoi faire. Le montage, les animations, les textes qui bougent : tu maîtrises."},
+ {t:'steps',items:["*3 jours* de formation","*3 mois* d’accompagnement","*Mars 2027* : à toi de jouer"],vo:"Ce futur commence par trois jours de formation, et trois mois d’accompagnement pour t’y emmener, pas à pas."},
+ {t:'lines',lines:["Ces 3 mois vont passer","*de toute façon*."],vo:"Ces trois mois vont passer, de toute façon. La seule question : où est-ce qu’ils vont te mener ?"},
+ {t:'cta',line:"On commence aujourd’hui",vo:"School of Video Editing et Motion Design avec Claude. On commence aujourd’hui."}]},
+
+{voice:'puck',title:"Jour 1 : c’est fait",hook:"« Jour 1. C’est fait. »",
+ obj:"Montrer la preuve réelle du premier jour et capter les derniers hésitants.",
+ msg:"Ils ont décidé de créer au lieu de regarder. Ce n’est pas trop tard : la suite en ligne, ou la prochaine session.",
+ why:"Les images réelles valent tous les arguments : elles rassurent et donnent envie d’en faire partie, maintenant ou à la session suivante.",
+ music:"Afrobeat joyeux, applaudissements en fond sur « Bravo ».",
+ check:"À tourner pendant le jour 1 (photos et vidéos des participants, avec leur accord). Adapter le texte à ce qui s’est vraiment passé, et confirmer qu’on peut rejoindre la suite en ligne.",
+ scenes:[
+ {t:'slam',lines:["Jour 1.","*C’est fait*."],vo:"Jour 1. C’est fait."},
+ {t:'photos',head:"Regarder → *Créer*",vo:"Aujourd’hui, ils ont décidé de ne plus seulement regarder des vidéos… mais de les créer."},
+ {t:'tags',head:"Au programme du jour",items:["Premiers montages","Premières animations","Claude en action","Beaucoup d’énergie"],vo:"Leurs premiers montages. Leurs premières animations avec Claude. Des questions, des découvertes, et beaucoup d’énergie."},
+ {t:'lines',lines:["Bravo à ceux","qui ont dit *oui*."],vo:"Bravo à tous ceux qui ont dit oui."},
+ {t:'split',l:{h:"En ligne",i:["Rejoins la suite"]},r:{h:"Prochaine session",i:["Réserve ta place"]},vo:"Et toi qui regardes cette vidéo : écris-nous pour savoir comment rejoindre la suite en ligne, ou pour réserver ta place à la prochaine session."},
+ {t:'cta',line:"La suite demain",vo:"School of Video Editing et Motion Design avec Claude, par Wealthy Studio. La suite, demain."}]}
+];
+
+/* ---- timing ---- */
+function capWords(s){
+ const all=[]; if(!s.vo) return all;
+ const lines=s.vo.split('\n');
+ lines.forEach((ln,li)=>{const m=ln.match(/^(\p{L}+):\s*/u);const who=m?m[1]:'';const txt=m?ln.slice(m[0].length):ln;let pre='';
+  txt.split(/\s+/).filter(Boolean).forEach(tok=>{
+   if(!/[\p{L}\p{N}]/u.test(tok)){const last=all[all.length-1];if(last&&last.li===li){last.w+=' '+tok}else pre+=tok+' ';return}
+   all.push({w:pre+tok,who,li});pre='';});});
+ const n=all.length,span=Math.max(.6,s.vd-.3-.3*(lines.length-1));let c=0,cl=0;
+ all.forEach((x,i)=>{x.i=i;x.t=.15+i/n*span+x.li*.3;
+  if(i>0){const p=all[i-1].w;if(cl>=5||/[.?!:…»]$/.test(p)||(cl>=3&&/,$/.test(p))||x.who!==all[i-1].who){c++;cl=0}}
+  x.c=c;cl++;});
+ return all;
+}
+V.forEach((v,i)=>{
+ v.n=i+1;v.day=Math.floor(i/3);v.time=DAYS[v.day].t[i%3];
+ const r=VO[v.voice].rate;let t=0;
+ v.scenes.forEach(s=>{const lines=s.vo?s.vo.split('\n'):[];
+  s.words=lines.reduce((a,l)=>a+wc(l.replace(/^\p{L}+:\s*/u,'')),0);
+  s.vd=s.words/r+.3*Math.max(0,lines.length-1);
+  s.d=+Math.max(s.min||(s.t==='cta'?3:2.6),s.vd+(s.t==='cta'?2.2:.55)).toFixed(2);
+  s.st=t;t+=s.d;s.cw=capWords(s);});
+ v.T=t;
+});
+
+/* ---- animation ---- */
+const E={out:'cubic-bezier(.16,1,.3,1)',back:'cubic-bezier(.34,1.56,.64,1)',snap:'cubic-bezier(.2,.9,.25,1)',io:'cubic-bezier(.65,0,.35,1)',in:'cubic-bezier(.7,0,.84,0)',lin:'linear'};
+const K={
+ slam:[{transform:'scale(2.6)',opacity:0},{transform:'scale(1)',opacity:1}],
+ pop:[{transform:'scale(0)',opacity:0},{transform:'scale(1)',opacity:1}],
+ up:[{transform:'translateY(40%)',opacity:0},{transform:'none',opacity:1}],
+ mask:[{transform:'translateY(110%)'},{transform:'none'}],
+ fade:[{opacity:0},{opacity:1}],
+ left:[{transform:'translateX(-130%)',opacity:0},{transform:'none',opacity:1}],
+ right:[{transform:'translateX(130%)',opacity:0},{transform:'none',opacity:1}],
+ shake:[{transform:'none'},{transform:'translate(-1.4cqw,1cqw) rotate(-.6deg)'},{transform:'translate(1.2cqw,-.8cqw) rotate(.5deg)'},{transform:'translate(-.6cqw,.4cqw)'},{transform:'none'}],
+ grow:[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+ growY:[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],
+ write:[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 -10% 0 0)'}]
+};
+const fitRd=(lines,max,k=.6)=>Math.min(max,86/(Math.max(...lines.map(l=>plain(l).length))*k));
+const toks=l=>l.match(/(?:\*[^*]+\*|_[^_]+_)\S*|\S+/g)||[];
+
+const B={
+ slam(s,c,A){const w=h('div','slam rd');c.box.append(w);const ws=[];
+  s.lines.forEach(l=>{const ln=h('div','ln');w.append(ln);toks(l).forEach(tk=>{const e=h('span','w',fmt(tk));ln.append(e,' ');ws.push(e)})});
+  w.style.fontSize=fitRd(s.lines,17)+'cqw';
+  const gap=Math.min(.24,Math.max(.12,s.vd*.6/ws.length));
+  ws.forEach((e,i)=>{A(e,K.slam,.08+i*gap,.3,E.snap);A(c.cam,K.shake,.08+i*gap+.22,.26,E.lin,'forwards')});
+  if(s.sub){const p=h('div','sub',fmt(s.sub));c.box.append(p);A(p,K.up,.25+ws.length*gap,.5,E.out)}},
+ lines(s,c,A){const w=h('div','lines');c.box.append(w);w.style.fontSize=Math.min(10,86/(Math.max(...s.lines.map(l=>plain(l).length))*.6))+'cqw';
+  const st=Math.min(.9,s.vd*.7/s.lines.length);
+  s.lines.forEach((l,i)=>{const m=h('div','mk'),t=h('div','lt',fmt(l));m.append(t);w.append(m);A(t,K.mask,.1+i*st,.6,E.out)})},
+ strike(s,c,A){const w=h('div','strk');c.box.append(w);w.style.fontSize=Math.min(7.4,86/(Math.max(...s.items.map(x=>plain(x).length))*.58))+'cqw';const n=s.items.length,st=Math.max(.45,s.vd*.78/(n+1));
+  s.items.forEach((it,i)=>{const r=h('div','si'),ln=h('i','sl');r.append(h('span','',fmt(it)),ln);w.append(r);
+   A(r,K.left,.1+i*st,.45,E.out);A(ln,K.grow,.1+i*st+st*.55,.25,E.io);A(r,[{opacity:1},{opacity:.55}],.1+i*st+st*.55,.3,E.lin,'forwards')});
+  const f=h('div','sf rd',`<i class="ck"></i><span>${fmt(s.final)}</span>`);w.append(f);A(f,K.slam,.1+n*st,.35,E.snap);A(c.cam,K.shake,.1+n*st+.25,.26,E.lin,'forwards')},
+ steps(s,c,A){const w=h('div','steps');c.box.append(w);const n=s.items.length,st=Math.max(.5,s.vd*.8/n);
+  s.items.forEach((it,i)=>{if(i){const ar=h('i','ar');w.append(ar);A(ar,K.growY,.1+i*st-.22,.22,E.out)}const b=h('div','st',fmt(it));w.append(b);A(b,K.pop,.1+i*st,.45,E.back)})},
+ title(s,c,A){const w=h('div','ttl rd');c.box.append(w);
+  ["SCHOOL OF","VIDEO EDITING","MOTION DESIGN","AVEC *CLAUDE*"].forEach((l,i)=>{const d=h('div','tl'+(i?'':' s'),fmt(l));w.append(d);A(d,i%2?K.right:K.left,.06+i*.2,.5,E.out)});
+  const sc=h('div','scr','3 jours<small>d’immersion</small>');w.append(sc);A(sc,K.write,1,.7,E.io);
+  const u=h('i','und');w.append(u);A(u,K.grow,1.3,.5,E.out);
+  const cl=w.querySelector('.y');A(cl,[{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],1.05,.45,E.io)},
+ tags(s,c,A){const w=h('div','tags');c.box.append(w);let t0=.1;
+  if(s.head){const hd=h('div','hd',fmt(s.head));w.append(hd);A(hd,K.write,.05,.6,E.io);t0=.55}
+  const g=h('div','pills');w.append(g);const n=s.items.length,st=Math.min(.6,Math.max(.18,(s.vd*.8-t0)/n));
+  s.items.forEach((it,i)=>{const p=h('span','pill',esc(it));g.append(p);A(p,K.pop,t0+i*st,.42,E.back)});
+  if(s.foot){const f=h('div','ft',fmt(s.foot));w.append(f);A(f,K.up,t0+n*st+.1,.5,E.out)}},
+ cta(s,c,A){const w=h('div','cta');c.box.append(w);
+  const ln=h('div','cl rd',fmt(s.line||'Réserve ta place'));w.append(ln);ln.style.fontSize=Math.min(8.6,86/(plain(s.line||'').length*.68))+'cqw';A(ln,K.slam,.05,.35,E.snap);
+  const pw=h('div','pw'),im=new Image();im.src='affiche.jpg';im.alt='';pw.append(im);w.append(pw);
+  A(pw,[{transform:'translateY(70%) rotate(10deg)',opacity:0},{transform:'translateY(0) rotate(-4deg)',opacity:1}],.25,.7,E.back);
+  const st=h('div','stamp','20 DÉC');pw.append(st);A(st,[{transform:'scale(3) rotate(-20deg)',opacity:0},{transform:'scale(1) rotate(8deg)',opacity:1}],.9,.3,E.snap);
+  A(c.cam,K.shake,1.15,.26,E.lin,'forwards');
+  const nb=h('div','nums','<small>En ligne &amp; en présentiel · infos et inscriptions</small><span>+226 72 78 74 16</span><span>+226 54 40 44 83</span>');w.append(nb);A(nb,K.up,1.1,.5,E.out)},
+ big(s,c,A,T){const w=h('div','big');c.box.append(w);
+  if(s.pre){const p=h('div','pre',fmt(s.pre));w.append(p);A(p,K.up,.05,.45,E.out)}
+  const n=h('div','num rd'+(s.tone?' '+s.tone:''));w.append(n);
+  const txt=s.txt!=null?s.txt:fmtN(s.from);n.style.fontSize=Math.min(40,86/(plain(txt).length*.68))+'cqw';
+  A(n,K.slam,.15,.35,E.snap);A(c.cam,K.shake,.4,.26,E.lin,'forwards');
+  if(s.from!=null){const du=1.6;T(l=>{const p=Math.min(1,Math.max(0,(l-.2)/du));n.textContent=fmtN(Math.round(s.from+(s.to-s.from)*(1-(1-p)**3)))});A(c.cam,K.shake,1.8,.26,E.lin,'forwards')}
+  else n.innerHTML=fmt(s.txt);
+  if(s.sub){const b=h('div','sub',fmt(s.sub));w.append(b);A(b,K.up,.6,.5,E.out)}},
+ bar(s,c,A){const w=h('div','yb');c.box.append(w);
+  const lb=h('div','bl rd',esc(s.yr));w.append(lb);A(lb,K.slam,.05,.3,E.snap);
+  const tr=h('div','tr'),fi=h('i','fi'),rs=h('i','rs');tr.append(fi,rs);w.append(tr);
+  fi.style.width=s.pct+'%';rs.style.left=s.pct+'%';rs.style.width=(100-s.pct)+'%';
+  A(fi,K.grow,.4,1.6,E.io);
+  const tR=Math.max(2.4,s.vd*.62);
+  A(rs,[{opacity:0,transform:'scaleY(.4)'},{opacity:1,transform:'scaleY(1.6)'},{opacity:1,transform:'scaleY(1)'}],tR,.6,E.out);
+  A(rs,[{boxShadow:'0 0 0 0 rgba(247,226,59,.9)'},{boxShadow:'0 0 0 3cqw rgba(247,226,59,0)'}],tR+.5,1.1,E.out,'both',3);
+  const a=h('div','bt',fmt(s.left)),b=h('div','bt r',fmt(s.right));w.append(a,b);A(a,K.up,1.2,.5,E.out);A(b,K.up,tR+.2,.5,E.out)},
+ glitch(s,c,A){const w=h('div','gl rd');c.box.append(w);const html=s.lines.map(l=>`<div>${fmt(l)}</div>`).join('');
+  const r=h('div','gr',html),cy=h('div','gc',html),b=h('div','gb',html);w.append(r,cy,b);w.style.fontSize=fitRd(s.lines,15)+'cqw';
+  A(w,K.slam,.05,.3,E.snap);A(c.cam,K.shake,.3,.26,E.lin,'forwards');
+  const j=(x,y)=>[{transform:'none'},{transform:`translate(${x}cqw,${y}cqw)`},{transform:`translate(${-x*.7}cqw,${-y}cqw)`},{transform:`translate(${x*.4}cqw,0)`},{transform:'none'}];
+  A(r,j(-2,.6),.1,.6,E.lin);A(cy,j(2,-.6),.1,.6,E.lin);
+  const t2=Math.max(1.4,s.vd*.7);A(r,j(-1.6,-.4),t2,.4,E.lin,'forwards');A(cy,j(1.6,.4),t2,.4,E.lin,'forwards')},
+ frame(s,c,A){const af=s.mode==='after',w=h('div','frm'+(af?' af':''));c.box.append(w);
+  const tag=h('div','ftag rd',af?'Après':'Avant');w.append(tag);A(tag,K.pop,.05,.4,E.back);
+  const fv=h('div','fv');w.append(fv);fv.append(h('div','bag','<i></i>'));
+  if(!af){fv.append(h('div','plain','Nouvelle collection disponible'));
+   const z=h('div','zapw'),zz=h('div','zap','Zappée en 2 s');z.append(zz);w.append(z);
+   const tz=Math.max(1.6,s.vd*.78);
+   A(fv,[{transform:'none',opacity:1},{transform:'translateY(-130%) rotate(-6deg)',opacity:0}],tz,.42,E.in);
+   A(zz,K.slam,tz+.25,.3,E.snap);A(c.cam,K.shake,tz+.5,.26,E.lin,'forwards')}
+  else{const pt=h('div','pt rd','<b>Nouvelle</b><b class="y">collection</b>');fv.append(pt);
+   pt.querySelectorAll('b').forEach((b,i)=>A(b,K.slam,.3+i*.2,.3,E.snap));
+   A(fv,[{transform:'scale(1)'},{transform:'scale(1.07)',offset:.2},{transform:'scale(1)',offset:.4},{transform:'scale(1.05)',offset:.7},{transform:'scale(1)'}],.2,Math.max(2,s.vd*.9),E.lin);
+   const stk=h('div','stk','−20 %');fv.append(stk);A(stk,[{transform:'scale(0) rotate(-90deg)'},{transform:'scale(1) rotate(12deg)'}],1,.45,E.back);
+   const sb=h('div','fsub','Dispo ce week-end');fv.append(sb);A(sb,K.up,1.4,.4,E.out);
+   const wp=h('i','wipe');fv.append(wp);A(wp,[{transform:'translateX(-110%)'},{transform:'translateX(110%)'}],s.vd*.55,.5,E.io);
+   const L=["Coupes dynamiques","Textes animés","Sous-titres","Transitions","Musique calée"],P=[['left','-3cqw','38%'],['right','-3cqw','62%'],['left','-3cqw','52%'],['right','-3cqw','74%'],['left','-3cqw','67%']];
+   const st=Math.max(.4,s.vd*.8/L.length);
+   L.forEach((x,i)=>{const e=h('span','lab',esc(x));e.style[P[i][0]]=P[i][1];e.style.top=P[i][2];w.append(e);A(e,K.pop,.25+i*st,.4,E.back)})}},
+ ticket(s,c,A){const w=h('div','tix');c.box.append(w);
+  if(s.head){const hd=h('div','pre',fmt(s.head));w.append(hd);A(hd,K.up,.05,.45,E.out)}
+  const mk=(lab,val,cls,dl)=>{const g=h('div','tg',`<small>${lab}</small><div class="tk ${cls}">${val}</div>`);w.append(g);
+   A(g,[{transform:'translateX(-130%) rotate(-12deg)'},{transform:'none'}],dl,.55,E.back);A(c.cam,K.shake,dl+.4,.26,E.lin,'forwards')};
+  if(s.mode!=='mois') mk('PASS','55 000 FCFA','ty',.3);
+  if(s.mode!=='price') mk('ACCOMPAGNEMENT','3 MOIS','tgn',s.mode==='mois'?.3:.8)},
+ portrait(s,c,A){const w=h('div','por');c.box.append(w);
+  const f=h('div','pf'),im=new Image();im.src='formateur.jpg';im.alt='';f.append(im);w.append(f);
+  A(f,[{clipPath:'circle(0% at 50% 45%)'},{clipPath:'circle(80% at 50% 45%)'}],.05,.7,E.io);
+  A(im,[{transform:'scale(1.25)'},{transform:'scale(1)'}],0,s.d,E.out);
+  const sc=h('div','scr','Formateur');w.append(sc);A(sc,K.write,.6,.6,E.io);
+  const nm=h('div','nm',esc(s.name));w.append(nm);A(nm,K.left,.75,.5,E.out);
+  const rl=h('div','rl',esc(s.role));w.append(rl);A(rl,K.right,.9,.5,E.out)},
+ proof(s,c,A){const w=h('div','prf',`<b class="rd">À compléter</b><span>${esc(s.text)}</span>`);c.box.append(w);
+  A(w,K.pop,.1,.5,E.back);A(w,[{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],.8,1.2,E.io,'forwards',3)},
+ chat(s,c,A){const w=h('div','chat');c.box.append(w);
+  const hd=h('div','ch rd',fmt(s.head));w.append(hd);A(hd,K.slam,.05,.3,E.snap);
+  const lines=s.vo.split('\n'),wq=wc(lines[0].replace(/^\p{L}+:\s*/u,'')),tA=(wq/Math.max(1,s.words))*s.vd+.35;
+  const q=h('div','bub q',`<small>Awa</small>${fmt(s.q)}`);w.append(q);A(q,K.left,.2,.45,E.back);
+  if(s.stamp!==false){const st=h('div','stp','Excuse balayée');q.append(st);
+   A(st,[{transform:'scale(2.5) rotate(-25deg)',opacity:0},{transform:'scale(1) rotate(-10deg)',opacity:1}],tA+.2,.28,E.snap);A(c.cam,K.shake,tA+.42,.26,E.lin,'forwards')}
+  const a=h('div','bub a',`<small>Salif</small>${fmt(s.a)}`);w.append(a);A(a,K.right,tA,.45,E.back)},
+ drain(s,c,A,T){const w=h('div','drn');c.box.append(w);
+  const n=h('div','num rd','55 000');w.append(n,h('div','cur','FCFA'));A(n,K.slam,.05,.3,E.snap);
+  const k=s.items.length,st=Math.max(.6,s.vd*.62/k);
+  s.items.forEach((it,i)=>{const p=h('span','minus','− '+esc(it));w.append(p);
+   A(p,[{transform:'translate(0,6cqw) scale(.6)',opacity:0},{transform:'translate(0,-2cqw) scale(1)',opacity:1,offset:.25},{transform:`translate(${i%2?24:-24}cqw,-34cqw) rotate(${i%2?14:-14}deg)`,opacity:0}],.4+i*st,1.2,E.out)});
+  T(l=>{const p=Math.min(k,Math.max(0,(l-.5)/st));n.textContent=fmtN(Math.max(0,Math.round(55000*(1-p/k)/500)*500))});
+  const e=h('div','jan','Janvier : <b>0 FCFA</b>');w.append(e);const tj=.5+k*st+.1;A(e,K.slam,tj,.3,E.snap);A(c.cam,K.shake,tj+.25,.26,E.lin,'forwards')},
+ calc(s,c,A,T){const w=h('div','calc');c.box.append(w);
+  const a=h('div','pill2','3 jours de formation'),pl=h('div','op','+'),b=h('div','pill2','3 mois d’accompagnement'),eq=h('div','op','='),n=h('div','num rd','55 000'),u=h('div','cur','FCFA par jour'),bd=h('div','badge','moins de 600 FCFA'),nt=h('div','note','55 000 FCFA ÷ environ 93 jours');
+  w.append(a,pl,b,eq,n,u,bd,nt);
+  const t0=Math.min(2.2,s.vd*.3);
+  A(a,K.pop,.1,.4,E.back);A(pl,K.pop,.35,.3,E.back);A(b,K.pop,.5,.4,E.back);A(eq,K.pop,t0,.3,E.back);A(n,K.slam,t0+.15,.3,E.snap);A(u,K.up,t0+.3,.4,E.out);
+  const tc=t0+.3,du=1.8;T(l=>{const p=Math.min(1,Math.max(0,(l-tc)/du));n.textContent=fmtN(Math.round(55000+(591-55000)*(1-(1-p)**3)))});
+  A(bd,K.slam,tc+du+.1,.3,E.snap);A(c.cam,K.shake,tc+du+.35,.26,E.lin,'forwards');A(nt,K.fade,tc+du+.4,.4,E.lin)},
+ gift(s,c,A){const w=h('div','gift');c.box.append(w);
+  const rays=h('i','rays'),tx=h('div','gt rd',fmt(s.text)),bx=h('div','gbx','<i class="rb"></i>'),lid=h('div','lid','<i class="bw"></i>');
+  w.append(rays,tx,bx,lid);
+  A(bx,K.pop,.05,.4,E.back);A(lid,K.pop,.05,.4,E.back);
+  A(lid,[{transform:'none'},{transform:'translate(46cqw,-80cqw) rotate(70deg)',opacity:0}],.8,.6,E.out,'forwards');
+  A(c.cam,K.shake,.85,.26,E.lin,'forwards');
+  A(rays,[{opacity:0,transform:'rotate(0deg) scale(.4)'},{opacity:1,transform:'rotate(40deg) scale(1)',offset:.2},{opacity:1,transform:'rotate(120deg) scale(1)'}],.85,Math.max(2,s.d),E.lin);
+  A(tx,[{transform:'translateY(36cqw) scale(.3)',opacity:0},{transform:'none',opacity:1}],.95,.6,E.back)},
+ clock(s,c,A){const w=h('div','clk');c.box.append(w);
+  const hd=h('div','pre',fmt(s.head));w.append(hd);A(hd,K.up,.05,.5,E.out);
+  const p=h('div','cp2 rd');w.append(p);
+  [...s.time].forEach((d,i)=>{const m=h('span','mkd'),t=h('span',d===':'?'col':'dg',esc(d));m.append(t);p.append(m);A(t,K.mask,.4+i*.1,.45,E.out);
+   if(d===':')A(t,[{opacity:1},{opacity:.15},{opacity:1}],1,1,E.lin,'both',Infinity)});
+  const sb=h('div','sub',fmt(s.sub));w.append(sb);A(sb,K.up,1.1,.5,E.out)},
+ feed(s,c,A){const w=h('div','feed');c.box.append(w);
+  const ph=h('div','phn'),sc=h('div','scrn'),col=h('div','fcol');for(let i=0;i<14;i++)col.append(h('div','card','<i></i><b></b><b></b>'));
+  sc.append(col);ph.append(sc);w.append(ph);
+  A(col,[{transform:'translateY(0)'},{transform:'translateY(-62%)'}],0,Math.max(3,s.d),E.lin);
+  const th=h('i','thumb');sc.append(th);A(th,[{transform:'translateY(0)',opacity:.95},{transform:'translateY(-20cqw)',opacity:.95},{transform:'translateY(-20cqw)',opacity:0}],.1,.7,E.io,'both',Infinity);
+  const fx=h('div','fx','<b class="rd">Et toi ?</b><span>Encore en train de scroller ?</span>');w.append(fx);const tf=Math.min(1.2,s.vd*.3);A(fx,K.slam,tf,.35,E.snap);A(c.cam,K.shake,tf+.25,.26,E.lin,'forwards')},
+ check(s,c,A){const w=h('div','chk');c.box.append(w);const n=s.items.length,st=Math.max(.4,(s.vd*.85-.2)/n);
+  s.items.forEach((it,i)=>{const r=h('div','cr','<i class="ck"></i><span>'+fmt(it)+'</span>');w.append(r);A(r,K.left,.2+i*st,.4,E.out);A(r.firstChild,K.pop,.4+i*st,.35,E.back)})},
+ editor(s,c,A){const w=h('div','edt');c.box.append(w);
+  const lap=h('div','lap'),scr=h('div','lsc'),pv=h('div','pv rd','<b>Ton</b><b class="y">projet</b>'),tl=h('div','tlw');
+  scr.append(pv,tl);lap.append(scr);w.append(lap,h('i','lb'));
+  pv.querySelectorAll('b').forEach((b,i)=>A(b,K.slam,1.2+i*.25,.3,E.snap));
+  const C=[[['#4fa3e3',0,38],['#4fa3e3',40,30],['#4fa3e3',72,26]],[['#f7e23b',8,30],['#f7e23b',50,40]],[['#45b52a',0,96]]];
+  C.forEach((row,ri)=>{const trk=h('div','trk');tl.append(trk);row.forEach(([col,x,wd],ci)=>{const e=h('i','clip');e.style.cssText=`left:${x}%;width:${wd}%;background:${col}`;trk.append(e);A(e,[{transform:'translateX(140%)',opacity:0},{transform:'none',opacity:1}],.2+ri*.25+ci*.15,.45,E.out)});
+   if(ri===1)[14,30,56,80].forEach((x,ki)=>{const kf=h('i','kfr');kf.style.left=x+'%';trk.append(kf);A(kf,[{transform:'rotate(45deg) scale(0)'},{transform:'rotate(45deg) scale(1)'}],1+ki*.2,.3,E.back)})});
+  const ph=h('i','phd');tl.append(ph);A(ph,[{left:'0%'},{left:'100%'}],.4,Math.max(2,s.vd),E.lin);
+  const sb=h('div','sub',fmt(s.sub));w.append(sb);A(sb,K.slam,Math.max(1.8,s.vd*.85),.35,E.snap)},
+ photos(s,c,A){const w=h('div','pho');c.box.append(w);
+  const R=[-8,6,-4,9],P=[[-14,-16],[14,-10],[-10,10],[12,16]],st=Math.max(.35,s.vd*.55/4);
+  R.forEach((r,i)=>{const p=h('div','pol','<i></i><span>Photo réelle · jour 1</span>');w.append(p);
+   A(p,[{transform:`translate(calc(-50% + ${P[i][0]}cqw),110cqw) rotate(${r*3}deg)`},{transform:`translate(calc(-50% + ${P[i][0]}cqw),calc(-50% + ${P[i][1]}cqw)) rotate(${r}deg)`}],.1+i*st,.6,E.back)});
+  const hd=h('div','pre',fmt(s.head));w.append(hd);A(hd,K.up,.2+4*st,.5,E.out)},
+ claude(s,c,A){const w=h('div','cw');c.box.append(w);
+  const cin=h('div','cin'),cpv=h('div','cpv rd');w.append(h('div','cbar','<i></i><i></i><i></i><span>Claude</span>'),cin,cpv);
+  const ch=[...s.prompt],per=Math.min(.045,s.vd*.42/ch.length);
+  ch.forEach((x,i)=>{const sp=h('span','',esc(x));cin.append(sp);A(sp,[{opacity:0},{opacity:1}],.3+i*per,.01,E.lin)});
+  const ca=h('i','caret');cin.append(ca);A(ca,[{opacity:1},{opacity:0},{opacity:1}],0,.8,E.lin,'both',Infinity);
+  const te=.3+ch.length*per+.25,sd=h('i','send');cin.append(sd);A(sd,[{transform:'scale(1)'},{transform:'scale(.7)'},{transform:'scale(1)'}],te,.25,E.io);
+  cpv.append(h('small','plab','Aperçu'));const out=h('div','cout');cpv.append(out);let k=0;
+  s.out.forEach(([wd,cl],wi)=>{if(wi)out.append(' ');[...wd].forEach(x=>{const sp=h('span',cl,esc(x));out.append(sp);A(sp,[{transform:'translateY(-14cqw) scale(.4)',opacity:0},{transform:'none',opacity:1}],te+.35+k*.05,.5,E.back);k++})});
+  A(cpv,[{opacity:.35},{opacity:1}],te,.3,E.lin)},
+ cal(s,c,A){const w=h('div','cal');c.box.append(w);const st=h('div','pgs');w.append(st);const P=s.pages,n=P.length,stp=n>1?Math.max(.35,s.vd*.7/(n-1)):0;
+  A(st,[{transform:'translateY(-60cqw) rotate(-8deg)',opacity:0},{transform:'none',opacity:1}],.02,.55,E.back);A(c.cam,K.shake,.45,.26,E.lin,'forwards');
+  P.forEach((p,i)=>{const pg=h('div','pg',`<b>${esc(p.m)}</b><span class="rd">${esc(p.n)}</span>`);pg.style.zIndex=n-i;st.append(pg);
+   if(i<n-1)A(pg,[{transform:'rotateX(0deg)',opacity:1},{transform:'rotateX(-105deg)',opacity:0}],.6+i*stp,.42,E.in)});
+  if(s.head){const hd=h('div','pre',fmt(s.head));w.append(hd);A(hd,K.up,.6+(n-1)*stp+.15,.5,E.out)}},
+ phone(s,c,A){const w=h('div','phw');c.box.append(w);
+  if(s.head){const hd=h('div','pre',fmt(s.head));w.append(hd);A(hd,K.up,.05,.45,E.out)}
+  const ow=h('div',''),ph=h('div','phn'),sc=h('div','scrn nt');sc.append(h('div','ptime','20:47'));ph.append(sc);ow.append(ph);w.append(ow);
+  A(ow,K.up,.1,.5,E.out);
+  const n=s.notes.length,st=Math.min(1.4,Math.max(.5,(s.vd*.8-.5)/n));
+  s.notes.forEach((x,i)=>{const nt=h('div','note2',`<i class="ic"></i><div><b>${esc(x.f)}</b><span>${esc(x.m)}</span></div>`);sc.append(nt);
+   A(nt,[{transform:'translateY(-60%) scale(.9)',opacity:0},{transform:'none',opacity:1}],.6+i*st,.45,E.back);
+   A(ph,[{transform:'rotate(0deg)'},{transform:'rotate(-2.5deg)'},{transform:'rotate(2.5deg)'},{transform:'rotate(0deg)'}],.6+i*st,.3,E.lin,'forwards')})},
+ split(s,c,A){const w=h('div','spl');c.box.append(w);
+  const mk=(o,cls,dl,from)=>{const b=h('div','sb '+cls,`<div class="sh rd">${fmt(o.h)}</div>`+(o.i||[]).map(x=>`<span class="si2">${esc(x)}</span>`).join(''));w.append(b);
+   A(b,from,dl,.5,E.out);b.querySelectorAll('.si2').forEach((e,i)=>A(e,K.pop,dl+.35+i*.18,.35,E.back))};
+  mk(s.l,'a',.1,K.left);const vs=h('div','vs',esc(s.vs||'OU'));w.append(vs);A(vs,K.pop,.45,.4,E.back);
+  mk(s.r,'b',Math.min(1.2,Math.max(.6,s.vd*.35)),K.right)}
+};
+
+/* ---- lecteur ---- */
+const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>'};
+const live=new Set();let running=false,last=0;
+const loop=ts=>{const dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;live.forEach(p=>p.step(dt));if(live.size)requestAnimationFrame(loop);else{running=false;last=0}};
+const players=[];
+
+class Player{
+ constructor(root,scenes,name,story){
+  this.root=root;this.S=scenes;this.story=story;let t=0;this.st=scenes.map(s=>{const a=t;t+=s.d;return a});this.T=t;
+  this.t=0;this.on=false;this.up=false;this.built=false;this.cur=-1;this.ck='';
+  root.setAttribute('role','group');root.setAttribute('aria-label','Aperçu animé : '+name);
+  root.innerHTML=`<div class="stage" aria-hidden="true"><div class="bg"></div><div class="logo"><b>WEALTHY</b><small>STUDIO</small></div><div class="scs"></div><div class="lbl"></div><div class="cap"></div><div class="fl"></div></div>
+  <div class="ctl"><button class="pp" type="button" aria-label="Lecture">${ICON.play}</button><div class="pbar" tabindex="0" role="slider" aria-label="Position dans la vidéo" aria-valuemin="0" aria-valuemax="${Math.round(t)}" aria-valuenow="0"><i class="fill"></i>${this.st.slice(1).map(x=>`<i class="mk2" style="left:${x/t*100}%"></i>`).join('')}</div><span class="tm">0:00 / ${ft(t)}</span></div>`;
+  const q=s=>root.querySelector(s);
+  this.scs=q('.scs');this.bg=q('.bg');this.cap=q('.cap');this.fl=q('.fl');this.lbl=q('.lbl');this.pp=q('.pp');this.bar=q('.pbar');this.fill=q('.fill');this.tm=q('.tm');
+  this.pp.addEventListener('click',()=>{if(this.on){this.up=true;this.pause()}else{this.up=false;if(this.t>=this.T-.05)this.t=0;this.play()}});
+  const seekTo=e=>{const r=this.bar.getBoundingClientRect();this.seek((e.clientX-r.left)/r.width*this.T)};
+  this.bar.addEventListener('pointerdown',e=>{this.bar.setPointerCapture(e.pointerId);this.drag=true;seekTo(e)});
+  this.bar.addEventListener('pointermove',e=>{if(this.drag)seekTo(e)});
+  this.bar.addEventListener('pointerup',()=>{this.drag=false});
+  this.bar.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();this.seek(this.t+(e.key==='ArrowRight'?2:-2))}});
+  root._p=this;players.push(this);
+ }
+ build(){if(this.built)return;this.built=true;
+  this.B=this.S.map((s,i)=>{const sc=h('div','sc'),cam=h('div','cam'),box=h('div','box');cam.append(box);sc.append(cam);sc.style.display='none';this.scs.append(sc);
+   const an=[],tk=[];
+   const A=(el,kf,dl=0,du=.5,e=E.out,f='both',it=1)=>{const a=el.animate(kf,{duration:du*1000,delay:dl*1000,fill:f,easing:e,iterations:it});a.pause();an.push(a);return a};
+   A(sc,i%2?[{opacity:0,transform:'scale(1.1)'},{opacity:1,transform:'none'}]:[{opacity:0,transform:'translateY(5%)'},{opacity:1,transform:'none'}],0,.28,E.out);
+   (B[s.t]||B.lines)(s,{sc,cam,box},A,f=>tk.push(f));
+   return {sc,an,tk}});
+ }
+ seek(t){this.build();this.t=Math.min(Math.max(0,t),this.T-.01);this.render()}
+ play(){this.build();players.forEach(p=>{if(p!==this&&p.on)p.pause()});this.on=true;live.add(this);this.pp.innerHTML=ICON.pause;this.pp.setAttribute('aria-label','Pause');if(!running){running=true;last=0;requestAnimationFrame(loop)}}
+ pause(){this.on=false;live.delete(this);this.pp.innerHTML=ICON.play;this.pp.setAttribute('aria-label','Lecture')}
+ step(dt){this.t+=dt;if(this.t>=this.T)this.t=0;this.render()}
+ render(){const t=this.t,S=this.S;let i=this.st.length-1;while(i>0&&this.st[i]>t)i--;
+  if(i!==this.cur){if(this.cur>=0)this.B[this.cur].sc.style.display='none';this.B[i].sc.style.display='';this.cur=i;this.ck='';this.lbl.textContent=S[i].label||'';
+   if(this.story)this.story.forEach((li,k)=>li.classList.toggle('on',k===i))}
+  const l=t-this.st[i],b=this.B[i],ms=l*1000;
+  for(const a of b.an)a.currentTime=ms;
+  for(const f of b.tk)f(l);
+  this.fl.style.opacity=i>0&&l<.2?String((1-l/.2)*.45):'0';
+  this.bg.style.backgroundPosition=`${(t*6).toFixed(1)}px ${(-t*10).toFixed(1)}px, 0 0`;
+  this.caption(S[i],l);
+  this.fill.style.width=(t/this.T*100)+'%';this.tm.textContent=ft(t)+' / '+ft(this.T);this.bar.setAttribute('aria-valuenow',Math.round(t))}
+ caption(s,l){const cw=s.cw;
+  if(!cw.length||l>cw[cw.length-1].t+1.6){if(this.ck!=='x'){this.cap.innerHTML='';this.ck='x'}return}
+  let j=-1;for(let k=0;k<cw.length;k++){if(cw[k].t<=l)j=k;else break}
+  const c=cw[Math.max(j,0)].c,key=c+':'+j;if(key===this.ck)return;this.ck=key;
+  const ws=cw.filter(w=>w.c===c);
+  this.cap.innerHTML=(ws[0].who?`<em>${esc(ws[0].who)}</em>`:'')+ws.map(w=>`<span class="${w.i<j?'k':w.i===j?'now':''}">${esc(w.w)}</span>`).join(' ')}
+}
+
+/* ---- rendu de la page ---- */
+const COPY={};
+const scriptHTML=v=>{
+ if(v.voice==='duo'){const L=v.scenes.flatMap(s=>s.vo?s.vo.split('\n'):[]);COPY['s'+v.n]=L.join('\n');
+  return L.map(l=>{const m=l.match(/^(\p{L}+):\s*(.*)$/u);return `<p><b>${esc(m[1])} :</b> ${esc(m[2])}</p>`}).join('')}
+ COPY['s'+v.n]=v.scenes.map(s=>s.vo).filter(Boolean).join(' ');
+ return '<p>'+v.scenes.filter(s=>s.vo).map(s=>s.fill?`<span class="fill">${esc(s.vo)}</span>`:esc(s.vo)).join(' ')+'</p>'};
+
+document.getElementById('days').innerHTML=DAYS.map((d,k)=>`<div class="day"><div class="dh"><h3>${d.s}</h3><span class="dk">${d.k}</span></div><p>${d.m}</p>${V.filter(v=>v.day===k).map(v=>`<a class="slot" href="#v${v.n}"><time>${v.time}</time><b>${esc(v.title)}</b><span>V${v.n} · ${VO[v.voice].n} · environ ${Math.round(v.T)}&nbsp;s</span></a>`).join('')}${d.note?`<small>${d.note}</small>`:''}</div>`).join('');
+
+document.getElementById('list').innerHTML=DAYS.map((d,k)=>`<h3 class="dayh" id="j${k+1}">${d.l} · <span>${d.k}</span></h3>`+V.filter(v=>v.day===k).map(v=>`
+<article class="vid" id="v${v.n}">
+ <div class="side"><div class="ply" data-v="${v.n-1}"></div></div>
+ <div>
+  <p class="meta">V${v.n} · ${d.l} · ${v.time} · environ ${Math.round(v.T)}&nbsp;s</p>
+  <h3>${esc(v.title)}</h3>
+  <p class="hook">${esc(v.hook)}</p>
+  <dl class="why"><dt>Objectif</dt><dd>${esc(v.obj)}</dd><dt>Message</dt><dd>${esc(v.msg)}</dd><dt>Pourquoi ça fait venir</dt><dd>${esc(v.why)}</dd><dt>Musique et sons</dt><dd>${esc(v.music)}</dd></dl>
+  ${v.check?`<p class="val"><b>À valider :</b> ${esc(v.check)}</p>`:''}
+  <div class="blk"><div class="bh"><h4>Voix off · ${VO[v.voice].n}${v.voice==='duo'?' (Awa = Leda, Salif = Puck)':''}</h4><button class="cp" type="button" data-c="s${v.n}">Copier le script</button></div><div class="script">${scriptHTML(v)}</div></div>
+  <div class="blk"><div class="bh"><h4>Réglage de la voix dans AI Studio</h4><button class="cp" type="button" data-el="y${v.n}">Copier</button></div><p class="style" id="y${v.n}">${esc(VO[v.voice].style)}</p></div>
+  <h4 class="sbh">Storyboard</h4>
+  <ol class="story" data-v="${v.n-1}">${v.scenes.map((s,i)=>`<li><button type="button" data-i="${i}"><time>${ft(s.st)}</time><span>${esc(s.n||NOTE[s.t==='frame'?'frame_'+s.mode:s.t])}</span>${s.vo?`<q>${esc(s.vo.replace(/\n/g,' '))}</q>`:''}</button></li>`).join('')}</ol>
+ </div>
+</article>`).join('')).join('');
+
+['puck','charon','kore','duo'].forEach(k=>{
+ document.getElementById('st-'+k).textContent=VO[k].style;
+ document.querySelector(`.chips[data-voice="${k}"]`).innerHTML=V.filter(v=>v.voice===k||(k==='puck'&&v.voice==='duo')).map(v=>`<a href="#v${v.n}">V${v.n}${k==='puck'&&v.voice==='duo'?' (Salif)':''}</a>`).join('')});
+
+document.addEventListener('click',e=>{const b=e.target.closest('button.cp');if(!b)return;
+ const txt=b.dataset.c?COPY[b.dataset.c]:document.getElementById(b.dataset.el).textContent;const old=b.textContent;
+ const done=m=>{b.textContent=m;setTimeout(()=>b.textContent=old,1800)};
+ try{navigator.clipboard.writeText(txt).then(()=>done('Copié'),()=>done('Copie refusée : sélectionne le texte'))}catch(_){done('Copie refusée : sélectionne le texte')}});
+
+/* lecteurs */
+const reelScenes=V.map(v=>{const s=Object.create(v.scenes[0]);s.d=Math.min(v.scenes[0].d,4.6);s.label=`V${v.n} · ${DAYS[v.day].s} · ${v.time}`;return s});
+const endS=Object.create(V[0].scenes[V[0].scenes.length-1]);endS.label='Carte de fin commune';reelScenes.push(endS);
+const reel=new Player(document.getElementById('reel'),reelScenes,'les 12 accroches',null);
+document.querySelectorAll('.vid .ply').forEach(el=>{const v=V[+el.dataset.v];const ol=document.querySelector(`.story[data-v="${el.dataset.v}"]`);new Player(el,v.scenes,'V'+v.n+', '+v.title,[...ol.children])});
+document.querySelectorAll('.story').forEach(ol=>ol.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;
+ const p=document.querySelector(`.ply[data-v="${ol.dataset.v}"]`)._p;p.seek(p.st[+b.dataset.i]+.01);if(!RM){p.up=false;p.play()}}));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{const p=e.target._p;
+ if(e.isIntersecting&&e.intersectionRatio>=.5){if(!p.built){p.build();p.t=RM?Math.min(p.S[0].d*.9,p.T-.01):0;p.render()}if(!RM&&!p.up)p.play()}
+ else if(p.on)p.pause()}),{threshold:[0,.5]});
+players.forEach(p=>io.observe(p.root));
+window.__camp={V,players};
+}
+</script>
+</body>
+</html>
