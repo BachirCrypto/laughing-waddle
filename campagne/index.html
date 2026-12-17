@@ -554,6 +554,46 @@ footer{font-size:14px;color:var(--mut)}
 .stage .srch{display:flex;align-items:center;gap:2.4cqw;margin-top:6cqw;width:68cqw;padding:1.8cqw 1.8cqw 1.8cqw 3.4cqw;border-radius:7cqw;background:rgba(255,255,255,.1);border:.3cqw solid rgba(255,255,255,.32);text-align:left;color:#fff}
 .stage .srt{flex:1;font:700 4.2cqw/1 Montserrat,sans-serif;white-space:nowrap}
 .stage .srt span{display:inline-block;white-space:pre}
+/* ===== inspiration sous.radar « widgets » ===== */
+.stage .phn::after{content:'';position:absolute;inset:0;border-radius:7cqw;box-shadow:inset 0 0 0 .4cqw rgba(255,255,255,.16),inset .8cqw 0 1.6cqw rgba(255,255,255,.06);pointer-events:none}
+.stage .feed .phn,.stage .phw>div{transform-style:preserve-3d;will-change:transform}
+/* mur de widgets */
+.stage .bnt{width:100%;display:flex;flex-direction:column;align-items:center}
+.stage .bng{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;width:100%}
+.stage .bw{position:relative;border-radius:5cqw;padding:4cqw;text-align:left;min-height:33cqw;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 2.4cqw 6cqw rgba(0,0,0,.35);overflow:hidden}
+.stage .bw.x2{grid-column:span 2;min-height:22cqw}
+.stage .bw svg{position:absolute;right:3.6cqw;top:3.6cqw;width:9.5cqw;height:9.5cqw}
+.stage .bw.x2 svg{width:13cqw;height:13cqw;top:50%;margin-top:-6.5cqw;right:5cqw}
+.stage .bw small{font:700 3cqw/1.2 Montserrat,sans-serif;opacity:.75;margin-top:1cqw}
+.stage .bw b{font:900 4.9cqw/1.05 Montserrat,sans-serif;letter-spacing:-.01em}
+.stage .bw.x2 b{font-size:6.2cqw}
+.stage .bw em{position:absolute;left:4cqw;top:3.4cqw;font:900 9cqw/1 Montserrat,sans-serif;font-style:normal;letter-spacing:-.03em}
+.stage .bw i.dt{position:absolute;left:4cqw;top:4cqw;width:2.4cqw;height:2.4cqw;border-radius:50%;background:currentColor;opacity:.85}
+/* réseau de nœuds */
+.stage .hbw{width:100%;display:flex;flex-direction:column;align-items:center}
+.stage .hbs{position:relative;width:86cqw;height:96cqw;margin-top:2cqw}
+.stage .hbs>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stage .hbs>svg path,.stage .hbs>svg circle{fill:none;stroke-linecap:round}
+.stage .hbs .hl{stroke:rgba(69,209,106,.55);stroke-width:.5;stroke-dasharray:1}
+.stage .hbs .hp{stroke:#9cf5b4;stroke-width:1.1;stroke-dasharray:.07 .93;filter:drop-shadow(0 0 1px #45d16a)}
+.stage .hbs .hr{stroke:rgba(140,190,255,.4);stroke-width:.4;stroke-dasharray:.5 2}
+.stage .hbs .hg{stroke:#45d16a;stroke-width:.7;stroke-dasharray:1}
+.stage .hbs .rot{transform-box:fill-box;transform-origin:center}
+.stage .hbc{position:absolute;left:50%;top:50%;width:28cqw;height:40cqw;margin:-20cqw 0 0 -14cqw;border-radius:4.4cqw;background:linear-gradient(165deg,#1d74c4,#0f5087 55%,#0a2f52);box-shadow:0 0 0 .4cqw rgba(255,255,255,.18),0 3cqw 9cqw rgba(0,0,0,.5),0 0 9cqw rgba(74,163,245,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw}
+.stage .hbc i{width:11cqw;height:11cqw;border-radius:50%;background:var(--y);display:grid;place-items:center}
+.stage .hbc i::after{content:'';margin-left:1cqw;border-style:solid;border-width:2.4cqw 0 2.4cqw 3.8cqw;border-color:transparent transparent transparent #0c3f6b}
+.stage .hbc b{font:800 3.6cqw/1.15 Montserrat,sans-serif}
+.stage .hbn{position:absolute;display:flex;align-items:center;gap:2cqw;padding:2cqw 3.4cqw 2cqw 2cqw;border-radius:6cqw;background:rgba(255,255,255,.1);border:.3cqw solid rgba(255,255,255,.22);box-shadow:0 2cqw 5cqw rgba(0,0,0,.35);white-space:nowrap;transform:translate(-50%,-50%)}
+.stage .hbn span{width:8cqw;height:8cqw;border-radius:50%;background:#fff;color:#0c3f6b;display:grid;place-items:center;--cut:#fff;flex:none}
+.stage .hbn svg{width:5cqw;height:5cqw}
+.stage .hbn b{font:800 3.8cqw/1 Montserrat,sans-serif}
+/* jauge en segments */
+.stage .ybh{display:flex;align-items:flex-end;justify-content:space-between;gap:3cqw}
+.stage .ybh .bl{font-size:19cqw;text-align:left}
+.stage .ypc{font:700 3.8cqw/1.1 Montserrat,sans-serif;text-align:right;padding-bottom:2cqw;color:var(--mut)}
+.stage .ypc b{display:block;font:900 11cqw/1 Montserrat,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.stage .ysg{display:grid;grid-template-columns:repeat(25,1fr);gap:.7cqw;height:10cqw;margin:4cqw 0 5cqw}
+.stage .ysg i{border-radius:.7cqw;background:rgba(255,255,255,.14)}
 </style>
 </head>
 <body>
@@ -563,7 +603,7 @@ footer{font-size:14px;color:var(--mut)}
     <div>
       <div class="brand"><b>WEALTHY</b><small>STUDIO</small></div>
       <h1>12 vidéos pour remplir la formation du 20 décembre</h1>
-      <p class="lede">Version 3, dans le style de tes quatre vidéos d’inspiration et aux couleurs de Wealthy Studio. Chaque vidéo parle d’abord d’un vrai problème pour un profil précis (commerçants, étudiants, entrepreneurs, salariés, créateurs, organisations), l’explique, puis présente la formation comme la solution. Le lecteur ci-contre enchaîne les 12 accroches.</p>
+      <p class="lede">Version 4, dans le style de tes cinq vidéos d’inspiration et aux couleurs de Wealthy Studio. Chaque vidéo parle d’abord d’un vrai problème pour un profil précis (commerçants, étudiants, entrepreneurs, salariés, créateurs, organisations), l’explique, puis présente la formation comme la solution. Le lecteur ci-contre enchaîne les 12 accroches.</p>
       <div class="facts">
         <div><b>12</b><span>vidéos verticales 9:16</span></div>
         <div><b id="fdur">≤ 56 s</b><span>par vidéo, jamais plus d’une minute</span></div>
@@ -590,8 +630,15 @@ footer{font-size:14px;color:var(--mut)}
 <section class="band" id="style">
   <div class="wrap">
     <h2>Ce que j’ai repris de tes vidéos d’inspiration</h2>
-    <p class="intro">Tes deux premières vidéos (Gir Vision Créative) ont un style motion design « corporate » très propre : j’en ai gardé la grammaire, avec les couleurs de l’affiche Wealthy à la place de leur indigo. Les deux suivantes (Trois Coups et sous.radar) apportent un côté premium et « tech » : je les ai ajoutées par-dessus, sans changer le récit.</p>
-    <h4>Nouveau : ce que j’ai pris dans Trois Coups et sous.radar</h4>
+    <p class="intro">Tes deux premières vidéos (Gir Vision Créative) ont un style motion design « corporate » très propre : j’en ai gardé la grammaire, avec les couleurs de l’affiche Wealthy à la place de leur indigo. Les suivantes (Trois Coups et deux vidéos de sous.radar) apportent un côté premium et « tech » : je les ai ajoutées par-dessus, sans changer le récit.</p>
+    <h4>Nouveau : la vidéo « Claude sort les widgets » de sous.radar</h4>
+    <ul class="insp">
+      <li><b>Téléphone qui flotte en 3D</b><span>Le téléphone arrive incliné puis pivote lentement, comme un objet posé dans l’espace, au lieu d’être plat à l’écran. V1, V2 et V10.</span></li>
+      <li><b>Mur de widgets colorés</b><span>Mariages, baptêmes, promos de Noël, vœux, bilans : chaque demande de décembre devient un widget de couleur qui surgit quand la voix le nomme. V2.</span></li>
+      <li><b>Réseau relié par des lignes</b><span>La vidéo au centre, un anneau de radar qui tourne, puis une ligne verte part vers chaque public avec une impulsion lumineuse qui la parcourt. V12.</span></li>
+      <li><b>Jauge en segments</b><span>Comme la jauge « Limite d’utilisation » : 25 segments qui passent du vert au rouge pendant que le compteur monte à 96 %. Le dernier, encore libre, pulse en jaune. V3.</span></li>
+    </ul>
+    <h4>Trois Coups et la première vidéo de sous.radar</h4>
     <ul class="insp">
       <li><b>Fond nuit lumineux</b><span>Un bleu Wealthy très profond, une grille discrète et un halo de lumière bleue, pour les scènes « tech » et la signature. Il s’ajoute au blanc et au bleu de l’affiche.</span></li>
       <li><b>La barre de recherche qui tape l’accroche</b><span>La question que tout le monde se pose (« L’IA va-t-elle me remplacer ? ») se tape dans une barre en verre, avec un flou de mouvement sur chaque lettre. Le bouton lumineux pulse et une ligne de lumière s’étire. V3 et V8.</span></li>
@@ -631,7 +678,7 @@ footer{font-size:14px;color:var(--mut)}
     </ol>
     <div class="notes">
       <p><b>Format.</b> Trois de tes inspirations sont en 16:9 (paysage), celle de sous.radar est en 9:16 vertical, comme les nôtres. Je garde le 9:16 : c’est le format plein écran de TikTok, des Reels et des Statuts WhatsApp. Une version 16:9 pour Facebook et YouTube se décline facilement si tu en veux une.</p>
-      <p><b>La page TikTok.</b> Je n’ai pas pu ouvrir la page TikTok de Gir Vision Créative depuis mon environnement (accès bloqué). Je me suis donc appuyé sur tes vidéos envoyées en fichiers et sur les codes qui marchent en motion design publicitaire : accroche en moins de deux secondes, une idée par scène, texte calé sur la voix, appel à l’action unique.</p>
+      <p><b>La page TikTok.</b> Je n’ai pas pu ouvrir les pages TikTok de Gir Vision Créative et de sous.radar depuis mon environnement (accès bloqué). Je me suis donc appuyé sur tes cinq vidéos envoyées en fichiers et sur les codes qui marchent en motion design publicitaire : accroche en moins de deux secondes, une idée par scène, texte calé sur la voix, appel à l’action unique.</p>
       <p><b>Le logo.</b> En attendant le fichier officiel, le logo est recréé en texte à partir de l’affiche (WEALTHY / STUDIO). Il passe en bleu nuit sur les fonds blancs, en blanc sur les fonds bleus.</p>
       <p><b>Les visuels d’exemple.</b> Les produits, le carrousel et le mur montrent des exemples génériques de ce qu’on saura créer. Avec tes vraies réalisations, ces scènes deviennent des preuves.</p>
     </div>
@@ -742,7 +789,7 @@ footer{font-size:14px;color:var(--mut)}
       <li><span><b>10 à 20 vraies réalisations</b> de Wealthy Studio (vidéos, motion, affiches), même des captures d’écran.</span><em>V4 carrousel · V6 mur</em></li>
       <li><span><b>Une photo HD détourée du formateur</b> (fond transparent).</span><em>V6</em></li>
       <li><span><b>Des photos et vidéos du jour 1</b>, avec l’accord des participants, pour une vidéo bonus « Jour 1 ».</span><em>Bonus</em></li>
-      <li><span><b>D’autres vidéos d’inspiration, toujours en fichiers</b> si tu en trouves : je ne peux pas ouvrir TikTok depuis mon environnement. Les quatre reçues sont intégrées.</span><em>Style</em></li>
+      <li><span><b>D’autres vidéos d’inspiration, toujours en fichiers</b> si tu en trouves : je ne peux pas ouvrir TikTok depuis mon environnement. Les cinq reçues sont intégrées.</span><em>Style</em></li>
     </ul>
     <h3 class="needh">La formation</h3>
     <ul class="need">
@@ -811,15 +858,17 @@ const NOTE={
  check:"Récapitulatif : chaque ligne glisse et se coche en vert.",
  strike:"Chaque ligne arrive puis se fait barrer en rouge ; la réponse arrive avec une coche verte.",
  big:"Grand chiffre au centre qui défile puis s’arrête net.",
- feed:"Téléphone dont le fil défile sans fin sous le pouce.",
- phone:"Téléphone, notifications qui tombent et s’empilent, vibration à chaque message (son « ding »).",
+ feed:"Téléphone qui flotte en 3D (il arrive incliné puis pivote lentement), son fil défile sans fin sous le pouce.",
+ phone:"Téléphone qui flotte en 3D, notifications qui tombent et s’empilent, vibration à chaque message (son « ding »).",
  editor:"Ordinateur : les clips glissent sur la timeline, la tête de lecture avance, les images clés apparaissent.",
  claude:"Fenêtre Claude : le prompt se tape lettre par lettre, envoi, puis le titre généré rebondit lettre par lettre. Bruit de clavier.",
  chat:"Bulles de discussion : l’excuse d’Awa, puis la réponse de Salif ; un tampon « Excuse balayée » tombe sur l’excuse.",
  split:"Écran coupé en deux blocs, pastille au centre ; les éléments de chaque bloc rebondissent.",
  glitch:"Texte en glitch (décalages rouge et cyan) qui se stabilise.",
  clock:"Horloge 20:00 dont les chiffres tombent un à un, deux-points qui clignotent (tic-tac en son).",
- bar:"Barre de l’année qui se remplit jusqu’à 96 %, puis le dernier segment s’allume en jaune et pulse.",
+ bar:"Jauge de l’année en 25 segments qui s’allument du vert au rouge pendant que le compteur monte à 96 % ; le dernier segment s’allume en jaune et pulse.",
+ bento:"Mur de widgets colorés sur fond nuit : chaque widget (mariages, baptêmes, promos, vœux, bilans) surgit avec un léger flou au moment où il est nommé, son pictogramme rebondit.",
+ hub:"Réseau sur fond nuit : la vidéo au centre, un anneau de radar qui tourne, puis une ligne verte se trace vers chaque public (partenaires, donateurs, membres, résultats) et une impulsion lumineuse la parcourt en boucle.",
  drain:"Le salaire en jauge verte qui se vide à chaque dépense qui s’envole, jusqu’au rouge.",
  steps:"Étapes empilées, reliées par des flèches qui se dessinent ; chacune apparaît sur le mot prononcé.",
  prompt:"Barre de recherche en verre sur fond nuit : la question se tape lettre par lettre avec un flou de mouvement, le bouton lumineux pulse, une ligne de lumière s’étire, puis la réponse arrive mot à mot.",
@@ -867,7 +916,7 @@ const V=[
  music:"Afrobeat festif, clochettes de Noël discrètes, « ding » à chaque notification.",
  scenes:[
  {t:'say',bg:'w',kick:"Fin d’année",txt:"En décembre, *tout le monde* a besoin d’une =vidéo.=",vo:"En décembre, tout le monde a besoin d’une vidéo."},
- {t:'pills',bg:'w',head:"La saison des *vidéos*",items:["Les mariages","Les baptêmes","Les promos de Noël","Les vœux 2027","Les bilans d’entreprise"],vo:"Les mariages. Les baptêmes. Les promos de Noël. Les vœux de bonne année. Les bilans des entreprises."},
+ {t:'bento',bg:'d',head:"La saison des *vidéos*",items:[{l:"Les mariages",s:"Le film du jour J",i:'heart',c:'#e5508a',fg:'#fff',w:1},{l:"Les baptêmes",s:"Souvenirs en famille",i:'cake',c:'#f7e23b',fg:'#0c3f6b'},{l:"Promos de Noël",s:"Boutiques et restos",i:'bag',c:'#7a4fe0',fg:'#fff'},{l:"Les vœux",big:"2027",s:"Entreprises, églises",c:'#ffffff',fg:'#0c3f6b'},{l:"Les bilans",s:"Chiffres de l’année",i:'chart',c:'#45b52a',fg:'#fff'}],vo:"Les mariages. Les baptêmes. Les promos de Noël. Les vœux de bonne année. Les bilans des entreprises."},
  {t:'say',bg:'b',txt:"Alors… *qui* va faire\ntoutes ces vidéos ?",vo:"Alors… qui va faire toutes ces vidéos ?"},
  {t:'phone',bg:'w',head:"Pendant ce temps…",notes:[{f:"Boutique Awa",m:"Vous pouvez me faire une vidéo promo pour Noël ?"},{f:"Mariage S. & M.",m:"Le montage du mariage, c’est combien ?"},{f:"Resto Le Baobab",m:"On veut une pub pour le 31 !"}],vo:"En ce moment, ceux qui savent monter une vidéo reçoivent ce genre de messages."},
  {t:'split',bg:'w',tr:'whip',l:{h:"Ceux qui *cherchent*",i:["un revenu","une idée"]},r:{h:"Ceux qu’on *cherche*",i:["monteurs","motion designers"]},vo:"Il y a ceux qui cherchent une opportunité… et ceux qu’on cherche."},
@@ -1055,7 +1104,7 @@ const V=[
  scenes:[
  {t:'pills',bg:'w',head:"Vous êtes…",items:["Une ONG","Une association","Une église","Un projet communautaire"],vo:"Vous êtes une ONG, une association, une église, ou un projet communautaire ?"},
  {t:'say',bg:'w',tr:'whip',txt:"Vous faites un travail *immense*.\nMais qui le =voit= ?",vo:"Vous faites un travail immense sur le terrain. Mais qui le voit vraiment ?"},
- {t:'icards',bg:'w',tr:'whip',head:"Une vidéo, pour…",items:[{i:'chat',l:"Convaincre des",b:"partenaires"},{i:'people',l:"Mobiliser",b:"vos membres"},{i:'chart',l:"Montrer",b:"vos résultats"}],vo:"Pour convaincre des partenaires, mobiliser vos membres et montrer vos résultats, une vidéo vaut mieux qu’un long rapport."},
+ {t:'hub',bg:'d',head:"Une seule vidéo,\n*tout votre réseau*.",center:"Votre vidéo",items:[{i:'brief',l:"Partenaires"},{i:'heart',l:"Donateurs"},{i:'people',l:"Membres"},{i:'chart',l:"Résultats"}],vo:"Pour convaincre des partenaires et des donateurs, mobiliser vos membres et montrer vos résultats, une vidéo vaut mieux qu’un long rapport."},
  {t:'globe',bg:'b',head:"En ligne, *où que vous soyez*",pins:[['Ouagadougou',56,36],['Bobo-Dioulasso',30,50],['Koudougou',62,60],['Abidjan',40,74]],vo:"Et un membre de votre équipe peut l’apprendre en ligne, où qu’il soit."},
  {t:'title',bg:'b',vo:"La School of Video Editing et Motion Design avec Claude : trois jours pour raconter vos actions en vidéo, puis trois mois d’accompagnement."},
  {t:'contact',bg:'w',head:"Faites *voir* vos actions",vo:"La formation a commencé aujourd’hui. Appelez pour rejoindre la suite en ligne."},
@@ -1152,6 +1201,10 @@ const SVGI={
  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg>',
  spark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>'
 };
+/* téléphone qui flotte en 3D : arrive incliné, puis pivote lentement */
+function float3d(el,A,t0,d){const P='perspective(240cqw) ';
+ A(el,[{transform:P+'rotateY(-34deg) rotateX(12deg) translateY(16cqw)',opacity:0},{transform:P+'rotateY(-12deg) rotateX(5deg)',opacity:1}],t0,.8,E.out);
+ A(el,[{transform:P+'rotateY(-12deg) rotateX(5deg)'},{transform:P+'rotateY(9deg) rotateX(2deg)'}],t0+.8,Math.max(1,d-t0-.8)+.6,E.io,'forwards')}
 /* lettres tapées une à une (flou de mouvement), mots insécables */
 function typeIn(el,txt,A,t0,per){let k=0;
  txt.replace(/ ([?!:;»])/g,'\u00a0$1').split(' ').forEach((wd,wi)=>{if(wi)el.append(' ');const sp=h('span','pw');el.append(sp);
@@ -1307,13 +1360,16 @@ const B={
   if(s.from!=null){const du=1.6;T(l=>{const p=Math.min(1,Math.max(0,(l-.25)/du));n.textContent=fmtN(Math.round(s.from+(s.to-s.from)*(1-(1-p)**3)))});A(c.cam,K.shake,1.85,.26,E.lin,'forwards')}
   else{n.innerHTML=fmt(s.txt);A(c.cam,K.shake,.5,.26,E.lin,'forwards')}
   if(s.sub){const b=h('div','sub',fmt(s.sub));w.append(b);A(b,K.up,.7,.5,E.out)}},
- bar(s,c,A){const w=h('div','yb');c.box.append(w);
-  const lb=h('div','bl hv',esc(s.yr));w.append(lb);A(lb,K.slam,.05,.35,E.snap);
-  const tr=h('div','tr'),fi=h('i','fi'),rs=h('i','rs');tr.append(fi,rs);w.append(tr);
-  fi.style.width=s.pct+'%';rs.style.left=s.pct+'%';rs.style.width=(100-s.pct)+'%';
-  A(fi,K.grow,.4,1.6,E.io);
-  const tR=Math.max(2.4,s.vd*.62);
-  A(rs,[{opacity:0,transform:'scaleY(.4)'},{opacity:1,transform:'scaleY(1.6)'},{opacity:1,transform:'scaleY(1)'}],tR,.6,E.out);
+ bar(s,c,A,T){const w=h('div','yb');c.box.append(w);
+  const hd=h('div','ybh',`<div class="bl hv">${esc(s.yr)}</div><div class="ypc"><b>0 %</b>${esc(s.unit||'de l’année passée')}</div>`);w.append(hd);
+  A(hd.firstChild,K.slam,.05,.35,E.snap);A(hd.lastChild,K.up,.3,.45,E.out);
+  const sg=h('div','ysg');w.append(sg);const N=25,full=Math.round(s.pct/100*N),du=1.7,t1=.45,nb=hd.querySelector('.ypc b');
+  for(let k=0;k<N;k++){const e=h('i');sg.append(e);const f=k/N,col=f<.55?'#45d16a':f<.8?'#f7c948':'#ff5a4f';
+   A(e,[{transform:'scaleY(.3)',opacity:0},{transform:'none',opacity:1}],.2+k*.012,.3,E.out);
+   if(k<full)A(e,[{backgroundColor:'rgba(255,255,255,.14)'},{backgroundColor:col}],t1+k*du/full,.12,E.lin)}
+  T(l=>{const p=Math.min(1,Math.max(0,(l-t1)/du));nb.textContent=Math.round(p*s.pct)+' %'});
+  const tR=Math.max(2.4,s.vd*.62),rs=sg.children[N-1];
+  A(rs,[{backgroundColor:'rgba(255,255,255,.14)',transform:'scaleY(1)'},{backgroundColor:'#f7e23b',transform:'scaleY(1.5)'},{backgroundColor:'#f7e23b',transform:'scaleY(1)'}],tR,.6,E.out);
   A(rs,[{boxShadow:'0 0 0 0 rgba(247,226,59,.9)'},{boxShadow:'0 0 0 3cqw rgba(247,226,59,0)'}],tR+.5,1.1,E.out,'both',3);
   const a=h('div','bt',fmt(s.left)),b=h('div','bt r',fmt(s.right));w.append(a,b);A(a,K.up,1.2,.5,E.out);A(b,K.up,tR+.2,.5,E.out)},
  glitch(s,c,A){const w=h('div','gl hv');c.box.append(w);const html=s.lines.map(l=>`<div>${fmt(l)}</div>`).join('');
@@ -1364,14 +1420,14 @@ const B={
  feed(s,c,A){const w=h('div','feed');c.box.append(w);
   if(s.head)head(w,s.head,A,s.hfs||7.4,.1,Math.max(.5,s.vd*.45));
   const ph=h('div','phn'),sc=h('div','scrn'),col=h('div','fcol');for(let i=0;i<14;i++)col.append(h('div','card','<i></i><b></b><b></b>'));
-  sc.append(col);ph.append(sc);w.append(ph);A(ph,K.up,.2,.55,E.out);
+  sc.append(col);ph.append(sc);w.append(ph);float3d(ph,A,.2,s.d);
   A(col,[{transform:'translateY(0)'},{transform:'translateY(-62%)'}],0,Math.max(3,s.d),E.lin);
   const th=h('i','thumb');sc.append(th);A(th,[{transform:'translateY(0)',opacity:.95},{transform:'translateY(-20cqw)',opacity:.95},{transform:'translateY(-20cqw)',opacity:0}],.2,.7,E.io,'both',Infinity);
   if(s.fx){const fx=h('div','fxs',esc(s.fx));ph.append(fx);const tf=Math.max(1.2,s.vd*.7);A(fx,[{transform:'translate(-50%,-50%) scale(2.4) rotate(-20deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1) rotate(-8deg)',opacity:1}],tf,.3,E.snap);A(c.cam,K.shake,tf+.22,.26,E.lin,'forwards')}},
  phone(s,c,A){const w=h('div','phw');c.box.append(w);
   if(s.head)head(w,s.head,A,s.hfs||7.4);
   const ow=h('div',''),ph=h('div','phn'),sc=h('div','scrn nt');sc.append(h('div','ptime','20:47'));ph.append(sc);ow.append(ph);w.append(ow);
-  A(ow,K.up,.1,.5,E.out);
+  float3d(ow,A,.1,s.d);
   const n=s.notes.length,st=Math.min(1.4,Math.max(.5,(s.vd*.8-.5)/n));
   s.notes.forEach((x,i)=>{const nt=h('div','note2',`<i class="ic"></i><div><b>${esc(x.f)}</b><span>${esc(x.m)}</span></div>`);sc.append(nt);
    A(nt,[{transform:'translateY(-60%) scale(.9)',opacity:0},{transform:'none',opacity:1}],.6+i*st,.45,E.back);
@@ -1402,6 +1458,32 @@ const B={
  steps(s,c,A){const w=h('div','steps');c.box.append(w);const n=s.items.length,st=Math.max(.5,s.vd*.8/n);
   s.items.forEach((it,i)=>{if(i){const ar=h('i','ar');w.append(ar);A(ar,K.growY,.1+i*st-.22,.22,E.out)}const b=h('div','st',fmt(it));w.append(b);A(b,K.pop,.1+i*st,.45,E.back)})},
  /* --- inspirations Trois Coups et sous.radar --- */
+ bento(s,c,A){const w=h('div','bnt');c.box.append(w);let t0=.1;
+  if(s.head)t0=head(w,s.head,A,s.hfs||7.6)-.3;
+  const g=h('div','bng');w.append(g);const n=s.items.length,st=Math.max(.35,(s.vd*.92-t0)/n);
+  s.items.forEach((it,i)=>{const e=h('div','bw'+(it.w?' x2':''),`${it.big?`<em>${esc(it.big)}</em>`:'<i class="dt"></i>'}${it.i?ICO(it.i):''}<b>${esc(it.l)}</b><small>${esc(it.s||'')}</small>`);
+   e.style.background=it.c;e.style.color=it.fg;e.style.setProperty('--cut',it.c);g.append(e);const t=t0+i*st;
+   A(e,[{transform:'translateY(8cqw) scale(.6)',opacity:0,filter:'blur(1.6cqw)'},{transform:'scale(1.04)',opacity:1,filter:'blur(0)',offset:.7},{transform:'none',opacity:1,filter:'blur(0)'}],t,.55,E.out);
+   const ic=e.querySelector('svg');if(ic)A(ic,[{transform:'scale(0) rotate(-20deg)'},{transform:'none'}],t+.2,.5,E.back);
+   const bg=e.querySelector('em');if(bg)A(bg,K.slam,t+.2,.35,E.snap)});
+  A(g,[{transform:'scale(1)'},{transform:'scale(1.03)'}],0,s.d,E.lin)},
+ hub(s,c,A){const w=h('div','hbw');c.box.append(w);
+  if(s.head)head(w,s.head,A,s.hfs||7.2);
+  const P=[[16,14],[84,14],[16,86],[84,86]],N=s.items.slice(0,4);
+  const hs=h('div','hbs');w.append(hs);
+  const path=([x,y])=>{const X=x*.86,Y=y*.96;return `M43 48C43 ${Y<48?33:63} ${X} ${(48+Y)/2} ${X} ${Y<48?Y+5:Y-5}`};
+  hs.innerHTML=`<svg viewBox="0 0 86 96" aria-hidden="true"><circle class="hr rot" cx="43" cy="48" r="31" pathLength="100"/><path class="hg" pathLength="1" d="M12 48A31 31 0 0 1 74 48"/>${N.map((_,i)=>`<path class="hl" pathLength="1" d="${path(P[i])}"/><path class="hp" pathLength="1" d="${path(P[i])}"/>`).join('')}</svg><div class="hbc"><i></i><b>${esc(s.center||'Votre vidéo')}</b></div>`;
+  const q=x=>hs.querySelectorAll(x),cen=hs.querySelector('.hbc');
+  A(cen,[{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],.3,.55,E.back);
+  A(cen,[{boxShadow:'0 0 0 .4cqw rgba(255,255,255,.18),0 3cqw 9cqw rgba(0,0,0,.5),0 0 6cqw rgba(74,163,245,.35)'},{boxShadow:'0 0 0 .4cqw rgba(255,255,255,.18),0 3cqw 9cqw rgba(0,0,0,.5),0 0 12cqw rgba(74,163,245,.7)'},{boxShadow:'0 0 0 .4cqw rgba(255,255,255,.18),0 3cqw 9cqw rgba(0,0,0,.5),0 0 6cqw rgba(74,163,245,.35)'}],.9,1.8,E.io,'both',Infinity);
+  A(q('.hr')[0],[{transform:'rotate(0deg)',opacity:0},{transform:'rotate(40deg)',opacity:1,offset:.1},{transform:'rotate(360deg)',opacity:1}],.4,14,E.lin);
+  A(q('.hg')[0],[{strokeDashoffset:1},{strokeDashoffset:0}],.6,Math.max(1.5,s.d-.8),E.io);
+  const st=Math.max(.45,(s.vd*.85-.9)/N.length),L=q('.hl'),PP=q('.hp');
+  N.forEach((it,i)=>{const t=.9+i*st,[x,y]=P[i];
+   A(L[i],[{strokeDashoffset:1},{strokeDashoffset:0}],t,.5,E.io);
+   A(PP[i],[{strokeDashoffset:.07},{strokeDashoffset:-.93}],t+.5,1.2,E.in,'both',Infinity);A(PP[i],[{opacity:0},{opacity:1}],t+.5,.1,E.lin);
+   const nd=h('div','hbn',`<span>${ICO(it.i)}</span><b>${esc(it.l)}</b>`);nd.style.left=x+'%';nd.style.top=y+'%';hs.append(nd);
+   A(nd,[{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{transform:'translate(-50%,-50%)',opacity:1}],t+.4,.45,E.back)})},
  prompt(s,c,A){const w=h('div','prm');c.box.append(w);
   if(s.kick){const k=h('div','kick',esc(s.kick));w.append(k);A(k,K.pop,.05,.4,E.back)}
   const bx=h('div','pbx'+(s.txt?'':' solo'),`${SVGI.plus}<div class="ptx"></div><i class="porb">${SVGI.up}</i>`);w.append(bx);const tb=s.kick?.25:.05;
